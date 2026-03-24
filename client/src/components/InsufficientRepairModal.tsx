@@ -10,6 +10,9 @@ interface InsufficientRepairModalProps {
     onWatchAd: () => void;
     rewardTotal: number;
     repairCost: number;
+    remainingAdViews: number;
+    adViewLimit: number;
+    watchAdDisabled?: boolean;
 }
 
 export function InsufficientRepairModal({
@@ -17,7 +20,10 @@ export function InsufficientRepairModal({
     onClose,
     onWatchAd,
     rewardTotal,
-    repairCost
+    repairCost,
+    remainingAdViews,
+    adViewLimit,
+    watchAdDisabled = false,
 }: InsufficientRepairModalProps) {
     if (!isOpen) return null;
 
@@ -44,11 +50,19 @@ export function InsufficientRepairModal({
                 <div className="flex flex-col gap-3">
                     <Button
                         onClick={onWatchAd}
+                        disabled={watchAdDisabled}
                         className="w-full py-7 text-lg font-bold bg-purple-600 hover:bg-purple-700 text-white rounded-2xl flex items-center justify-center gap-3 shadow-lg shadow-purple-200"
                     >
                         <Play className="w-5 h-5 fill-current" />
                         <AutoShrinkText maxFontSize={18}>{`${t('ui.watch_ad', 'Watch an Ad')} (${rewardTotal} 🪙)`}</AutoShrinkText>
                     </Button>
+                    <p className="text-center text-xs font-semibold text-slate-500">
+                        {t(
+                            'ui.market_ad_views_remaining',
+                            'Remaining ad watches in this market: {remaining}/{limit}',
+                            { remaining: remainingAdViews, limit: adViewLimit },
+                        )}
+                    </p>
 
                     <Button
                         onClick={onClose}

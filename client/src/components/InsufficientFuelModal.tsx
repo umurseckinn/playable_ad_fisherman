@@ -9,6 +9,9 @@ interface InsufficientFuelModalProps {
     onClose: () => void;
     onWatchAd: () => void;
     rewardTotal: number;
+    remainingAdViews: number;
+    adViewLimit: number;
+    watchAdDisabled?: boolean;
     onGetPassCard: () => void;
     onUsePassCard: () => void;
     onGiveUp: () => void;
@@ -21,6 +24,9 @@ export function InsufficientFuelModal({
     onClose,
     onWatchAd,
     rewardTotal,
+    remainingAdViews,
+    adViewLimit,
+    watchAdDisabled = false,
     onGetPassCard,
     onUsePassCard,
     onGiveUp,
@@ -71,11 +77,19 @@ export function InsufficientFuelModal({
 
                     <Button
                         onClick={onWatchAd}
+                        disabled={watchAdDisabled}
                         className="w-full py-5 text-sm font-bold bg-purple-600/10 hover:bg-purple-600/20 text-purple-700 border-2 border-purple-200 rounded-2xl flex items-center justify-center gap-3"
                     >
                         <Play className="w-4 h-4 fill-current" />
                         <AutoShrinkText maxFontSize={14}>{`${t('ui.watch_ad', 'Watch an Ad')} (${rewardTotal} 🪙)`}</AutoShrinkText>
                     </Button>
+                    <p className="text-center text-xs font-semibold text-slate-500">
+                        {t(
+                            'ui.market_ad_views_remaining',
+                            'Remaining ad watches in this market: {remaining}/{limit}',
+                            { remaining: remainingAdViews, limit: adViewLimit },
+                        )}
+                    </p>
 
                     <div className="flex flex-col gap-1">
                         <Button

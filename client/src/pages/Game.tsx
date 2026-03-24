@@ -76,6 +76,8 @@ import {
   markRevenueCatTransactionProcessed,
 } from "@/services/RevenueCatCatalog";
 
+const MARKET_REWARDED_AD_LIMIT = 10;
+
 export default function Game() {
   const [, setLocation] = useLocation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -132,6 +134,7 @@ export default function Game() {
   const [showPassCardPurchase, setShowPassCardPurchase] = useState(false);
   const [passCards, setPassCardsState] = useState(() => getPassCards());
   const [showRepairModal, setShowRepairModal] = useState(false);
+  const [marketRewardedAdsWatched, setMarketRewardedAdsWatched] = useState(0);
   const [premiumActive, setPremiumActive] = useState(() => isPremiumActive());
   const [showWelcomeGift, setShowWelcomeGift] = useState(false);
   const [showTutorialPassGift, setShowTutorialPassGift] = useState(false);
@@ -530,6 +533,43 @@ export default function Game() {
       rewardedAdInFlightRef.current = false;
     }
   }, [showRewardedAdFailureToast]);
+
+  useEffect(() => {
+    setMarketRewardedAdsWatched(0);
+  }, [currentLevel]);
+
+  const showMarketRewardedAdLimitToast = useCallback(() => {
+    toast({
+      title: t("ui.market_ad_limit_title", "Market Ad Limit Reached"),
+      description: t(
+        "ui.market_ad_limit_desc",
+        "You can watch up to {limit} ads in a single market. Reach the next market to refresh this limit.",
+        { limit: MARKET_REWARDED_AD_LIMIT },
+      ),
+      variant: "destructive",
+    });
+  }, []);
+
+  const runMarketRewardedAdFlow = useCallback(async (onReward: () => void) => {
+    if (marketRewardedAdsWatched >= MARKET_REWARDED_AD_LIMIT) {
+      showMarketRewardedAdLimitToast();
+      return false;
+    }
+
+    const rewarded = await runRewardedAdFlow(onReward);
+    if (!rewarded) {
+      return false;
+    }
+
+    const nextWatchedCount = marketRewardedAdsWatched + 1;
+    setMarketRewardedAdsWatched(nextWatchedCount);
+
+    if (nextWatchedCount >= MARKET_REWARDED_AD_LIMIT) {
+      showMarketRewardedAdLimitToast();
+    }
+
+    return true;
+  }, [marketRewardedAdsWatched, runRewardedAdFlow, showMarketRewardedAdLimitToast]);
 
   const runEndJourneyInterstitial = useCallback(async (onAfterAd: () => void) => {
     if (interstitialAdInFlightRef.current) {
@@ -1213,6 +1253,7 @@ export default function Game() {
   const repairCost = Math.ceil(Math.max(55, Math.round(fuelCost * 0.50)) * buyMultiplier); // Apply the same curse premium to rod repairs.
   const adReward = Math.max(50, Math.round(currentFuelCost * 0.25));
   const adRewardTotal = score + adReward;
+  const remainingMarketRewardedAds = Math.max(0, MARKET_REWARDED_AD_LIMIT - marketRewardedAdsWatched);
 
   const repairHook = (amount: number) => {
     AudioManager.getInstance().playSfx('click');
@@ -2423,12 +2464,17 @@ export default function Game() {
           isOpen={showFuelModal}
           onClose={() => setShowFuelModal(false)}
           rewardTotal={adRewardTotal}
+          remainingAdViews={remainingMarketRewardedAds}
+          adViewLimit={MARKET_REWARDED_AD_LIMIT}
+          watchAdDisabled={remainingMarketRewardedAds <= 0}
           onWatchAd={async () => {
-            const rewarded = await runRewardedAdFlow(() => {
+            const rewarded = await runMarketRewardedAdFlow(() => {
               applyWatchAdReward();
             });
             if (!rewarded) return;
-            setShowFuelModal(false);
+            if (score + adReward >= currentFuelCost) {
+              setShowFuelModal(false);
+            }
           }}
           onGetPassCard={() => {
             setShowFuelModal(false);
@@ -2455,12 +2501,17 @@ export default function Game() {
           isOpen={showRepairModal}
           onClose={() => setShowRepairModal(false)}
           rewardTotal={adRewardTotal}
+          remainingAdViews={remainingMarketRewardedAds}
+          adViewLimit={MARKET_REWARDED_AD_LIMIT}
+          watchAdDisabled={remainingMarketRewardedAds <= 0}
           onWatchAd={async () => {
-            const rewarded = await runRewardedAdFlow(() => {
+            const rewarded = await runMarketRewardedAdFlow(() => {
               applyWatchAdReward();
             });
             if (!rewarded) return;
-            setShowRepairModal(false);
+            if (score + adReward >= repairCost) {
+              setShowRepairModal(false);
+            }
           }}
           repairCost={repairCost}
         />

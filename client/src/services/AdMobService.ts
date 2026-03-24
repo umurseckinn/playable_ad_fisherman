@@ -9,6 +9,8 @@ import {
   type RewardAdOptions,
 } from "@capacitor-community/admob";
 import { isPremiumActive } from "@/game/storage";
+import { toast } from "@/hooks/use-toast";
+import { t } from "@/lib/i18n";
 
 const ANDROID_INTERSTITIAL_TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712";
 const IOS_INTERSTITIAL_TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/4411468910";
@@ -36,6 +38,8 @@ class AdMobService {
   private iosTrackingPermissionRequested = false;
   private warnedAboutInterstitialTestFallback = false;
   private warnedAboutRewardedTestFallback = false;
+  private warnedUserAboutInterstitialTestAd = false;
+  private warnedUserAboutRewardedTestAd = false;
 
   private getPlatform() {
     return Capacitor.getPlatform();
@@ -118,6 +122,65 @@ class AdMobService {
 
   private hasAnyAdsConfigured() {
     return this.canShowInterstitialAds() || this.canShowRewardedAds();
+  }
+
+  private isUsingInterstitialTestFallback() {
+    if (!this.isSupportedNativePlatform() || this.shouldSuppressInterstitialAds()) {
+      return false;
+    }
+
+    const configuredUnitId =
+      this.getPlatform() === "ios"
+        ? import.meta.env.VITE_ADMOB_IOS_INTERSTITIAL
+        : import.meta.env.VITE_ADMOB_ANDROID_INTERSTITIAL;
+
+    return !(typeof configuredUnitId === "string" && configuredUnitId.trim().length > 0);
+  }
+
+  private isUsingRewardedTestFallback() {
+    if (!this.isSupportedNativePlatform()) {
+      return false;
+    }
+
+    const configuredUnitId =
+      this.getPlatform() === "ios"
+        ? import.meta.env.VITE_ADMOB_IOS_REWARDED
+        : import.meta.env.VITE_ADMOB_ANDROID_REWARDED;
+
+    return !(typeof configuredUnitId === "string" && configuredUnitId.trim().length > 0);
+  }
+
+  private showFallbackTestAdWarning(adType: "interstitial" | "rewarded") {
+    if (adType === "interstitial") {
+      if (this.warnedUserAboutInterstitialTestAd) {
+        return;
+      }
+
+      this.warnedUserAboutInterstitialTestAd = true;
+      toast({
+        title: t("ui.ad_test_fallback_title", "Test Ad Active"),
+        description: t(
+          "ui.ad_test_interstitial_fallback_desc",
+          "A real interstitial ad unit ID was not found. This ad will open with Google's test ad ID.",
+        ),
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (this.warnedUserAboutRewardedTestAd) {
+      return;
+    }
+
+    this.warnedUserAboutRewardedTestAd = true;
+    toast({
+      title: t("ui.ad_test_fallback_title", "Test Ad Active"),
+      description: t(
+        "ui.ad_test_rewarded_fallback_desc",
+        "A real rewarded ad unit ID was not found. This ad will open with Google's test ad ID.",
+      ),
+      variant: "destructive",
+    });
   }
 
   private async ensureSdkInitialized(): Promise<void> {
@@ -293,6 +356,10 @@ class AdMobService {
       return "unavailable";
     }
 
+    if (this.isUsingInterstitialTestFallback()) {
+      this.showFallbackTestAdWarning("interstitial");
+    }
+
     await this.initialize();
 
     const listenerHandles: PluginListenerHandle[] = [];
@@ -365,6 +432,10 @@ class AdMobService {
     const adId = this.getRewardedAdUnitId();
     if (!this.canShowRewardedAds() || !adId) {
       return "unavailable";
+    }
+
+    if (this.isUsingRewardedTestFallback()) {
+      this.showFallbackTestAdWarning("rewarded");
     }
 
     await this.initialize();
