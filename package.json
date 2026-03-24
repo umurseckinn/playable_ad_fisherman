@@ -9,7 +9,8 @@
     "start": "NODE_ENV=production node dist/index.cjs",
     "check": "tsc",
     "fix:revenuecat-spm": "node script/fix-revenuecat-spm.mjs",
-    "postinstall": "node script/fix-revenuecat-spm.mjs",
+    "fix:admob-ios": "node script/fix-admob-ios.mjs",
+    "postinstall": "node script/fix-revenuecat-spm.mjs && node script/fix-admob-ios.mjs",
     "db:push": "drizzle-kit push"
   },
   "dependencies": {
