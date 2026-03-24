@@ -8,7 +8,7 @@ interface InsufficientFuelModalProps {
     isOpen: boolean;
     onClose: () => void;
     onWatchAd: () => void;
-    rewardTotal: number;
+    rewardAmount: number;
     remainingAdViews: number;
     adViewLimit: number;
     watchAdDisabled?: boolean;
@@ -23,7 +23,7 @@ export function InsufficientFuelModal({
     isOpen,
     onClose,
     onWatchAd,
-    rewardTotal,
+    rewardAmount,
     remainingAdViews,
     adViewLimit,
     watchAdDisabled = false,
@@ -81,7 +81,9 @@ export function InsufficientFuelModal({
                         className="w-full py-5 text-sm font-bold bg-purple-600/10 hover:bg-purple-600/20 text-purple-700 border-2 border-purple-200 rounded-2xl flex items-center justify-center gap-3"
                     >
                         <Play className="w-4 h-4 fill-current" />
-                        <AutoShrinkText maxFontSize={14}>{`${t('ui.watch_ad', 'Watch an Ad')} (${rewardTotal} 🪙)`}</AutoShrinkText>
+                        <AutoShrinkText maxFontSize={14}>
+                            {t('ui.watch_ad_amount', 'Watch an Ad (+{amount} 🪙)', { amount: rewardAmount })}
+                        </AutoShrinkText>
                     </Button>
                     <p className="text-center text-xs font-semibold text-slate-500">
                         {t(

@@ -1252,7 +1252,6 @@ export default function Game() {
   const currentFuelCost = currentLevel === 1 ? 0 : Math.ceil(fuelCost * buyMultiplier); // Show and charge the inflated fuel price consistently.
   const repairCost = Math.ceil(Math.max(55, Math.round(fuelCost * 0.50)) * buyMultiplier); // Apply the same curse premium to rod repairs.
   const adReward = Math.max(50, Math.round(currentFuelCost * 0.25));
-  const adRewardTotal = score + adReward;
   const remainingMarketRewardedAds = Math.max(0, MARKET_REWARDED_AD_LIMIT - marketRewardedAdsWatched);
 
   const repairHook = (amount: number) => {
@@ -2463,7 +2462,7 @@ export default function Game() {
         <InsufficientFuelModal
           isOpen={showFuelModal}
           onClose={() => setShowFuelModal(false)}
-          rewardTotal={adRewardTotal}
+          rewardAmount={adReward}
           remainingAdViews={remainingMarketRewardedAds}
           adViewLimit={MARKET_REWARDED_AD_LIMIT}
           watchAdDisabled={remainingMarketRewardedAds <= 0}
@@ -2500,7 +2499,7 @@ export default function Game() {
         <InsufficientRepairModal
           isOpen={showRepairModal}
           onClose={() => setShowRepairModal(false)}
-          rewardTotal={adRewardTotal}
+          rewardAmount={adReward}
           remainingAdViews={remainingMarketRewardedAds}
           adViewLimit={MARKET_REWARDED_AD_LIMIT}
           watchAdDisabled={remainingMarketRewardedAds <= 0}

@@ -8,7 +8,7 @@ interface InsufficientRepairModalProps {
     isOpen: boolean;
     onClose: () => void;
     onWatchAd: () => void;
-    rewardTotal: number;
+    rewardAmount: number;
     repairCost: number;
     remainingAdViews: number;
     adViewLimit: number;
@@ -19,7 +19,7 @@ export function InsufficientRepairModal({
     isOpen,
     onClose,
     onWatchAd,
-    rewardTotal,
+    rewardAmount,
     repairCost,
     remainingAdViews,
     adViewLimit,
@@ -54,7 +54,9 @@ export function InsufficientRepairModal({
                         className="w-full py-7 text-lg font-bold bg-purple-600 hover:bg-purple-700 text-white rounded-2xl flex items-center justify-center gap-3 shadow-lg shadow-purple-200"
                     >
                         <Play className="w-5 h-5 fill-current" />
-                        <AutoShrinkText maxFontSize={18}>{`${t('ui.watch_ad', 'Watch an Ad')} (${rewardTotal} 🪙)`}</AutoShrinkText>
+                        <AutoShrinkText maxFontSize={18}>
+                            {t('ui.watch_ad_amount', 'Watch an Ad (+{amount} 🪙)', { amount: rewardAmount })}
+                        </AutoShrinkText>
                     </Button>
                     <p className="text-center text-xs font-semibold text-slate-500">
                         {t(
