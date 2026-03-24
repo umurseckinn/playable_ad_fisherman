@@ -388,6 +388,7 @@ class AdMobService {
         settled = true;
         await cleanup();
         resolve(result);
+        void this.preloadInterstitialAd();
       };
 
       try {
@@ -422,8 +423,6 @@ class AdMobService {
       } catch (error) {
         console.error("Interstitial AdMob flow crashed.", error);
         await settle("error");
-      } finally {
-        void this.preloadInterstitialAd();
       }
     });
   }
@@ -466,6 +465,7 @@ class AdMobService {
         settled = true;
         await cleanup();
         resolve(result);
+        void this.preloadRewardedAd();
       };
 
       try {
@@ -509,8 +509,6 @@ class AdMobService {
       } catch (error) {
         console.error("Rewarded AdMob flow crashed.", error);
         await settle("error");
-      } finally {
-        void this.preloadRewardedAd();
       }
     });
   }
