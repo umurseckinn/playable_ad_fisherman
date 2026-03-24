@@ -1,0 +1,279 @@
+name: Build iOS App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    env:
+      BUILD_NUMBER_BASE: "29"
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+      P12_BASE64: ${{ secrets.P12_BASE64 }}
+      P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+      PROVISIONING_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Compute build number
+      run: |
+        APP_BUILD_NUMBER=$((BUILD_NUMBER_BASE + GITHUB_RUN_NUMBER))
+        echo "APP_BUILD_NUMBER=$APP_BUILD_NUMBER" >> "$GITHUB_ENV"
+        echo "Using iOS build number: $APP_BUILD_NUMBER"
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+        cache: 'npm'
+
+    - name: Install Dependencies
+      run: npm ci
+
+    - name: Validate AdMob secrets
+      env:
+        ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
+        ADMOB_IOS_REWARDED: ${{ secrets.ADMOB_IOS_REWARDED }}
+        ADMOB_IOS_INTERSTITIAL: ${{ secrets.ADMOB_IOS_INTERSTITIAL }}
+      run: |
+        if [ -z "$ADMOB_APP_ID_IOS" ]; then
+          echo "ADMOB_APP_ID_IOS secret is empty."
+          exit 1
+        fi
+
+        if [ -z "$ADMOB_IOS_REWARDED" ]; then
+          echo "ADMOB_IOS_REWARDED secret is empty."
+          exit 1
+        fi
+
+        if [ -z "$ADMOB_IOS_INTERSTITIAL" ]; then
+          echo "ADMOB_IOS_INTERSTITIAL secret is empty."
+          exit 1
+        fi
+
+    - name: Inject AdMob App ID
+      run: |
+        PLIST="ios/App/App/Info.plist"
+        sed -i '' "s#ca-app-pub-3940256099942544~1458002511#${{ secrets.ADMOB_APP_ID_IOS }}#g" "$PLIST"
+
+    - name: Build Web App
+      run: npm run build
+      env:
+        VITE_REVENUECAT_ANDROID_API_KEY: ${{ secrets.REVENUECAT_ANDROID_API_KEY }}
+        VITE_REVENUECAT_IOS_API_KEY: ${{ secrets.REVENUECAT_IOS_API_KEY }}
+        VITE_ADMOB_IOS_REWARDED: ${{ secrets.ADMOB_IOS_REWARDED }}
+        VITE_ADMOB_IOS_INTERSTITIAL: ${{ secrets.ADMOB_IOS_INTERSTITIAL }}
+
+    - name: Sync iOS Project
+      run: npx cap sync ios
+
+    - name: Ensure RevenueCat SPM shim exists
+      run: node script/fix-revenuecat-spm.mjs
+
+    - name: Apply iOS build number
+      run: |
+        cd ios/App
+        xcrun agvtool new-version -all "$APP_BUILD_NUMBER"
+        grep -n "CURRENT_PROJECT_VERSION = $APP_BUILD_NUMBER;" App.xcodeproj/project.pbxproj
+
+    - name: Install CocoaPods dependencies
+      run: |
+        if [ -f ios/App/Podfile ]; then
+          cd ios/App
+          pod install
+          
+          # Patch PurchasesHybridCommon (v11.1.1) for Xcode 16 / iOS 18 StoreKit namespace collision
+          # StoreKit introduced Product.SubscriptionPeriod which is available as SubscriptionPeriod
+          # and clashes with RevenueCat.SubscriptionPeriod in swift extensions.
+          find Pods/PurchasesHybridCommon -name "StoreProduct+HybridAdditions.swift" -exec sed -i '' 's/subscriptionPeriod: SubscriptionPeriod/subscriptionPeriod: RevenueCat.SubscriptionPeriod/g' {} +
+          find Pods/PurchasesHybridCommon -name "StoreProduct+HybridAdditions.swift" -exec sed -i '' 's/subscriptionPeriodUnit: SubscriptionPeriod.Unit/subscriptionPeriodUnit: RevenueCat.SubscriptionPeriod.Unit/g' {} +
+        else
+          echo "No Podfile found, skipping pod install."
+        fi
+
+    - name: Reset SPM Cache
+      run: rm -rf ~/Library/Caches/org.swift.swiftpm/artifacts
+
+    - name: Install signing assets
+      run: |
+        if [ -z "$P12_BASE64" ] || [ -z "$P12_PASSWORD" ] || [ -z "$PROVISIONING_PROFILE_BASE64" ]; then
+          echo "Missing one or more required GitHub secrets: P12_BASE64, P12_PASSWORD, PROVISIONING_PROFILE_BASE64"
+          exit 1
+        fi
+
+        CERT_PATH="$RUNNER_TEMP/signing_certificate.p12"
+        PROFILE_PATH="$RUNNER_TEMP/profile.mobileprovision"
+        KEYCHAIN_PATH="$RUNNER_TEMP/build-signing.keychain-db"
+        KEYCHAIN_PASSWORD="$(uuidgen)"
+
+        echo "$P12_BASE64" | base64 -D > "$CERT_PATH"
+        echo "$PROVISIONING_PROFILE_BASE64" | base64 -D > "$PROFILE_PATH"
+
+        security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+        security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+        security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+        security import "$CERT_PATH" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+        security list-keychains -d user -s "$KEYCHAIN_PATH" ~/Library/Keychains/login.keychain-db
+        security default-keychain -d user -s "$KEYCHAIN_PATH"
+        security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+        IDENTITIES_OUTPUT=$(security find-identity -v -p codesigning "$KEYCHAIN_PATH" 2>&1)
+        echo "$IDENTITIES_OUTPUT"
+        SIGNING_IDENTITY=$(printf '%s\n' "$IDENTITIES_OUTPUT" | awk -F'"' '/"[^"]+"/ { print $2; exit }')
+        if [ -z "$SIGNING_IDENTITY" ]; then
+          echo "No signing identity with private key was found in the imported keychain."
+          exit 1
+        fi
+
+        mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+
+        PROFILE_PLIST="$RUNNER_TEMP/profile.plist"
+        security cms -D -i "$PROFILE_PATH" > "$PROFILE_PLIST"
+
+        PROFILE_UUID=$(/usr/libexec/PlistBuddy -c "Print :UUID" "$PROFILE_PLIST")
+        PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" "$PROFILE_PLIST")
+        TEAM_ID=$(/usr/libexec/PlistBuddy -c "Print :TeamIdentifier:0" "$PROFILE_PLIST")
+        APP_IDENTIFIER=$(/usr/libexec/PlistBuddy -c "Print :Entitlements:application-identifier" "$PROFILE_PLIST")
+        BUNDLE_ID="${APP_IDENTIFIER#${TEAM_ID}.}"
+
+        if /usr/libexec/PlistBuddy -c "Print :ProvisionsAllDevices" "$PROFILE_PLIST" >/dev/null 2>&1; then
+          EXPORT_METHOD="enterprise"
+        elif /usr/libexec/PlistBuddy -c "Print :ProvisionedDevices" "$PROFILE_PLIST" >/dev/null 2>&1; then
+          GET_TASK_ALLOW=$(/usr/libexec/PlistBuddy -c "Print :Entitlements:get-task-allow" "$PROFILE_PLIST")
+          if [ "$GET_TASK_ALLOW" = "true" ]; then
+            EXPORT_METHOD="development"
+          else
+            EXPORT_METHOD="ad-hoc"
+          fi
+        else
+          EXPORT_METHOD="app-store"
+        fi
+
+        cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
+
+        {
+          echo "PROFILE_UUID=$PROFILE_UUID"
+          echo "PROFILE_NAME=$PROFILE_NAME"
+          echo "TEAM_ID=$TEAM_ID"
+          echo "BUNDLE_ID=$BUNDLE_ID"
+          echo "EXPORT_METHOD=$EXPORT_METHOD"
+          echo "KEYCHAIN_PATH=$KEYCHAIN_PATH"
+          echo "SIGNING_IDENTITY=$SIGNING_IDENTITY"
+        } >> "$GITHUB_ENV"
+
+    - name: Archive signed iOS app
+      run: |
+        if [ -f "ios/App/App.xcworkspace/contents.xcworkspacedata" ]; then
+          XCODE_TARGET=(-workspace "ios/App/App.xcworkspace")
+        else
+          XCODE_TARGET=(-project "ios/App/App.xcodeproj")
+        fi
+
+        PBXPROJ="ios/App/App.xcodeproj/project.pbxproj"
+
+        # Inject signing settings into the App target's project file only.
+        # We MUST NOT use xcodebuild command-line build setting overrides
+        # because they apply globally to ALL targets, including Pods
+        # framework targets that do not support provisioning profiles.
+        sed -i '' "s/PROVISIONING_PROFILE_SPECIFIER = \"\";/PROVISIONING_PROFILE_SPECIFIER = \"${PROFILE_NAME}\";/g" "$PBXPROJ"
+        sed -i '' "s/DEVELOPMENT_TEAM = \"\";/DEVELOPMENT_TEAM = \"${TEAM_ID}\";/g" "$PBXPROJ"
+
+        # Replace CODE_SIGN_IDENTITY for the Release (Distribution) config.
+        sed -i '' "s/CODE_SIGN_IDENTITY = \"Apple Distribution\";/CODE_SIGN_IDENTITY = \"${SIGNING_IDENTITY}\";/g" "$PBXPROJ"
+
+        xcodebuild \
+          "${XCODE_TARGET[@]}" \
+          -scheme App \
+          -configuration Release \
+          -destination "generic/platform=iOS" \
+          -archivePath "$RUNNER_TEMP/App.xcarchive" \
+          archive
+
+        ARCHIVE_APP_PATH=$(find "$RUNNER_TEMP/App.xcarchive/Products/Applications" -maxdepth 1 -name "*.app" | head -n 1)
+        if [ -z "$ARCHIVE_APP_PATH" ]; then
+          echo "Could not locate archived .app bundle."
+          exit 1
+        fi
+
+        ARCHIVE_PLIST="$ARCHIVE_APP_PATH/Info.plist"
+        ACTUAL_BUILD_NUMBER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$ARCHIVE_PLIST")
+        echo "Archived CFBundleVersion=$ACTUAL_BUILD_NUMBER"
+        if [ "$ACTUAL_BUILD_NUMBER" != "$APP_BUILD_NUMBER" ]; then
+          echo "Archive build number mismatch. Expected $APP_BUILD_NUMBER but found $ACTUAL_BUILD_NUMBER"
+          exit 1
+        fi
+
+    - name: Export signed IPA
+      run: |
+        EXPORT_METHOD_VALUE="$EXPORT_METHOD"
+        if [ "$EXPORT_METHOD_VALUE" = "app-store" ]; then
+          EXPORT_METHOD_VALUE="app-store-connect"
+        fi
+
+        cat > "$RUNNER_TEMP/exportOptions.plist" <<EOF
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0">
+        <dict>
+          <key>method</key>
+          <string>$EXPORT_METHOD_VALUE</string>
+          <key>provisioningProfiles</key>
+          <dict>
+            <key>$BUNDLE_ID</key>
+            <string>$PROFILE_NAME</string>
+          </dict>
+          <key>signingCertificate</key>
+          <string>$SIGNING_IDENTITY</string>
+          <key>signingStyle</key>
+          <string>manual</string>
+          <key>teamID</key>
+          <string>$TEAM_ID</string>
+          <key>stripSwiftSymbols</key>
+          <true/>
+          <key>compileBitcode</key>
+          <false/>
+        </dict>
+        </plist>
+        EOF
+
+        mkdir -p build/ios
+        xcodebuild \
+          -exportArchive \
+          -archivePath "$RUNNER_TEMP/App.xcarchive" \
+          -exportOptionsPlist "$RUNNER_TEMP/exportOptions.plist" \
+          -exportPath build/ios
+
+        IPA_PATH=$(find build/ios -maxdepth 1 -name "*.ipa" | head -n 1)
+        if [ -z "$IPA_PATH" ]; then
+          echo "No IPA was exported."
+          exit 1
+        fi
+
+        IPA_TMP_DIR="$RUNNER_TEMP/ipa_contents"
+        rm -rf "$IPA_TMP_DIR"
+        mkdir -p "$IPA_TMP_DIR"
+        unzip -q "$IPA_PATH" -d "$IPA_TMP_DIR"
+
+        IPA_APP_PATH=$(find "$IPA_TMP_DIR/Payload" -maxdepth 1 -name "*.app" | head -n 1)
+        if [ -z "$IPA_APP_PATH" ]; then
+          echo "Could not locate exported .app bundle inside IPA."
+          exit 1
+        fi
+
+        IPA_PLIST="$IPA_APP_PATH/Info.plist"
+        EXPORTED_BUILD_NUMBER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$IPA_PLIST")
+        echo "Exported IPA CFBundleVersion=$EXPORTED_BUILD_NUMBER"
+        if [ "$EXPORTED_BUILD_NUMBER" != "$APP_BUILD_NUMBER" ]; then
+          echo "Exported IPA build number mismatch. Expected $APP_BUILD_NUMBER but found $EXPORTED_BUILD_NUMBER"
+          exit 1
+        fi
+
+    - name: Upload iOS IPA Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: ios-app-signed
+        path: build/ios/*.ipa

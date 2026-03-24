@@ -1,0 +1,438 @@
+{
+"first_catch": {
+"title": "Prima cattura",
+"description": "Cattura il tuo primo pesce."
+},
+"bubble_5": {
+"title": "Cacciatore di Bubble Fish",
+"description": "Cattura 5 Bubble Fish."
+},
+"bubble_50": {
+"title": "Tempesta di Bubble Fish",
+"description": "Cattura 50 Bubble Fish."
+},
+"sakura_5": {
+"title": "Fiore di ciliegio",
+"description": "Cattura 5 Sakura Fish."
+},
+"sakura_50": {
+"title": "Pioggia di Sakura Fish",
+"description": "Cattura 50 Sakura Fish."
+},
+"zap_1": {
+"title": "Scioccato",
+"description": "Cattura il tuo primo Zap Fish."
+},
+"zap_10": {
+"title": "Cacciatore di tempeste",
+"description": "Cattura 10 Zap Fish."
+},
+"lava_1": {
+"title": "Tocco di lava",
+"description": "Cattura il tuo primo Lava Fish."
+},
+"lava_10": {
+"title": "Pescatore vulcanico",
+"description": "Cattura 10 Lava Fish."
+},
+"moon_1": {
+"title": "Al chiaro di luna",
+"description": "Cattura il tuo primo Moon Fish."
+},
+"moon_10": {
+"title": "Pescatore lunare",
+"description": "Cattura 10 Moon Fish."
+},
+"candy_10": {
+"title": "Pesca dolce",
+"description": "Cattura 10 Candy Fish."
+},
+"crystal_1": {
+"title": "Chiarezza cristallina",
+"description": "Cattura il tuo primo Crystal Fish."
+},
+"crystal_10": {
+"title": "Collezionista di cristalli",
+"description": "Cattura 10 Crystal Fish."
+},
+"leaf_10": {
+"title": "Sussurro di foglia",
+"description": "Cattura 10 Leaf Fish."
+},
+"tide_1": {
+"title": "Momento di marea",
+"description": "Cattura il tuo primo Tide Fish."
+},
+"tide_10": {
+"title": "Maestro delle maree",
+"description": "Cattura 10 Tide Fish."
+},
+"mushroom_1": {
+"title": "Tocco velenoso",
+"description": "Cattura il tuo primo Mushroom Fish."
+},
+"mushroom_5": {
+"title": "Foresta di funghi",
+"description": "Cattura 5 Mushroom Fish."
+},
+"galaxy_1": {
+"title": "Porta galattica",
+"description": "Cattura il tuo primo Galaxy Fish."
+},
+"galaxy_5": {
+"title": "Raccoglitore di stelle",
+"description": "Cattura 5 Galaxy Fish."
+},
+"king_1": {
+"title": "Arriva il re",
+"description": "Cattura il tuo primo King Fish."
+},
+"king_5": {
+"title": "Cacciatore di King Fish",
+"description": "Cattura 5 King Fish."
+},
+"king_10": {
+"title": "Pescatore incoronato",
+"description": "Cattura 10 King Fish."
+},
+"doubloon_10": {
+"title": "Oro perduto",
+"description": "Cattura 10 dobloni d'oro."
+},
+"shell_10": {
+"title": "Voce del mare",
+"description": "Cattura 10 conchiglie."
+},
+"catch_100": {
+"title": "Club dei cento",
+"description": "Cattura 100 pesci in totale."
+},
+"catch_500": {
+"title": "Maestro delle reti",
+"description": "Cattura 500 pesci in totale."
+},
+"catch_1000": {
+"title": "Maestro del mare",
+"description": "Cattura 1.000 pesci in totale."
+},
+"all_types": {
+"title": "Collezione completa",
+"description": "Cattura ogni tipo di pesce almeno una volta."
+},
+"boat_t1": {
+"title": "Salpa",
+"description": "Fai il tuo primo viaggio con The Dinghy."
+},
+"boat_t2": {
+"title": "Vela dipinta",
+"description": "Acquista The Painted Skiff."
+},
+"boat_t3": {
+"title": "Potenza della vetroresina",
+"description": "Acquista The Fiberglass."
+},
+"boat_t4": {
+"title": "Ruggito del motore",
+"description": "Acquista The Motor Cruiser."
+},
+"boat_t5": {
+"title": "Come il vento",
+"description": "Acquista The Speedster."
+},
+"boat_t6": {
+"title": "Peschereccio",
+"description": "Acquista The Trawler."
+},
+"boat_t7": {
+"title": "Nave del capitano",
+"description": "Acquista The Captain's Vessel."
+},
+"boat_t8": {
+"title": "Ricercatore",
+"description": "Acquista The Research Vessel."
+},
+"boat_t9": {
+"title": "Percorso del corsaro",
+"description": "Acquista The Corsair."
+},
+"boat_t10": {
+"title": "Capitano leggendario",
+"description": "Acquista The Legend."
+},
+"first_upgrade": {
+"title": "Prima mossa",
+"description": "Acquista un potenziamento qualsiasi."
+},
+"rod_max_any": {
+"title": "Canna d'acciaio",
+"description": "Potenzia al massimo la canna su qualsiasi barca."
+},
+"storage_max_any": {
+"title": "Stiva capiente",
+"description": "Potenzia al massimo lo stivaggio su qualsiasi barca."
+},
+"both_max_any": {
+"title": "Completamente equipaggiato",
+"description": "Potenzia al massimo sia la canna che lo stivaggio sulla stessa barca."
+},
+"legend_full": {
+"title": "Nave perfetta",
+"description": "Completa ogni potenziamento su The Legend."
+},
+"level_5": {
+"title": "Fuori da Dawnbreak",
+"description": "Completa i primi 5 livelli."
+},
+"level_10": {
+"title": "Benvenuti a Twilight Reef",
+"description": "Finisci Dawnbreak Cove (1-10)."
+},
+"level_20": {
+"title": "Oltre gli atolli",
+"description": "Finisci Twilight Reef (11-20)."
+},
+"level_30": {
+"title": "Porta dell'abisso",
+"description": "Finisci Whispering Atolls (21-30)."
+},
+"level_40": {
+"title": "Tempesta superata",
+"description": "Finisci Abyssal Blue (31-40)."
+},
+"level_50": {
+"title": "A metà strada",
+"description": "Finisci Tempest Strait (41-50)."
+},
+"level_60": {
+"title": "Sotto l'aurora",
+"description": "Finisci Aurora Depths (51-60)."
+},
+"level_70": {
+"title": "Sotto la Crimson Moon",
+"description": "Finisci Crimson Moon (61-70)."
+},
+"level_80": {
+"title": "Sopravvissuto al Chaos Vortex",
+"description": "Finisci Chaos Vortex (71-80)."
+},
+"level_90": {
+"title": "Sentiero del Paragone",
+"description": "Finisci il sentiero del paragone (81-90)."
+},
+"level_100": {
+"title": "Legend's End",
+"description": "Completa ogni regione. Ora la leggenda sei tu."
+},
+"no_death_10": {
+"title": "Canna indistruttibile",
+"description": "Completa i primi 10 livelli senza rompere la canna."
+},
+"combo_2": {
+"title": "2 di fila!",
+"description": "Crea una catena combo di 2 colpi."
+},
+"combo_5": {
+"title": "In fiamme!",
+"description": "Crea una catena combo di 5 colpi."
+},
+"combo_7": {
+"title": "Inarrestabile!",
+"description": "Crea una catena combo di 7 colpi."
+},
+"combo_10": {
+"title": "Modalità Poseidone",
+"description": "Crea una catena combo di 10 colpi."
+},
+"combo_10_once": {
+"title": "Un solo respiro",
+"description": "Raggiungi una catena combo di 10 colpi in una singola sessione."
+},
+"use_harpoon": {
+"title": "Fiocina lanciata",
+"description": "Usa la fiocina per la prima volta."
+},
+"use_net": {
+"title": "Getta la rete",
+"description": "Usa la rete per la prima volta."
+},
+"use_tnt": {
+"title": "Ora del boom",
+"description": "Usa la dinamite per la prima volta."
+},
+"use_anchor": {
+"title": "Getta l'ancora",
+"description": "Usa il potenziatore ancora per la prima volta."
+},
+"all_boosters": {
+"title": "Arsenale completo",
+"description": "Usa ogni tipo di potenziatore almeno una volta."
+},
+"harpoon_multi": {
+"title": "Spiedino",
+"description": "Cattura 3 o più pesci con un solo colpo di fiocina."
+},
+"tnt_5_once": {
+"title": "Esplosivo",
+"description": "Distruggi 5 o più pesci con un solo uso di dinamite."
+},
+"first_curse": {
+"title": "Prima maledizione",
+"description": "Completa il tuo primo livello maledetto."
+},
+"curse_heavy_waters": {
+"title": "Acque pesanti",
+"description": "Completa la maledizione Acque pesanti."
+},
+"curse_fast_current": {
+"title": "Corrente rapida",
+"description": "Completa la maledizione Corrente rapida."
+},
+"curse_blind_spot": {
+"title": "Punto cieco",
+"description": "Completa la maledizione Punto cieco."
+},
+"curse_reverse_current": {
+"title": "Corrente inversa",
+"description": "Completa la maledizione Corrente inversa."
+},
+"curse_double_damage": {
+"title": "Doppio dolore",
+"description": "Completa la maledizione Doppio danno."
+},
+"curse_economic_crisis": {
+"title": "Crisi economica",
+"description": "Completa la maledizione Crisi economica."
+},
+"curse_countdown": {
+"title": "Conto alla rovescia",
+"description": "Completa la maledizione Conto alla rovescia."
+},
+"curse_skeleton_army": {
+"title": "Esercito di scheletri",
+"description": "Completa la maledizione Esercito di scheletri."
+},
+"curse_fish_escape": {
+"title": "Pesci in fuga",
+"description": "Completa la maledizione Fuga dei pesci."
+},
+"curse_time_bomb": {
+"title": "Bomba a orologeria",
+"description": "Completa la maledizione Bomba a orologeria."
+},
+"curse_dark_matter": {
+"title": "Materia oscura",
+"description": "Completa la maledizione Materia oscura."
+},
+"curse_chain_reaction": {
+"title": "Reazione a catena",
+"description": "Completa la maledizione Reazione a catena."
+},
+"curse_invisible_fish": {
+"title": "Pesci invisibili",
+"description": "Completa la maledizione Pesci invisibili."
+},
+"curse_reverse_market": {
+"title": "Mercato inverso",
+"description": "Completa la maledizione Mercato inverso."
+},
+"curse_random_loop": {
+"title": "Loop casuale",
+"description": "Completa la maledizione Loop casuale."
+},
+"curse_reverse_weight": {
+"title": "Peso inverso",
+"description": "Completa la maledizione Peso inverso."
+},
+"curse_random_curse": {
+"title": "Gioco d'azzardo",
+"description": "Completa la maledizione Maledizione casuale."
+},
+"curse_combo_1": {
+"title": "Doppio problema",
+"description": "Completa Combo 1 (Acque pesanti + Corrente rapida)."
+},
+"curse_combo_2": {
+"title": "Disastro economico",
+"description": "Completa Combo 2 (Crisi economica + Doppio danno)."
+},
+"curse_combo_3": {
+"title": "Triplo problema",
+"description": "Completa Combo 3 (Acque pesanti + Corrente rapida + Crisi economica)."
+},
+"curse_final_1": {
+"title": "Contre l'incubo",
+"description": "Completa Finale 1 (Pesci invisibili + Esercito di scheletri + Doppio danno)."
+},
+"curse_final_2": {
+"title": "Momento del collasso",
+"description": "Completa Finale 2 (Conto alla rovescia + Reazione a catena + Corrente rapida)."
+},
+"curse_final_3": {
+"title": "Crollo del mercato",
+"description": "Completa Finale 3 (Mercato inverso + Fuga dei pesci)."
+},
+"curse_one_chance": {
+"title": "Un'unica possibilità",
+"description": "Completa la maledizione Un'unica possibilità."
+},
+"all_curses": {
+"title": "Spezza-maledizioni",
+"description": "Completa tutte le 24 maledizioni almeno una volta."
+},
+"score_1000": {
+"title": "Punteggio da principiante",
+"description": "Ottieni 1.000 punti."
+},
+"score_10000": {
+"title": "Grande pescatore",
+"description": "Ottieni 10.000 punti."
+},
+"score_50000": {
+"title": "Punteggio leggendario",
+"description": "Ottieni 50.000 punti."
+},
+"coins_1000": {
+"title": "Sacco di soldi",
+"description": "Accumula 1.000 monete permanenti."
+},
+"coins_10000": {
+"title": "Stanza del tesoro",
+"description": "Accumula 10.000 monete permanenti."
+},
+"personal_best": {
+"title": "Record infranto",
+"description": "Salva il tuo primo record personale."
+},
+"sink_once": {
+"title": "Capitano affondato",
+"description": "Affonda la barca in una sessione."
+},
+"rod_break_5": {
+"title": "Nemesi della canna",
+"description": "Rompi la canna 5 volte."
+},
+"play_midnight": {
+"title": "Cacciatore notturno",
+"description": "Gioca tra mezzanotte e le 05:00."
+},
+"full_storage": {
+"title": "Stivato al massimo",
+"description": "Riempi completamente lo stivaggio."
+},
+"catch_during_curse": {
+"title": "Re sotto la maledizione",
+"description": "Cattura un King Fish mentre una maledizione è attiva."
+},
+"whirlpool_escape": {
+"title": "Fuga dal vortice",
+"description": "Cattura un pesce con successo mentre un vortice è attivo."
+},
+"skeleton_curse_king": {
+"title": "Re tra le ossa",
+"description": "Cattura un King Fish mentre la maledizione dell'esercito di scheletri è attiva."
+},
+"anchor_full_storage": {
+"title": "Ultimo respiro",
+"description": "Usa il potenziatore ancora mentre lo stivaggio è pieno."
+}
+}

@@ -1,0 +1,438 @@
+{
+"first_catch": {
+"title": "Primeira Captura",
+"description": "Pegue seu primeiro peixe."
+},
+"bubble_5": {
+"title": "Caçador de Bubble Fish",
+"description": "Pegue 5 Bubble Fish."
+},
+"bubble_50": {
+"title": "Tempestade de Bubble Fish",
+"description": "Pegue 50 Bubble Fish."
+},
+"sakura_5": {
+"title": "Flor de Cerejeira",
+"description": "Pegue 5 Sakura Fish."
+},
+"sakura_50": {
+"title": "Chuva de Sakura Fish",
+"description": "Pegue 50 Sakura Fish."
+},
+"zap_1": {
+"title": "Eletrizado",
+"description": "Pegue seu primeiro Zap Fish."
+},
+"zap_10": {
+"title": "Caçador de Tempestades",
+"description": "Pegue 10 Zap Fish."
+},
+"lava_1": {
+"title": "Toque de Lava",
+"description": "Pegue seu primeiro Lava Fish."
+},
+"lava_10": {
+"title": "Pescador Vulcânico",
+"description": "Pegue 10 Lava Fish."
+},
+"moon_1": {
+"title": "Ao Luar",
+"description": "Pegue seu primeiro Moon Fish."
+},
+"moon_10": {
+"title": "Pescador Lunar",
+"description": "Pegue 10 Moon Fish."
+},
+"candy_10": {
+"title": "Pesca Doce",
+"description": "Pegue 10 Candy Fish."
+},
+"crystal_1": {
+"title": "Clareza de Cristal",
+"description": "Pegue seu primeiro Crystal Fish."
+},
+"crystal_10": {
+"title": "Coletor de Crystal Fish",
+"description": "Pegue 10 Crystal Fish."
+},
+"leaf_10": {
+"title": "Sussurro de Folha",
+"description": "Pegue 10 Leaf Fish."
+},
+"tide_1": {
+"title": "Momento da Maré",
+"description": "Pegue seu primeiro Tide Fish."
+},
+"tide_10": {
+"title": "Mestre da Maré",
+"description": "Pegue 10 Tide Fish."
+},
+"mushroom_1": {
+"title": "Toque Venenoso",
+"description": "Pegue seu primeiro Mushroom Fish."
+},
+"mushroom_5": {
+"title": "Floresta de Mushroom Fish",
+"description": "Pegue 5 Mushroom Fish."
+},
+"galaxy_1": {
+"title": "Portão da Galáxia",
+"description": "Pegue seu primeiro Galaxy Fish."
+},
+"galaxy_5": {
+"title": "Coletor de Estrelas",
+"description": "Pegue 5 Galaxy Fish."
+},
+"king_1": {
+"title": "O Rei Chegou",
+"description": "Pegue seu primeiro King Fish."
+},
+"king_5": {
+"title": "Caçador de King Fish",
+"description": "Pegue 5 King Fish."
+},
+"king_10": {
+"title": "Pescador Coroado",
+"description": "Pegue 10 King Fish."
+},
+"doubloon_10": {
+"title": "Ouro Perdido",
+"description": "Pegue 10 Dobrões de Ouro."
+},
+"shell_10": {
+"title": "Voz do Mar",
+"description": "Pegue 10 Conchas."
+},
+"catch_100": {
+"title": "Clube dos Cem",
+"description": "Pegue 100 peixes no total."
+},
+"catch_500": {
+"title": "Mestre da Rede",
+"description": "Pegue 500 peixes no total."
+},
+"catch_1000": {
+"title": "Mestre do Mar",
+"description": "Pegue 1.000 peixes no total."
+},
+"all_types": {
+"title": "Coleção Completa",
+"description": "Pegue cada tipo de peixe pelo menos uma vez."
+},
+"boat_t1": {
+"title": "Zarpar",
+"description": "Faça sua primeira viagem com The Dinghy."
+},
+"boat_t2": {
+"title": "Vela Pintada",
+"description": "Compre The Painted Skiff."
+},
+"boat_t3": {
+"title": "Poder da Fibra",
+"description": "Compre The Fiberglass."
+},
+"boat_t4": {
+"title": "Ronco do Motor",
+"description": "Compre The Motor Cruiser."
+},
+"boat_t5": {
+"title": "Como o Vento",
+"description": "Compre The Speedster."
+},
+"boat_t6": {
+"title": "Embarcação de Pesca",
+"description": "Compre The Trawler."
+},
+"boat_t7": {
+"title": "Navio do Capitão",
+"description": "Compre The Captain's Vessel."
+},
+"boat_t8": {
+"title": "Pesquisador",
+"description": "Compre The Research Vessel."
+},
+"boat_t9": {
+"title": "Caminho do Corsário",
+"description": "Compre The Corsair."
+},
+"boat_t10": {
+"title": "Capitão Lendário",
+"description": "Compre The Legend."
+},
+"first_upgrade": {
+"title": "Primeiro Passo",
+"description": "Compre qualquer melhoria."
+},
+"rod_max_any": {
+"title": "Vara de Aço",
+"description": "Melhore ao máximo a vara em qualquer barco."
+},
+"storage_max_any": {
+"title": "Lugar de sobra",
+"description": "Melhore ao máximo o armazenamento em qualquer barco."
+},
+"both_max_any": {
+"title": "Totalmente Equipado",
+"description": "Melhore ao máximo a vara e o armazenamento no mesmo barco."
+},
+"legend_full": {
+"title": "Navio Perfeito",
+"description": "Complete cada melhoria no The Legend."
+},
+"level_5": {
+"title": "Fora de Dawnbreak",
+"description": "Complete os primeiros 5 níveis."
+},
+"level_10": {
+"title": "Bem-vindo ao Twilight Reef",
+"description": "Termine Dawnbreak Cove (1-10)."
+},
+"level_20": {
+"title": "Passando pelos Atóis",
+"description": "Termine Twilight Reef (11-20)."
+},
+"level_30": {
+"title": "Portão do Abismo",
+"description": "Termine Whispering Atolls (21-30)."
+},
+"level_40": {
+"title": "Tempestade Passada",
+"description": "Termine Abyssal Blue (31-40)."
+},
+"level_50": {
+"title": "Metade do Caminho",
+"description": "Termine Tempest Strait (41-50)."
+},
+"level_60": {
+"title": "Sob a Aurora",
+"description": "Termine Aurora Depths (51-60)."
+},
+"level_70": {
+"title": "Sob a Crimson Moon",
+"description": "Termine Crimson Moon (61-70)."
+},
+"level_80": {
+"title": "Sobreviveu ao Chaos Vortex",
+"description": "Termine Chaos Vortex (71-80)."
+},
+"level_90": {
+"title": "Trilha do Paragon",
+"description": "Termine a Corrida do Paragon (81-90)."
+},
+"level_100": {
+"title": "Legend's End",
+"description": "Complete cada região. Você é a lenda agora."
+},
+"no_death_10": {
+"title": "Vara Inquebrável",
+"description": "Complete os primeiros 10 níveis sem quebrar sua vara."
+},
+"combo_2": {
+"title": "2 em Seguida!",
+"description": "Crie uma sequência de combo de 2 acertos."
+},
+"combo_5": {
+"title": "Pegando Fogo!",
+"description": "Crie uma sequência de combo de 5 acertos."
+},
+"combo_7": {
+"title": "Imparável!",
+"description": "Crie uma sequência de combo de 7 acertos."
+},
+"combo_10": {
+"title": "Modo Poseidon",
+"description": "Crie uma sequência de combo de 10 acertos."
+},
+"combo_10_once": {
+"title": "Um Único Fôlego",
+"description": "Alcance uma sequência de combo de 10 acertos em uma única partida."
+},
+"use_harpoon": {
+"title": "Arpão Disparado",
+"description": "Use o arpão pela primeira vez."
+},
+"use_net": {
+"title": "Lançar a Rede",
+"description": "Use a rede pela primeira vez."
+},
+"use_tnt": {
+"title": "Hora do Bum",
+"description": "Use TNT pela primeira vez."
+},
+"use_anchor": {
+"title": "Soltar Âncora",
+"description": "Use o impulsionador de âncora pela primeira vez."
+},
+"all_boosters": {
+"title": "Arsenal Completo",
+"description": "Use todos os tipos de impulsionadores pelo menos uma vez."
+},
+"harpoon_multi": {
+"title": "Espetado",
+"description": "Pegue 3 ou mais peixes com um único disparo de arpão."
+},
+"tnt_5_once": {
+"title": "Explosivo",
+"description": "Destrua 5 ou mais peixes com um uso de TNT."
+},
+"first_curse": {
+"title": "Primeira Maldição",
+"description": "Complete seu primeiro nível amaldiçoado."
+},
+"curse_heavy_waters": {
+"title": "Águas Pesadas",
+"description": "Complete a maldição Águas Pesadas."
+},
+"curse_fast_current": {
+"title": "Corrente Rápida",
+"description": "Complete a maldição Corrente Rápida."
+},
+"curse_blind_spot": {
+"title": "Ponto Cego",
+"description": "Complete a maldição Ponto Cego."
+},
+"curse_reverse_current": {
+"title": "Corrente Reversa",
+"description": "Complete a maldição Corrente Reversa."
+},
+"curse_double_damage": {
+"title": "Dor Dobrada",
+"description": "Complete a maldição Dano Dobrado."
+},
+"curse_economic_crisis": {
+"title": "Crise Econômica",
+"description": "Complete a maldição Crise Econômica."
+},
+"curse_countdown": {
+"title": "Contagem Regressiva",
+"description": "Complete a maldição Contagem Regressiva."
+},
+"curse_skeleton_army": {
+"title": "Exército de Esqueletos",
+"description": "Complete a maldição Exército de Esqueletos."
+},
+"curse_fish_escape": {
+"title": "Peixes Fugindo",
+"description": "Complete a maldição Fuga de Peixes."
+},
+"curse_time_bomb": {
+"title": "Bomba-Relógio",
+"description": "Complete a maldição Bomba-Relógio."
+},
+"curse_dark_matter": {
+"title": "Matéria Escura",
+"description": "Complete a maldição Matéria Escura."
+},
+"curse_chain_reaction": {
+"title": "Reação em Cadeia",
+"description": "Complete a maldição Reação em Cadeia."
+},
+"curse_invisible_fish": {
+"title": "Peixes Invisíveis",
+"description": "Complete a maldição Peixes Invisíveis."
+},
+"curse_reverse_market": {
+"title": "Mercado Reverso",
+"description": "Complete a maldição Mercado Reverso."
+},
+"curse_random_loop": {
+"title": "Loop Aleatório",
+"description": "Complete a maldição Loop Aleatório."
+},
+"curse_reverse_weight": {
+"title": "Peso Reverso",
+"description": "Complete a maldição Peso Reverso."
+},
+"curse_random_curse": {
+"title": "Jogo de Azar",
+"description": "Complete a maldição Maldição Aleatória."
+},
+"curse_combo_1": {
+"title": "Problema em Dobro",
+"description": "Complete o Combo 1 (Águas Pesadas + Corrente Rápida)."
+},
+"curse_combo_2": {
+"title": "Desastre Econômico",
+"description": "Complete o Combo 2 (Crise Econômica + Dano Dobrado)."
+},
+"curse_combo_3": {
+"title": "Problema Triplo",
+"description": "Complete o Combo 3 (Águas Pesadas + Corrente Rápida + Crise Econômica)."
+},
+"curse_final_1": {
+"title": "Contra o Pesadelo",
+"description": "Complete o Final 1 (Peixes Invisíveis + Exército de Esqueletos + Dano Dobrado)."
+},
+"curse_final_2": {
+"title": "Momento do Colapso",
+"description": "Complete o Final 2 (Contagem Regressiva + Reação em Cadeia + Corrente Rápida)."
+},
+"curse_final_3": {
+"title": "Quebra do Mercado",
+"description": "Complete o Final 3 (Mercado Reverso + Fuga de Peixes)."
+},
+"curse_one_chance": {
+"title": "Uma Chance",
+"description": "Complete a maldição Uma Chance."
+},
+"all_curses": {
+"title": "Quebrador de Maldições",
+"description": "Complete todas as 24 maldições pelo menos uma vez."
+},
+"score_1000": {
+"title": "Pontuação de Novato",
+"description": "Ganhe 1.000 pontos."
+},
+"score_10000": {
+"title": "Grande Pescador",
+"description": "Ganhe 10.000 pontos."
+},
+"score_50000": {
+"title": "Pontuação Lendária",
+"description": "Ganhe 50.000 pontos."
+},
+"coins_1000": {
+"title": "Ricaço",
+"description": "Acumule 1.000 moedas permanentes."
+},
+"coins_10000": {
+"title": "Sala do Tesouro",
+"description": "Acumule 10.000 moedas permanentes."
+},
+"personal_best": {
+"title": "Recorde Quebrado",
+"description": "Salve seu primeiro recorde pessoal."
+},
+"sink_once": {
+"title": "Capitão Naufragado",
+"description": "Afunde o barco em uma partida."
+},
+"rod_break_5": {
+"title": "Nêmesis da Vara",
+"description": "Quebre a vara 5 vezes."
+},
+"play_midnight": {
+"title": "Caçador Noturno",
+"description": "Jogue entre meia-noite e 05:00."
+},
+"full_storage": {
+"title": "Carga Máxima",
+"description": "Encha o armazenamento completamente."
+},
+"catch_during_curse": {
+"title": "Rei sob a Maldição",
+"description": "Pegue um King Fish enquanto uma maldição estiver ativa."
+},
+"whirlpool_escape": {
+"title": "Escapar do Redemoinho",
+"description": "Pegue um peixe com sucesso enquanto um redemoinho estiver ativo."
+},
+"skeleton_curse_king": {
+"title": "Rei entre Ossos",
+"description": "Pegue um King Fish enquanto a maldição Exército de Esqueletos estiver ativa."
+},
+"anchor_full_storage": {
+"title": "Último Fôlego",
+"description": "Use o impulsionador de âncora enquanto o armazenamento estiver cheio."
+}
+}

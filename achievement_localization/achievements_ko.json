@@ -1,0 +1,438 @@
+{
+"first_catch": {
+"title": "첫 낚시",
+"description": "첫 번째 물고기를 낚으세요."
+},
+"bubble_5": {
+"title": "Bubble Fish 사냥꾼",
+"description": "Bubble Fish 5마리를 낚으세요."
+},
+"bubble_50": {
+"title": "Bubble Fish 폭풍",
+"description": "Bubble Fish 50마리를 낚으세요."
+},
+"sakura_5": {
+"title": "벚꽃",
+"description": "Sakura Fish 5마리를 낚으세요."
+},
+"sakura_50": {
+"title": "Sakura Fish 비",
+"description": "Sakura Fish 50마리를 낚으세요."
+},
+"zap_1": {
+"title": "감전",
+"description": "첫 번째 Zap Fish를 낚으세요."
+},
+"zap_10": {
+"title": "폭풍 사냥꾼",
+"description": "Zap Fish 10마리를 낚으세요."
+},
+"lava_1": {
+"title": "용암의 손길",
+"description": "첫 번째 Lava Fish를 낚으세요."
+},
+"lava_10": {
+"title": "화산 낚시꾼",
+"description": "Lava Fish 10마리를 낚으세요."
+},
+"moon_1": {
+"title": "달빛",
+"description": "첫 번째 Moon Fish를 낚으세요."
+},
+"moon_10": {
+"title": "달 낚시꾼",
+"description": "Moon Fish 10마리를 낚으세요."
+},
+"candy_10": {
+"title": "달콤한 낚시",
+"description": "Candy Fish 10마리를 낚으세요."
+},
+"crystal_1": {
+"title": "수정처럼 맑은",
+"description": "첫 번째 Crystal Fish를 낚으세요."
+},
+"crystal_10": {
+"title": "수정 수집가",
+"description": "Crystal Fish 10마리를 낚으세요."
+},
+"leaf_10": {
+"title": "잎새의 속삭임",
+"description": "Leaf Fish 10마리를 낚으세요."
+},
+"tide_1": {
+"title": "조류의 순간",
+"description": "첫 번째 Tide Fish를 낚으세요."
+},
+"tide_10": {
+"title": "조류 마스터",
+"description": "Tide Fish 10마리를 낚으세요."
+},
+"mushroom_1": {
+"title": "독의 손길",
+"description": "첫 번째 Mushroom Fish를 낚으세요."
+},
+"mushroom_5": {
+"title": "버섯 숲",
+"description": "Mushroom Fish 5마리를 낚으세요."
+},
+"galaxy_1": {
+"title": "은하의 문",
+"description": "첫 번째 Galaxy Fish를 낚으세요."
+},
+"galaxy_5": {
+"title": "별 수집가",
+"description": "Galaxy Fish 5마리를 낚으세요."
+},
+"king_1": {
+"title": "왕의 강림",
+"description": "첫 번째 King Fish를 낚으세요."
+},
+"king_5": {
+"title": "King Fish 사냥꾼",
+"description": "King Fish 5마리를 낚으세요."
+},
+"king_10": {
+"title": "왕관을 쓴 낚시꾼",
+"description": "King Fish 10마리를 낚으세요."
+},
+"doubloon_10": {
+"title": "잃어버린 황금",
+"description": "황금 더블룬 10개를 낚으세요."
+},
+"shell_10": {
+"title": "바다의 목소리",
+"description": "조개 10개를 낚으세요."
+},
+"catch_100": {
+"title": "100 클럽",
+"description": "총 100마리의 물고기를 낚으세요."
+},
+"catch_500": {
+"title": "그물 마스터",
+"description": "총 500마리의 물고기를 낚으세요."
+},
+"catch_1000": {
+"title": "바다의 마스터",
+"description": "총 1,000마리의 물고기를 낚으세요."
+},
+"all_types": {
+"title": "완벽한 수집",
+"description": "모든 종류의 물고기를 최소 한 번씩 낚으세요."
+},
+"boat_t1": {
+"title": "항해 시작",
+"description": "The Dinghy와 함께 첫 항해를 떠나세요."
+},
+"boat_t2": {
+"title": "색칠된 돛",
+"description": "The Painted Skiff를 구매하세요."
+},
+"boat_t3": {
+"title": "파이버글래스의 힘",
+"description": "The Fiberglass를 구매하세요."
+},
+"boat_t4": {
+"title": "엔진 소리",
+"description": "The Motor Cruiser를 구매하세요."
+},
+"boat_t5": {
+"title": "바람처럼",
+"description": "The Speedster를 구매하세요."
+},
+"boat_t6": {
+"title": "어선",
+"description": "The Trawler를 구매하세요."
+},
+"boat_t7": {
+"title": "선장의 배",
+"description": "The Captain's Vessel을 구매하세요."
+},
+"boat_t8": {
+"title": "연구원",
+"description": "The Research Vessel을 구매하세요."
+},
+"boat_t9": {
+"title": "코르세어의 길",
+"description": "The Corsair를 구매하세요."
+},
+"boat_t10": {
+"title": "전설적인 선장",
+"description": "The Legend를 구매하세요."
+},
+"first_upgrade": {
+"title": "첫 발걸음",
+"description": "업그레이드를 하나라도 구매하세요."
+},
+"rod_max_any": {
+"title": "강철 낚싯대",
+"description": "아무 배에서나 낚싯대를 최대로 업그레이드하세요."
+},
+"storage_max_any": {
+"title": "커다란 창고",
+"description": "아무 배에서나 저장 공간을 최대로 업그레이드하세요."
+},
+"both_max_any": {
+"title": "완전 무장",
+"description": "같은 배에서 낚싯대와 저장 공간을 모두 최대로 업그레이드하세요."
+},
+"legend_full": {
+"title": "완벽한 배",
+"description": "The Legend의 모든 업그레이드를 완료하세요."
+},
+"level_5": {
+"title": "Dawnbreak를 벗어나",
+"description": "첫 5레벨을 완료하세요."
+},
+"level_10": {
+"title": "Twilight Reef에 오신 것을 환영합니다",
+"description": "Dawnbreak Cove (1-10)를 완료하세요."
+},
+"level_20": {
+"title": "아톨을 지나",
+"description": "Twilight Reef (11-20)를 완료하세요."
+},
+"level_30": {
+"title": "심연의 문",
+"description": "Whispering Atolls (21-30)를 완료하세요."
+},
+"level_40": {
+"title": "폭풍을 지나",
+"description": "Abyssal Blue (31-40)를 완료하세요."
+},
+"level_50": {
+"title": "절반의 여정",
+"description": "Tempest Strait (41-50)를 완료하세요."
+},
+"level_60": {
+"title": "오로라 아래",
+"description": "Aurora Depths (51-60)를 완료하세요."
+},
+"level_70": {
+"title": "Crimson Moon 아래에서",
+"description": "Crimson Moon (61-70)를 완료하세요."
+},
+"level_80": {
+"title": "Chaos Vortex에서 생존",
+"description": "Chaos Vortex (71-80)를 완료하세요."
+},
+"level_90": {
+"title": "파라곤의 흔적",
+"description": "파라곤의 여정 (81-90)을 완료하세요."
+},
+"level_100": {
+"title": "Legend's End",
+"description": "모든 지역을 완료하세요. 이제 당신이 전설입니다."
+},
+"no_death_10": {
+"title": "부러지지 않는 낚싯대",
+"description": "낚싯대를 부러뜨리지 않고 첫 10레벨을 완료하세요."
+},
+"combo_2": {
+"title": "2연속!",
+"description": "2회 콤보 체인을 쌓으세요."
+},
+"combo_5": {
+"title": "불타오르네!",
+"description": "5회 콤보 체인을 쌓으세요."
+},
+"combo_7": {
+"title": "멈출 수 없다!",
+"description": "7회 콤보 체인을 쌓으세요."
+},
+"combo_10": {
+"title": "포세이돈 모드",
+"description": "10회 콤보 체인을 쌓으세요."
+},
+"combo_10_once": {
+"title": "단 한 번의 호흡",
+"description": "단일 여정에서 10회 콤보 체인에 도달하세요."
+},
+"use_harpoon": {
+"title": "작살 발사",
+"description": "처음으로 작살을 사용하세요."
+},
+"use_net": {
+"title": "그물 던지기",
+"description": "처음으로 그물을 사용하세요."
+},
+"use_tnt": {
+"title": "폭발 시간",
+"description": "처음으로 TNT를 사용하세요."
+},
+"use_anchor": {
+"title": "닻 내리기",
+"description": "처음으로 앵커 부스터를 사용하세요."
+},
+"all_boosters": {
+"title": "모든 무기 사용",
+"description": "모든 종류의 부스터를 최소 한 번씩 사용하세요."
+},
+"harpoon_multi": {
+"title": "꼬치 꿰기",
+"description": "작살 한 발로 3마리 이상의 물고기를 낚으세요."
+},
+"tnt_5_once": {
+"title": "폭발적",
+"description": "TNT 한 번의 사용으로 5마리 이상의 물고기를 파괴하세요."
+},
+"first_curse": {
+"title": "첫 번째 저주",
+"description": "첫 번째 저주받은 레벨을 완료하세요."
+},
+"curse_heavy_waters": {
+"title": "무거운 물",
+"description": "무거운 물 저주를 완료하세요."
+},
+"curse_fast_current": {
+"title": "빠른 조류",
+"description": "빠른 조류 저주를 완료하세요."
+},
+"curse_blind_spot": {
+"title": "사각지대",
+"description": "사각지대 저주를 완료하세요."
+},
+"curse_reverse_current": {
+"title": "역류",
+"description": "역류 저주를 완료하세요."
+},
+"curse_double_damage": {
+"title": "두 배의 고통",
+"description": "두 배의 피해 저주를 완료하세요."
+},
+"curse_economic_crisis": {
+"title": "경제 위기",
+"description": "경제 위기 저주를 완료하세요."
+},
+"curse_countdown": {
+"title": "카운트다운",
+"description": "카운트다운 저주를 완료하세요."
+},
+"curse_skeleton_army": {
+"title": "해골 군단",
+"description": "해골 군단 저주를 완료하세요."
+},
+"curse_fish_escape": {
+"title": "탈출하는 물고기",
+"description": "물고기 탈출 저주를 완료하세요."
+},
+"curse_time_bomb": {
+"title": "시한폭탄",
+"description": "시한폭탄 저주를 완료하세요."
+},
+"curse_dark_matter": {
+"title": "암흑 물질",
+"description": "암흑 물질 저주를 완료하세요."
+},
+"curse_chain_reaction": {
+"title": "연쇄 반응",
+"description": "연쇄 반응 저주를 완료하세요."
+},
+"curse_invisible_fish": {
+"title": "보이지 않는 물고기",
+"description": "보이지 않는 물고기 저주를 완료하세요."
+},
+"curse_reverse_market": {
+"title": "역전 시장",
+"description": "역전 시장 저주를 완료하세요."
+},
+"curse_random_loop": {
+"title": "무작위 루프",
+"description": "무작위 루프 저주를 완료하세요."
+},
+"curse_reverse_weight": {
+"title": "역전 무게",
+"description": "역전 무게 저주를 완료하세요."
+},
+"curse_random_curse": {
+"title": "운의 게임",
+"description": "무작위 저주를 완료하세요."
+},
+"curse_combo_1": {
+"title": "이중의 고충",
+"description": "콤보 1 (무거운 물 + 빠른 조류)을 완료하세요."
+},
+"curse_combo_2": {
+"title": "경제적 재앙",
+"description": "콤보 2 (경제 위기 + 두 배의 피해)를 완료하세요."
+},
+"curse_combo_3": {
+"title": "삼중의 고충",
+"description": "콤보 3 (무거운 물 + 빠른 조류 + 경제 위기)을 완료하세요."
+},
+"curse_final_1": {
+"title": "악몽에 맞서",
+"description": "파이널 1 (보이지 않는 물고기 + 해골 군단 + 두 배의 피해)을 완료하세요."
+},
+"curse_final_2": {
+"title": "붕괴의 순간",
+"description": "파이널 2 (카운트다운 + 연쇄 반응 + 빠른 조류)을 완료하세요."
+},
+"curse_final_3": {
+"title": "시장 붕괴",
+"description": "파이널 3 (역전 시장 + 물고기 탈출)을 완료하세요."
+},
+"curse_one_chance": {
+"title": "단 한 번의 기회",
+"description": "단 한 번의 기회 저주를 완료하세요."
+},
+"all_curses": {
+"title": "저주 파괴자",
+"description": "24개의 모든 저주를 최소 한 번씩 완료하세요."
+},
+"score_1000": {
+"title": "신입 점수",
+"description": "1,000점을 획득하세요."
+},
+"score_10000": {
+"title": "대단한 낚시꾼",
+"description": "10,000점을 획득하세요."
+},
+"score_50000": {
+"title": "전설의 점수",
+"description": "50,000점을 획득하세요."
+},
+"coins_1000": {
+"title": "부자",
+"description": "영구 코인 1,000개를 모으세요."
+},
+"coins_10000": {
+"title": "보물 방",
+"description": "영구 코인 10,000개를 모으세요."
+},
+"personal_best": {
+"title": "기록 경신",
+"description": "첫 번째 개인 최고 기록을 저장하세요."
+},
+"sink_once": {
+"title": "침몰한 선장",
+"description": "항해 중에 배를 침몰시키세요."
+},
+"rod_break_5": {
+"title": "낚싯대의 숙적",
+"description": "낚싯대를 5번 부러뜨리세요."
+},
+"play_midnight": {
+"title": "심야의 사냥꾼",
+"description": "자정과 오전 5시 사이에 플레이하세요."
+},
+"full_storage": {
+"title": "꽉 찬 창고",
+"description": "저장 공간을 완전히 채우세요."
+},
+"catch_during_curse": {
+"title": "저주 속의 왕",
+"description": "저주가 활성화된 동안 King Fish를 낚으세요."
+},
+"whirlpool_escape": {
+"title": "소용돌이 탈출",
+"description": "소용돌이가 활성화된 동안 성공적으로 물고기를 낚으세요."
+},
+"skeleton_curse_king": {
+"title": "뼈 사이의 왕",
+"description": "해골 군단 저주가 활성화된 동안 King Fish를 낚으세요."
+},
+"anchor_full_storage": {
+"title": "마지막 숨결",
+"description": "저장 공간이 가득 찬 상태에서 앵커 부스터를 사용하세요."
+}
+}

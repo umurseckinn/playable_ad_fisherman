@@ -1,0 +1,2806 @@
+# Level Detayları (Kod Kaynaklı)
+
+Bu doküman doğrudan oyun kodundan üretilmiştir. Tutorial (Level 1) hariç 2–99 seviyeleri listelenir.
+
+**Hesaplanan alanlar**
+- Maksimum ekrandaki balık/nesne sayısı: `min(120, 30 + level * 1.2)`
+- Baz spawn şansı: `0.012 + level * 0.003` (hava durumu çarpanları ve yoğunluk katsayısı ile dinamikleşir)
+
+## Dawnbreak Cove
+
+### Level 2 — Speed Surprise
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #87CEEB, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 50s
+- Yakıt maliyeti: 28
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 32.4
+- Baz spawn şansı: 0.018
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell
+- Engeller (adet): kelp 0, kaya 0, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 88 (49.4%)
+  - sakura: 72 (40.4%)
+  - zap: 18 (10.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 85 (100.0%)
+
+### Level 3 — Kelp Garden
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #87CEEB, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 50s
+- Yakıt maliyeti: 32
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 33.6
+- Baz spawn şansı: 0.021
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell
+- Engeller (adet): kelp 1, kaya 0, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 85 (47.2%)
+  - sakura: 70 (38.9%)
+  - zap: 25 (13.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 88 (100.0%)
+
+### Level 4 — First Market
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #87CEEB, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 49s
+- Yakıt maliyeti: 36
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 34.8
+- Baz spawn şansı: 0.024
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell
+- Engeller (adet): kelp 1, kaya 1, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 82 (42.7%)
+  - sakura: 68 (35.4%)
+  - zap: 30 (15.6%)
+  - candy: 12 (6.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 80 (100.0%)
+
+### Level 5 — Candy Discovery
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #87CEEB, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 49s
+- Yakıt maliyeti: 42
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 36
+- Baz spawn şansı: 0.027
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon
+- Engeller (adet): kelp 1, kaya 1, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 78 (37.5%)
+  - sakura: 65 (31.3%)
+  - zap: 35 (16.8%)
+  - candy: 30 (14.4%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 75 (78.9%)
+  - gold_doubloon: 20 (21.1%)
+
+### Level 6 — Speed Test
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #87CEEB, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 0.6, cloudy 0.4
+- Süre: 47s
+- Yakıt maliyeti: 48
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 37.2
+- Baz spawn şansı: 0.030
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell
+- Engeller (adet): kelp 2, kaya 1, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 72 (35.1%)
+  - sakura: 60 (29.3%)
+  - zap: 45 (22.0%)
+  - candy: 28 (13.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 65 (100.0%)
+
+### Level 7 — Chest Delight
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #abd8eaff, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 52s
+- Yakıt maliyeti: 44
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 38.4
+- Baz spawn şansı: 0.033
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon
+- Engeller (adet): kelp 1, kaya 0, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 80 (37.4%)
+  - sakura: 68 (31.8%)
+  - zap: 38 (17.8%)
+  - candy: 28 (13.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 80 (44.4%)
+  - gold_doubloon: 100 (55.6%)
+
+### Level 8 — Moonfall
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #81D4FA, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 0.5, cloudy 0.5
+- Süre: 48s
+- Yakıt maliyeti: 55
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 39.6
+- Baz spawn şansı: 0.036
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon
+- Engeller (adet): kelp 2, kaya 1, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 68 (32.7%)
+  - sakura: 58 (27.9%)
+  - zap: 42 (20.2%)
+  - candy: 28 (13.5%)
+  - moon: 12 (5.8%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 58 (72.5%)
+  - gold_doubloon: 22 (27.5%)
+
+### Level 9 — Weight Pressure
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #81D4FA, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 0.5, cloudy 0.5
+- Süre: 46s
+- Yakıt maliyeti: 62
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 40.8
+- Baz spawn şansı: 0.039
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell
+- Engeller (adet): kelp 2, kaya 2, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 65 (31.0%)
+  - sakura: 55 (26.2%)
+  - zap: 42 (20.0%)
+  - candy: 32 (15.2%)
+  - moon: 16 (7.6%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 55 (100.0%)
+
+### Level 10 — Golden Level
+- Deniz rengi: #29B6F6
+- Gökyüzü rengi: üst #87CEEB, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 52s
+- Yakıt maliyeti: 58
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 42
+- Baz spawn şansı: 0.042
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon
+- Engeller (adet): kelp 2, kaya 1, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 72 (32.4%)
+  - sakura: 62 (27.9%)
+  - zap: 40 (18.0%)
+  - candy: 30 (13.5%)
+  - moon: 18 (8.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 75 (65.2%)
+  - gold_doubloon: 40 (34.8%)
+
+## Twilight Reef
+
+### Level 11 — Anchor Trap
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #81D4FA, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 48s
+- Yakıt maliyeti: 68
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 43.2
+- Baz spawn şansı: 0.045
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat
+- Engeller (adet): kelp 2, kaya 1, coral 0, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 62 (28.8%)
+  - sakura: 55 (25.6%)
+  - zap: 44 (20.5%)
+  - candy: 28 (13.0%)
+  - moon: 18 (8.4%)
+  - lava: 8 (3.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 52 (70.3%)
+  - sunken_boat: 22 (29.7%)
+
+### Level 12 — Lava Temptation
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #81D4FA, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 0.6, cloudy 0.4
+- Süre: 47s
+- Yakıt maliyeti: 72
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 44.4
+- Baz spawn şansı: 0.048
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat
+- Engeller (adet): kelp 2, kaya 1, coral 0, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 60 (27.0%)
+  - sakura: 52 (23.4%)
+  - zap: 44 (19.8%)
+  - candy: 28 (12.6%)
+  - moon: 20 (9.0%)
+  - lava: 18 (8.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 50 (66.7%)
+  - sunken_boat: 25 (33.3%)
+
+### Level 13 — Breather
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #81D4FA, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 53s
+- Yakıt maliyeti: 62
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 45.6
+- Baz spawn şansı: 0.051
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 1, kaya 1, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 72 (30.1%)
+  - sakura: 62 (25.9%)
+  - zap: 40 (16.7%)
+  - candy: 30 (12.6%)
+  - moon: 20 (8.4%)
+  - lava: 15 (6.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 72 (54.5%)
+  - gold_doubloon: 35 (26.5%)
+  - sunken_boat: 25 (18.9%)
+
+### Level 14 — Tide Storm
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #B0BEC5, alt #E0F7FA
+- Hava durumu ağırlıkları: rainy 1
+- Süre: 46s
+- Yakıt maliyeti: 78
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 46.8
+- Baz spawn şansı: 0.054
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell
+- Engeller (adet): kelp 2, kaya 2, coral 0, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 58 (25.4%)
+  - sakura: 50 (21.9%)
+  - zap: 44 (19.3%)
+  - candy: 26 (11.4%)
+  - moon: 20 (8.8%)
+  - lava: 18 (7.9%)
+  - tide: 12 (5.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (100.0%)
+
+### Level 15 — Coral Hell
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #81D4FA, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 46s
+- Yakıt maliyeti: 82
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 48
+- Baz spawn şansı: 0.057
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell
+- Engeller (adet): kelp 2, kaya 1, coral 2, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 56 (24.8%)
+  - sakura: 49 (21.7%)
+  - zap: 43 (19.0%)
+  - candy: 26 (11.5%)
+  - moon: 20 (8.8%)
+  - lava: 18 (8.0%)
+  - tide: 14 (6.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (100.0%)
+
+### Level 16 — Leaf Whisper
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #78909C, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 0.4, cloudy 0.6
+- Süre: 48s
+- Yakıt maliyeti: 86
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 49.2
+- Baz spawn şansı: 0.060
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon
+- Engeller (adet): kelp 3, kaya 1, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 54 (23.6%)
+  - sakura: 47 (20.5%)
+  - zap: 43 (18.8%)
+  - candy: 25 (10.9%)
+  - moon: 21 (9.2%)
+  - lava: 18 (7.9%)
+  - tide: 15 (6.6%)
+  - leaf: 6 (2.6%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (61.6%)
+  - gold_doubloon: 28 (38.4%)
+
+### Level 17 — Skeleton Night
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #78909C, alt #E0F7FA
+- Hava durumu ağırlıkları: sunny 0.4, cloudy 0.6
+- Süre: 47s
+- Yakıt maliyeti: 90
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 50.4
+- Baz spawn şansı: 0.063
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, shark_skeleton
+- Engeller (adet): kelp 3, kaya 2, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 52 (22.9%)
+  - sakura: 46 (20.3%)
+  - zap: 43 (18.9%)
+  - candy: 25 (11.0%)
+  - moon: 21 (9.3%)
+  - lava: 18 (7.9%)
+  - tide: 15 (6.6%)
+  - leaf: 7 (3.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 42 (60.0%)
+  - sunken_boat: 28 (40.0%)
+
+### Level 18 — Whirlpool Rises
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #78909C, alt #E0F7FA
+- Hava durumu ağırlıkları: rainy 1
+- Süre: 47s
+- Yakıt maliyeti: 94
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 51.6
+- Baz spawn şansı: 0.066
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 3, kaya 2, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 50 (22.1%)
+  - sakura: 44 (19.5%)
+  - zap: 43 (19.0%)
+  - candy: 25 (11.1%)
+  - moon: 21 (9.3%)
+  - lava: 19 (8.4%)
+  - tide: 16 (7.1%)
+  - leaf: 8 (3.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 40 (58.8%)
+  - gold_doubloon: 28 (41.2%)
+
+### Level 19 — Last Breath
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #546E7A, alt #E0F7FA
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 45s
+- Yakıt maliyeti: 98
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 52.8
+- Baz spawn şansı: 0.069
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 48 (21.5%)
+  - sakura: 43 (19.3%)
+  - zap: 43 (19.3%)
+  - candy: 25 (11.2%)
+  - moon: 21 (9.4%)
+  - lava: 19 (8.5%)
+  - tide: 16 (7.2%)
+  - leaf: 8 (3.6%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 38 (54.3%)
+  - gold_doubloon: 32 (45.7%)
+
+### Level 20 — BOSS: Cove Queen
+- Deniz rengi: #26C6DA
+- Gökyüzü rengi: üst #546E7A, alt #E0F7FA
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 58s
+- Yakıt maliyeti: 120
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 54
+- Baz spawn şansı: 0.072
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 2, coral 2, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 46 (20.4%)
+  - sakura: 42 (18.6%)
+  - zap: 43 (19.0%)
+  - candy: 25 (11.1%)
+  - moon: 22 (9.7%)
+  - lava: 19 (8.4%)
+  - tide: 16 (7.1%)
+  - leaf: 9 (4.0%)
+  - crystal: 4 (1.8%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (36.0%)
+  - gold_doubloon: 45 (36.0%)
+  - sunken_boat: 35 (28.0%)
+
+## The Whispering Atolls
+
+### Level 21 — Coral Shock
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #FFF9C4, alt #FFAB91
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 48s
+- Yakıt maliyeti: 160
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 55.2
+- Baz spawn şansı: 0.075
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon
+- Engeller (adet): kelp 3, kaya 2, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 44 (19.6%)
+  - sakura: 40 (17.9%)
+  - zap: 43 (19.2%)
+  - candy: 26 (11.6%)
+  - moon: 22 (9.8%)
+  - lava: 19 (8.5%)
+  - tide: 16 (7.1%)
+  - leaf: 9 (4.0%)
+  - crystal: 5 (2.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 50 (66.7%)
+  - gold_doubloon: 25 (33.3%)
+
+### Level 22 — Double Coral
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #FFF9C4, alt #FFAB91
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 47s
+- Yakıt maliyeti: 163
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 56.4
+- Baz spawn şansı: 0.078
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 42 (18.8%)
+  - sakura: 38 (17.0%)
+  - zap: 43 (19.3%)
+  - candy: 25 (11.2%)
+  - moon: 22 (9.9%)
+  - lava: 20 (9.0%)
+  - tide: 17 (7.6%)
+  - leaf: 10 (4.5%)
+  - crystal: 6 (2.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (61.6%)
+  - sunken_boat: 28 (38.4%)
+
+### Level 23 — Speed Hell
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #B0BEC5, alt #FFAB91
+- Hava durumu ağırlıkları: rainy 1
+- Süre: 43s
+- Yakıt maliyeti: 166
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 57.6
+- Baz spawn şansı: 0.081
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon
+- Engeller (adet): kelp 2, kaya 2, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 40 (17.5%)
+  - sakura: 36 (15.8%)
+  - zap: 48 (21.1%)
+  - candy: 24 (10.5%)
+  - moon: 22 (9.6%)
+  - lava: 20 (8.8%)
+  - tide: 22 (9.6%)
+  - leaf: 10 (4.4%)
+  - crystal: 6 (2.6%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 42 (58.3%)
+  - gold_doubloon: 30 (41.7%)
+
+### Level 24 — Breather
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #FFF9C4, alt #FFAB91
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 54s
+- Yakıt maliyeti: 152
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 58.8
+- Baz spawn şansı: 0.084
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 2, kaya 1, coral 0, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 46 (19.8%)
+  - sakura: 43 (18.5%)
+  - zap: 40 (17.2%)
+  - candy: 28 (12.1%)
+  - moon: 23 (9.9%)
+  - lava: 19 (8.2%)
+  - tide: 16 (6.9%)
+  - leaf: 11 (4.7%)
+  - crystal: 6 (2.6%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 70 (51.5%)
+  - gold_doubloon: 38 (27.9%)
+  - sunken_boat: 28 (20.6%)
+
+### Level 25 — Galaxy Gate
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #CFD8DC, alt #FFAB91
+- Hava durumu ağırlıkları: sunny 0.4, cloudy 0.6
+- Süre: 48s
+- Yakıt maliyeti: 170
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 60
+- Baz spawn şansı: 0.087
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, shark_skeleton
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 40 (17.8%)
+  - sakura: 36 (16.0%)
+  - zap: 42 (18.7%)
+  - candy: 24 (10.7%)
+  - moon: 23 (10.2%)
+  - lava: 20 (8.9%)
+  - tide: 17 (7.6%)
+  - leaf: 11 (4.9%)
+  - crystal: 7 (3.1%)
+  - galaxy: 5 (2.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 40 (57.1%)
+  - gold_doubloon: 30 (42.9%)
+
+### Level 26 — Skeleton Corridor
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #CFD8DC, alt #FFAB91
+- Hava durumu ağırlıkları: sunny 0.4, cloudy 0.6
+- Süre: 47s
+- Yakıt maliyeti: 173
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 61.2
+- Baz spawn şansı: 0.090
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, shark_skeleton
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 38 (17.0%)
+  - sakura: 34 (15.2%)
+  - zap: 42 (18.8%)
+  - candy: 24 (10.8%)
+  - moon: 23 (10.3%)
+  - lava: 21 (9.4%)
+  - tide: 17 (7.6%)
+  - leaf: 11 (4.9%)
+  - crystal: 7 (3.1%)
+  - galaxy: 6 (2.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 38 (55.9%)
+  - sunken_boat: 30 (44.1%)
+
+### Level 27 — Double Whirlpool
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #B0BEC5, alt #FFAB91
+- Hava durumu ağırlıkları: rainy 1
+- Süre: 47s
+- Yakıt maliyeti: 176
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 62.4
+- Baz spawn şansı: 0.093
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool
+- Engeller (adet): kelp 3, kaya 2, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 38 (17.0%)
+  - sakura: 34 (15.2%)
+  - zap: 42 (18.8%)
+  - candy: 24 (10.8%)
+  - moon: 23 (10.3%)
+  - lava: 21 (9.4%)
+  - tide: 17 (7.6%)
+  - leaf: 11 (4.9%)
+  - crystal: 7 (3.1%)
+  - galaxy: 6 (2.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 38 (54.3%)
+  - gold_doubloon: 32 (45.7%)
+
+### Level 28 — Rod Trial
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #FFF9C4, alt #FFAB91
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 46s
+- Yakıt maliyeti: 179
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 63.6
+- Baz spawn şansı: 0.096
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat
+- Engeller (adet): kelp 3, kaya 2, coral 3, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 38 (17.0%)
+  - sakura: 34 (15.2%)
+  - zap: 41 (18.3%)
+  - candy: 24 (10.7%)
+  - moon: 23 (10.3%)
+  - lava: 21 (9.4%)
+  - tide: 17 (7.6%)
+  - leaf: 12 (5.4%)
+  - crystal: 8 (3.6%)
+  - galaxy: 6 (2.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 40 (58.8%)
+  - sunken_boat: 28 (41.2%)
+
+### Level 29 — Breather
+- Deniz rengi: #0288D1
+- Gökyüzü rengi: üst #e4db86ff, alt #FFAB91
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 54s
+- Yakıt maliyeti: 160
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 64.8
+- Baz spawn şansı: 0.099
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 2, kaya 1, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 45 (19.1%)
+  - sakura: 41 (17.4%)
+  - zap: 40 (17.0%)
+  - candy: 28 (11.9%)
+  - moon: 23 (9.8%)
+  - lava: 19 (8.1%)
+  - tide: 15 (6.4%)
+  - leaf: 12 (5.1%)
+  - crystal: 7 (3.0%)
+  - galaxy: 5 (2.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 68 (49.3%)
+  - gold_doubloon: 40 (29.0%)
+  - sunken_boat: 30 (21.7%)
+
+### Level 30 — BOSS: Golden Coral
+- Deniz rengi: #0277BD
+- Gökyüzü rengi: üst #546E7A, alt #FFAB91
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 58s
+- Yakıt maliyeti: 200
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 66
+- Baz spawn şansı: 0.102
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 2, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 36 (15.9%)
+  - sakura: 32 (14.2%)
+  - zap: 42 (18.6%)
+  - candy: 24 (10.6%)
+  - moon: 23 (10.2%)
+  - lava: 21 (9.3%)
+  - tide: 17 (7.5%)
+  - leaf: 12 (5.3%)
+  - crystal: 9 (4.0%)
+  - galaxy: 7 (3.1%)
+  - mushroom: 3 (1.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (35.2%)
+  - gold_doubloon: 48 (37.5%)
+  - sunken_boat: 35 (27.3%)
+
+## The Abyssal Blue
+
+### Level 31 — Deep Opening
+- Deniz rengi: #01579B
+- Gökyüzü rengi: üst #263238, alt #546E7A
+- Hava durumu ağırlıkları: sunny 0.3, cloudy 0.7
+- Süre: 48s
+- Yakıt maliyeti: 210
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 67.2
+- Baz spawn şansı: 0.105
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 36 (15.9%)
+  - sakura: 32 (14.1%)
+  - zap: 41 (18.1%)
+  - candy: 23 (10.1%)
+  - moon: 23 (10.1%)
+  - lava: 21 (9.3%)
+  - tide: 17 (7.5%)
+  - leaf: 12 (5.3%)
+  - crystal: 10 (4.4%)
+  - galaxy: 7 (3.1%)
+  - mushroom: 5 (2.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 40 (43.0%)
+  - gold_doubloon: 28 (30.1%)
+  - sunken_boat: 25 (26.9%)
+
+### Level 32 — Capacity Crisis
+- Deniz rengi: #0a5995ff
+- Gökyüzü rengi: üst #263238, alt #546E7A
+- Hava durumu ağırlıkları: sunny 0.3, cloudy 0.7
+- Süre: 47s
+- Yakıt maliyeti: 214
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 68.4
+- Baz spawn şansı: 0.108
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 34 (14.6%)
+  - sakura: 30 (12.9%)
+  - zap: 41 (17.6%)
+  - candy: 32 (13.7%)
+  - moon: 23 (9.9%)
+  - lava: 21 (9.0%)
+  - tide: 17 (7.3%)
+  - leaf: 13 (5.6%)
+  - crystal: 10 (4.3%)
+  - galaxy: 7 (3.0%)
+  - mushroom: 5 (2.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 38 (55.9%)
+  - gold_doubloon: 30 (44.1%)
+
+### Level 33 — Rain Trap
+- Deniz rengi: #01579B
+- Gökyüzü rengi: üst #263238, alt #37474F
+- Hava durumu ağırlıkları: rainy 1
+- Süre: 44s
+- Yakıt maliyeti: 217
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 69.6
+- Baz spawn şansı: 0.111
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 2, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 33 (14.2%)
+  - sakura: 30 (12.9%)
+  - zap: 45 (19.4%)
+  - candy: 23 (9.9%)
+  - moon: 23 (9.9%)
+  - lava: 22 (9.5%)
+  - tide: 20 (8.6%)
+  - leaf: 13 (5.6%)
+  - crystal: 10 (4.3%)
+  - galaxy: 8 (3.4%)
+  - mushroom: 5 (2.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 36 (56.3%)
+  - sunken_boat: 28 (43.8%)
+
+### Level 34 — Breather
+- Deniz rengi: #01579B
+- Gökyüzü rengi: üst #263238, alt #78909C
+- Hava durumu ağırlıkları: sunny 1
+- Süre: 54s
+- Yakıt maliyeti: 198
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 70.8
+- Baz spawn şansı: 0.114
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 2, kaya 1, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 42 (17.4%)
+  - sakura: 38 (15.8%)
+  - zap: 40 (16.6%)
+  - candy: 28 (11.6%)
+  - moon: 23 (9.5%)
+  - lava: 20 (8.3%)
+  - tide: 16 (6.6%)
+  - leaf: 13 (5.4%)
+  - crystal: 9 (3.7%)
+  - galaxy: 7 (2.9%)
+  - mushroom: 5 (2.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 65 (46.8%)
+  - gold_doubloon: 42 (30.2%)
+  - sunken_boat: 32 (23.0%)
+
+### Level 35 — King Whisper
+- Deniz rengi: #01579B
+- Gökyüzü rengi: üst #263238, alt #546E7A
+- Hava durumu ağırlıkları: sunny 0.3, cloudy 0.7
+- Süre: 48s
+- Yakıt maliyeti: 220
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 72
+- Baz spawn şansı: 0.117
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 2, coral 2, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 33 (14.4%)
+  - sakura: 30 (13.1%)
+  - zap: 41 (17.9%)
+  - candy: 23 (10.0%)
+  - moon: 23 (10.0%)
+  - lava: 22 (9.6%)
+  - tide: 17 (7.4%)
+  - leaf: 13 (5.7%)
+  - crystal: 11 (4.8%)
+  - galaxy: 8 (3.5%)
+  - mushroom: 6 (2.6%)
+  - king: 2 (0.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 38 (54.3%)
+  - gold_doubloon: 32 (45.7%)
+
+### Level 36 — Dark Depths
+- Deniz rengi: #01579B
+- Gökyüzü rengi: üst #263238, alt #37474F
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 46s
+- Yakıt maliyeti: 223
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 73.2
+- Baz spawn şansı: 0.120
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 31 (13.7%)
+  - sakura: 28 (12.4%)
+  - zap: 41 (18.1%)
+  - candy: 23 (10.2%)
+  - moon: 23 (10.2%)
+  - lava: 22 (9.7%)
+  - tide: 17 (7.5%)
+  - leaf: 13 (5.8%)
+  - crystal: 11 (4.9%)
+  - galaxy: 8 (3.5%)
+  - mushroom: 6 (2.7%)
+  - king: 3 (1.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 35 (53.8%)
+  - sunken_boat: 30 (46.2%)
+
+### Level 37 — Mushroom Dance
+- Deniz rengi: #01579B
+- Gökyüzü rengi: üst #263238, alt #546E7A
+- Hava durumu ağırlıkları: sunny 0.3, cloudy 0.7
+- Süre: 47s
+- Yakıt maliyeti: 226
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 74.4
+- Baz spawn şansı: 0.123
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 31 (13.5%)
+  - sakura: 28 (12.2%)
+  - zap: 41 (17.9%)
+  - candy: 23 (10.0%)
+  - moon: 23 (10.0%)
+  - lava: 22 (9.6%)
+  - tide: 17 (7.4%)
+  - leaf: 13 (5.7%)
+  - crystal: 11 (4.8%)
+  - galaxy: 8 (3.5%)
+  - mushroom: 12 (5.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 36 (37.1%)
+  - gold_doubloon: 33 (34.0%)
+  - sunken_boat: 28 (28.9%)
+
+### Level 38 — Galaxy Hunt
+- Deniz rengi: #01579B
+- Gökyüzü rengi: üst #263238, alt #37474F
+- Hava durumu ağırlıkları: rainy 1
+- Süre: 46s
+- Yakıt maliyeti: 229
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 75.6
+- Baz spawn şansı: 0.126
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 2, coral 3, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 30 (13.0%)
+  - sakura: 27 (11.7%)
+  - zap: 41 (17.8%)
+  - candy: 22 (9.6%)
+  - moon: 23 (10.0%)
+  - lava: 22 (9.6%)
+  - tide: 17 (7.4%)
+  - leaf: 13 (5.7%)
+  - crystal: 11 (4.8%)
+  - galaxy: 14 (6.1%)
+  - mushroom: 7 (3.0%)
+  - king: 3 (1.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 35 (53.8%)
+  - gold_doubloon: 30 (46.2%)
+
+### Level 39 — Final Move
+- Deniz rengi: #01579B
+- Gökyüzü rengi: üst #263238, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 44s
+- Yakıt maliyeti: 232
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 76.8
+- Baz spawn şansı: 0.129
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 3, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 29 (12.9%)
+  - sakura: 26 (11.6%)
+  - zap: 41 (18.3%)
+  - candy: 22 (9.8%)
+  - moon: 23 (10.3%)
+  - lava: 22 (9.8%)
+  - tide: 17 (7.6%)
+  - leaf: 13 (5.8%)
+  - crystal: 11 (4.9%)
+  - galaxy: 9 (4.0%)
+  - mushroom: 7 (3.1%)
+  - king: 4 (1.8%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 35 (36.8%)
+  - gold_doubloon: 32 (33.7%)
+  - sunken_boat: 28 (29.5%)
+
+### Level 40 — BOSS: Deep Blue Beast
+- Deniz rengi: #0D47A1
+- Gökyüzü rengi: üst #1A237E, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 60s
+- Yakıt maliyeti: 260
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 78
+- Baz spawn şansı: 0.132
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 3, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 28 (12.4%)
+  - sakura: 25 (11.1%)
+  - zap: 41 (18.1%)
+  - candy: 22 (9.7%)
+  - moon: 23 (10.2%)
+  - lava: 22 (9.7%)
+  - tide: 17 (7.5%)
+  - leaf: 13 (5.8%)
+  - crystal: 12 (5.3%)
+  - galaxy: 10 (4.4%)
+  - mushroom: 8 (3.5%)
+  - king: 5 (2.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (33.8%)
+  - gold_doubloon: 50 (37.6%)
+  - sunken_boat: 38 (28.6%)
+
+## Tempest Strait
+
+### Level 41 — Storm Gate
+- Deniz rengi: #112942ff
+- Gökyüzü rengi: üst #1A237E, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 48s
+- Yakıt maliyeti: 270
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 79.2
+- Baz spawn şansı: 0.135
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 27 (11.9%)
+  - sakura: 24 (10.6%)
+  - zap: 41 (18.1%)
+  - candy: 22 (9.7%)
+  - moon: 23 (10.1%)
+  - lava: 23 (10.1%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 13 (5.7%)
+  - galaxy: 10 (4.4%)
+  - mushroom: 8 (3.5%)
+  - king: 5 (2.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 36 (39.1%)
+  - gold_doubloon: 30 (32.6%)
+  - sunken_boat: 26 (28.3%)
+
+### Level 42 — Double Skeleton
+- Deniz rengi: #0D2137
+- Gökyüzü rengi: üst #1A237E, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 47s
+- Yakıt maliyeti: 273
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 80.4
+- Baz spawn şansı: 0.138
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 26 (11.6%)
+  - sakura: 23 (10.2%)
+  - zap: 41 (18.2%)
+  - candy: 21 (9.3%)
+  - moon: 23 (10.2%)
+  - lava: 23 (10.2%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 13 (5.8%)
+  - galaxy: 10 (4.4%)
+  - mushroom: 9 (4.0%)
+  - king: 5 (2.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 34 (53.1%)
+  - sunken_boat: 30 (46.9%)
+
+### Level 43 — Capacity Shock
+- Deniz rengi: #0D2137
+- Gökyüzü rengi: üst #1A237E, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 46s
+- Yakıt maliyeti: 276
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 81.6
+- Baz spawn şansı: 0.141
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 3, coral 3, anchor 1
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 26 (11.4%)
+  - sakura: 22 (9.6%)
+  - zap: 41 (17.9%)
+  - candy: 28 (12.2%)
+  - moon: 22 (9.6%)
+  - lava: 22 (9.6%)
+  - tide: 17 (7.4%)
+  - leaf: 14 (6.1%)
+  - crystal: 13 (5.7%)
+  - galaxy: 10 (4.4%)
+  - mushroom: 9 (3.9%)
+  - king: 5 (2.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 34 (53.1%)
+  - gold_doubloon: 30 (46.9%)
+
+### Level 44 — Breather
+- Deniz rengi: #0D2137
+- Gökyüzü rengi: üst #263238, alt #37474F
+- Hava durumu ağırlıkları: sunny 0.2, cloudy 0.8
+- Süre: 54s
+- Yakıt maliyeti: 255
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 82.8
+- Baz spawn şansı: 0.144
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 3, kaya 2, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 32 (13.6%)
+  - sakura: 29 (12.3%)
+  - zap: 40 (16.9%)
+  - candy: 28 (11.9%)
+  - moon: 23 (9.7%)
+  - lava: 21 (8.9%)
+  - tide: 16 (6.8%)
+  - leaf: 14 (5.9%)
+  - crystal: 12 (5.1%)
+  - galaxy: 9 (3.8%)
+  - mushroom: 8 (3.4%)
+  - king: 4 (1.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 60 (42.9%)
+  - gold_doubloon: 45 (32.1%)
+  - sunken_boat: 35 (25.0%)
+
+### Level 45 — King Season
+- Deniz rengi: #0D2137
+- Gökyüzü rengi: üst #1A237E, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 48s
+- Yakıt maliyeti: 280
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 84
+- Baz spawn şansı: 0.147
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 3, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 25 (11.0%)
+  - sakura: 22 (9.7%)
+  - zap: 41 (18.1%)
+  - candy: 21 (9.3%)
+  - moon: 23 (10.1%)
+  - lava: 23 (10.1%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 13 (5.7%)
+  - galaxy: 11 (4.8%)
+  - mushroom: 9 (4.0%)
+  - king: 8 (3.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 34 (51.5%)
+  - gold_doubloon: 32 (48.5%)
+
+### Level 46 — Dark Corridor
+- Deniz rengi: #0D2137
+- Gökyüzü rengi: üst #1A237E, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 46s
+- Yakıt maliyeti: 283
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 85.2
+- Baz spawn şansı: 0.150
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 4, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 24 (10.7%)
+  - sakura: 21 (9.4%)
+  - zap: 40 (17.9%)
+  - candy: 21 (9.4%)
+  - moon: 22 (9.8%)
+  - lava: 23 (10.3%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 13 (5.8%)
+  - galaxy: 11 (4.9%)
+  - mushroom: 10 (4.5%)
+  - king: 8 (3.6%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 32 (51.6%)
+  - sunken_boat: 30 (48.4%)
+
+### Level 47 — Mushroom Forest
+- Deniz rengi: #0D2137
+- Gökyüzü rengi: üst #263238, alt #37474F
+- Hava durumu ağırlıkları: sunny 0.1, cloudy 0.9
+- Süre: 47s
+- Yakıt maliyeti: 286
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 86.4
+- Baz spawn şansı: 0.153
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 24 (10.4%)
+  - sakura: 21 (9.1%)
+  - zap: 40 (17.3%)
+  - candy: 21 (9.1%)
+  - moon: 22 (9.5%)
+  - lava: 23 (10.0%)
+  - tide: 18 (7.8%)
+  - leaf: 13 (5.6%)
+  - crystal: 13 (5.6%)
+  - galaxy: 11 (4.8%)
+  - mushroom: 18 (7.8%)
+  - king: 7 (3.0%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 35 (36.5%)
+  - gold_doubloon: 33 (34.4%)
+  - sunken_boat: 28 (29.2%)
+
+### Level 48 — Galaxy Storm
+- Deniz rengi: #0D2137
+- Gökyüzü rengi: üst #1A237E, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 46s
+- Yakıt maliyeti: 289
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 87.6
+- Baz spawn şansı: 0.156
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 3, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 23 (10.1%)
+  - sakura: 21 (9.2%)
+  - zap: 40 (17.5%)
+  - candy: 21 (9.2%)
+  - moon: 22 (9.6%)
+  - lava: 23 (10.1%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 13 (5.7%)
+  - galaxy: 16 (7.0%)
+  - mushroom: 10 (4.4%)
+  - king: 8 (3.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 32 (50.0%)
+  - gold_doubloon: 32 (50.0%)
+
+### Level 49 — Final Trial
+- Deniz rengi: #0D2137
+- Gökyüzü rengi: üst #1A237E, alt #263238
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 44s
+- Yakıt maliyeti: 292
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 88.8
+- Baz spawn şansı: 0.159
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 4, coral 4, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 22 (9.9%)
+  - sakura: 20 (9.0%)
+  - zap: 40 (18.0%)
+  - candy: 21 (9.5%)
+  - moon: 22 (9.9%)
+  - lava: 23 (10.4%)
+  - tide: 18 (8.1%)
+  - leaf: 13 (5.9%)
+  - crystal: 13 (5.9%)
+  - galaxy: 11 (5.0%)
+  - mushroom: 10 (4.5%)
+  - king: 9 (4.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 32 (34.0%)
+  - gold_doubloon: 34 (36.2%)
+  - sunken_boat: 28 (29.8%)
+
+### Level 50 — BOSS: Storm Lord
+- Deniz rengi: #0A1929
+- Gökyüzü rengi: üst #0D1B2A, alt #1B263B
+- Hava durumu ağırlıkları: stormy 1
+- Süre: 62s
+- Yakıt maliyeti: 320
+- Depo kapasitesi: 10
+- Maksimum ekrandaki varlık sayısı: 90
+- Baz spawn şansı: 0.162
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 4, coral 4, anchor 3
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 21 (9.4%)
+  - sakura: 19 (8.5%)
+  - zap: 40 (17.9%)
+  - candy: 21 (9.4%)
+  - moon: 22 (9.8%)
+  - lava: 23 (10.3%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 14 (6.3%)
+  - galaxy: 12 (5.4%)
+  - mushroom: 11 (4.9%)
+  - king: 10 (4.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (32.8%)
+  - gold_doubloon: 52 (38.0%)
+  - sunken_boat: 40 (29.2%)
+
+## The Infinite Maelstrom
+
+### Level 51 — Aurora Opening
+- Deniz rengi: #120040
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 50s
+- Yakıt maliyeti: 330
+- Maksimum ekrandaki varlık sayısı: 91.2
+- Baz spawn şansı: 0.165
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 4, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 20 (9.0%)
+  - sakura: 18 (8.1%)
+  - zap: 40 (17.9%)
+  - candy: 21 (9.4%)
+  - moon: 22 (9.9%)
+  - lava: 23 (10.3%)
+  - tide: 18 (8.1%)
+  - leaf: 13 (5.8%)
+  - crystal: 14 (6.3%)
+  - galaxy: 13 (5.8%)
+  - mushroom: 11 (4.9%)
+  - king: 10 (4.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 32 (34.4%)
+  - gold_doubloon: 33 (35.5%)
+  - sunken_boat: 28 (30.1%)
+
+### Level 52 — Dark Hunt
+- Deniz rengi: #120040
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 333
+- Maksimum ekrandaki varlık sayısı: 92.4
+- Baz spawn şansı: 0.168
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 4, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 19 (8.6%)
+  - sakura: 17 (7.7%)
+  - zap: 40 (18.0%)
+  - candy: 21 (9.5%)
+  - moon: 22 (9.9%)
+  - lava: 23 (10.4%)
+  - tide: 18 (8.1%)
+  - leaf: 13 (5.9%)
+  - crystal: 14 (6.3%)
+  - galaxy: 13 (5.9%)
+  - mushroom: 11 (5.0%)
+  - king: 11 (5.0%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 30 (50.0%)
+  - sunken_boat: 30 (50.0%)
+
+### Level 53 — Breather
+- Deniz rengi: #120040
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 55s
+- Yakıt maliyeti: 315
+- Maksimum ekrandaki varlık sayısı: 93.6
+- Baz spawn şansı: 0.171
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 26 (11.2%)
+  - sakura: 24 (10.3%)
+  - zap: 39 (16.7%)
+  - candy: 26 (11.2%)
+  - moon: 23 (9.9%)
+  - lava: 21 (9.0%)
+  - tide: 17 (7.3%)
+  - leaf: 14 (6.0%)
+  - crystal: 13 (5.6%)
+  - galaxy: 12 (5.2%)
+  - mushroom: 10 (4.3%)
+  - king: 8 (3.4%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 58 (40.3%)
+  - gold_doubloon: 48 (33.3%)
+  - sunken_boat: 38 (26.4%)
+
+### Level 54 — King Surge
+- Deniz rengi: #120040
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 336
+- Maksimum ekrandaki varlık sayısı: 94.8
+- Baz spawn şansı: 0.174
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 4, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 18 (8.1%)
+  - sakura: 16 (7.2%)
+  - zap: 40 (18.0%)
+  - candy: 20 (9.0%)
+  - moon: 22 (9.9%)
+  - lava: 23 (10.4%)
+  - tide: 18 (8.1%)
+  - leaf: 13 (5.9%)
+  - crystal: 14 (6.3%)
+  - galaxy: 13 (5.9%)
+  - mushroom: 11 (5.0%)
+  - king: 14 (6.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 30 (48.4%)
+  - gold_doubloon: 32 (51.6%)
+
+### Level 55 — Coral Labyrinth
+- Deniz rengi: #241157ff
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 339
+- Maksimum ekrandaki varlık sayısı: 96
+- Baz spawn şansı: 0.177
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 3, coral 5, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 18 (8.2%)
+  - sakura: 16 (7.3%)
+  - zap: 40 (18.2%)
+  - candy: 20 (9.1%)
+  - moon: 22 (10.0%)
+  - lava: 23 (10.5%)
+  - tide: 18 (8.2%)
+  - leaf: 13 (5.9%)
+  - crystal: 14 (6.4%)
+  - galaxy: 13 (5.9%)
+  - mushroom: 12 (5.5%)
+  - king: 11 (5.0%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 30 (51.7%)
+  - sunken_boat: 28 (48.3%)
+
+### Level 56 — Warp War
+- Deniz rengi: #120040
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 342
+- Maksimum ekrandaki varlık sayısı: 97.2
+- Baz spawn şansı: 0.180
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 5, kaya 4, coral 3, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 17 (7.6%)
+  - sakura: 15 (6.7%)
+  - zap: 40 (17.9%)
+  - candy: 20 (9.0%)
+  - moon: 22 (9.9%)
+  - lava: 23 (10.3%)
+  - tide: 18 (8.1%)
+  - leaf: 13 (5.8%)
+  - crystal: 14 (6.3%)
+  - galaxy: 18 (8.1%)
+  - mushroom: 12 (5.4%)
+  - king: 11 (4.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 30 (47.6%)
+  - gold_doubloon: 33 (52.4%)
+
+### Level 57 — Silent Danger
+- Deniz rengi: #120040
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 46s
+- Yakıt maliyeti: 345
+- Maksimum ekrandaki varlık sayısı: 98.4
+- Baz spawn şansı: 0.183
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 4, coral 3, anchor 3
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 17 (7.7%)
+  - sakura: 15 (6.8%)
+  - zap: 40 (18.1%)
+  - candy: 20 (9.0%)
+  - moon: 22 (10.0%)
+  - lava: 24 (10.9%)
+  - tide: 18 (8.1%)
+  - leaf: 13 (5.9%)
+  - crystal: 15 (6.8%)
+  - galaxy: 13 (5.9%)
+  - mushroom: 12 (5.4%)
+  - king: 12 (5.4%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (48.3%)
+  - sunken_boat: 30 (51.7%)
+
+### Level 58 — Aurora Storm
+- Deniz rengi: #120040
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 46s
+- Yakıt maliyeti: 348
+- Maksimum ekrandaki varlık sayısı: 99.6
+- Baz spawn şansı: 0.186
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 4, coral 4, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 16 (7.2%)
+  - sakura: 15 (6.8%)
+  - zap: 40 (18.0%)
+  - candy: 20 (9.0%)
+  - moon: 22 (9.9%)
+  - lava: 24 (10.8%)
+  - tide: 18 (8.1%)
+  - leaf: 13 (5.9%)
+  - crystal: 15 (6.8%)
+  - galaxy: 14 (6.3%)
+  - mushroom: 12 (5.4%)
+  - king: 13 (5.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (31.1%)
+  - gold_doubloon: 34 (37.8%)
+  - sunken_boat: 28 (31.1%)
+
+### Level 59 — Chaos Night
+- Deniz rengi: #120040
+- Gökyüzü rengi: üst #0D0028, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 45s
+- Yakıt maliyeti: 352
+- Maksimum ekrandaki varlık sayısı: 100.8
+- Baz spawn şansı: 0.189
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 5, coral 4, anchor 3
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 16 (7.2%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (18.0%)
+  - candy: 20 (9.0%)
+  - moon: 22 (9.9%)
+  - lava: 24 (10.8%)
+  - tide: 18 (8.1%)
+  - leaf: 13 (5.9%)
+  - crystal: 15 (6.8%)
+  - galaxy: 14 (6.3%)
+  - mushroom: 13 (5.9%)
+  - king: 13 (5.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (30.1%)
+  - gold_doubloon: 35 (37.6%)
+  - sunken_boat: 30 (32.3%)
+
+### Level 60 — BOSS: Aurora Dragon
+- Deniz rengi: #1A0040
+- Gökyüzü rengi: üst #120030, alt #004D40
+- Hava durumu ağırlıkları: magic 1
+- Süre: 65s
+- Yakıt maliyeti: 380
+- Maksimum ekrandaki varlık sayısı: 102
+- Baz spawn şansı: 0.192
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 4, anchor 3
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 15 (6.7%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (17.9%)
+  - candy: 20 (8.9%)
+  - moon: 22 (9.8%)
+  - lava: 24 (10.7%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 15 (6.7%)
+  - galaxy: 15 (6.7%)
+  - mushroom: 13 (5.8%)
+  - king: 15 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (31.7%)
+  - gold_doubloon: 55 (38.7%)
+  - sunken_boat: 42 (29.6%)
+
+## Crimson Moon
+
+### Level 61 — Crimson Moon
+- Deniz rengi: #2D0010
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 50s
+- Yakıt maliyeti: 390
+- Maksimum ekrandaki varlık sayısı: 103.2
+- Baz spawn şansı: 0.195
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 4, coral 4, anchor 2
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 15 (6.7%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (17.9%)
+  - candy: 20 (8.9%)
+  - moon: 22 (9.8%)
+  - lava: 24 (10.7%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 15 (6.7%)
+  - galaxy: 15 (6.7%)
+  - mushroom: 13 (5.8%)
+  - king: 15 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 30 (31.6%)
+  - gold_doubloon: 35 (36.8%)
+  - sunken_boat: 30 (31.6%)
+
+### Level 62 — Curse: Heavy Waters
+- Deniz rengi: #2D0010
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 393
+- Maksimum ekrandaki varlık sayısı: 104.4
+- Baz spawn şansı: 0.198
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 4, coral 4, anchor 2
+- Curse: heavy_waters
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 15 (6.7%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (17.9%)
+  - candy: 20 (8.9%)
+  - moon: 22 (9.8%)
+  - lava: 24 (10.7%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 15 (6.7%)
+  - galaxy: 15 (6.7%)
+  - mushroom: 13 (5.8%)
+  - king: 15 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (48.3%)
+  - sunken_boat: 30 (51.7%)
+
+### Level 63 — Curse: Fast Current
+- Deniz rengi: #4a081fff
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 396
+- Maksimum ekrandaki varlık sayısı: 105.6
+- Baz spawn şansı: 0.201
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 4, coral 3, anchor 2
+- Curse: fast_current
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 15 (6.7%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (17.9%)
+  - candy: 20 (8.9%)
+  - moon: 22 (9.8%)
+  - lava: 24 (10.7%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 15 (6.7%)
+  - galaxy: 15 (6.7%)
+  - mushroom: 13 (5.8%)
+  - king: 15 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (45.2%)
+  - gold_doubloon: 34 (54.8%)
+
+### Level 64 — Breather
+- Deniz rengi: #2D0010
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 55s
+- Yakıt maliyeti: 375
+- Maksimum ekrandaki varlık sayısı: 106.8
+- Baz spawn şansı: 0.204
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 3, kaya 2, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 22 (9.4%)
+  - sakura: 20 (8.6%)
+  - zap: 38 (16.3%)
+  - candy: 26 (11.2%)
+  - moon: 23 (9.9%)
+  - lava: 22 (9.4%)
+  - tide: 17 (7.3%)
+  - leaf: 14 (6.0%)
+  - crystal: 14 (6.0%)
+  - galaxy: 13 (5.6%)
+  - mushroom: 12 (5.2%)
+  - king: 12 (5.2%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 58 (39.2%)
+  - gold_doubloon: 50 (33.8%)
+  - sunken_boat: 40 (27.0%)
+
+### Level 65 — Curse: Blind Spot
+- Deniz rengi: #2D0010
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 400
+- Maksimum ekrandaki varlık sayısı: 108
+- Baz spawn şansı: 0.207
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 5, coral 4, anchor 3
+- Curse: blind_spot
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 15 (6.7%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (17.9%)
+  - candy: 20 (8.9%)
+  - moon: 22 (9.8%)
+  - lava: 24 (10.7%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 15 (6.7%)
+  - galaxy: 15 (6.7%)
+  - mushroom: 13 (5.8%)
+  - king: 15 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (45.9%)
+  - gold_doubloon: 33 (54.1%)
+
+### Level 66 — Curse: Reverse Current
+- Deniz rengi: #2D0010
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 403
+- Maksimum ekrandaki varlık sayısı: 109.2
+- Baz spawn şansı: 0.210
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 4, coral 4, anchor 2
+- Curse: reverse_current
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 15 (6.7%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (17.9%)
+  - candy: 20 (8.9%)
+  - moon: 22 (9.8%)
+  - lava: 24 (10.7%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 15 (6.7%)
+  - galaxy: 15 (6.7%)
+  - mushroom: 13 (5.8%)
+  - king: 15 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (48.3%)
+  - sunken_boat: 30 (51.7%)
+
+### Level 67 — Curse: Double Damage
+- Deniz rengi: #2D0010
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 406
+- Maksimum ekrandaki varlık sayısı: 110.4
+- Baz spawn şansı: 0.213
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 5, coral 4, anchor 3
+- Curse: double_damage
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 15 (6.7%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (17.9%)
+  - candy: 20 (8.9%)
+  - moon: 22 (9.8%)
+  - lava: 24 (10.7%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 15 (6.7%)
+  - galaxy: 15 (6.7%)
+  - mushroom: 13 (5.8%)
+  - king: 15 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 27 (30.7%)
+  - gold_doubloon: 33 (37.5%)
+  - sunken_boat: 28 (31.8%)
+
+### Level 68 — Breather
+- Deniz rengi: #2D0010
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 55s
+- Yakıt maliyeti: 385
+- Maksimum ekrandaki varlık sayısı: 111.6
+- Baz spawn şansı: 0.216
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 3, kaya 2, coral 1, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 23 (9.7%)
+  - sakura: 21 (8.9%)
+  - zap: 38 (16.1%)
+  - candy: 26 (11.0%)
+  - moon: 23 (9.7%)
+  - lava: 22 (9.3%)
+  - tide: 17 (7.2%)
+  - leaf: 14 (5.9%)
+  - crystal: 14 (5.9%)
+  - galaxy: 13 (5.5%)
+  - mushroom: 12 (5.1%)
+  - king: 13 (5.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 60 (39.0%)
+  - gold_doubloon: 52 (33.8%)
+  - sunken_boat: 42 (27.3%)
+
+### Level 69 — Curse: Economic Crisis
+- Deniz rengi: #2D0010
+- Gökyüzü rengi: üst #1A0008, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 410
+- Maksimum ekrandaki varlık sayısı: 112.8
+- Baz spawn şansı: 0.219
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 5, coral 4, anchor 3
+- Curse: economic_crisis
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 15 (6.7%)
+  - sakura: 14 (6.3%)
+  - zap: 40 (17.9%)
+  - candy: 20 (8.9%)
+  - moon: 22 (9.8%)
+  - lava: 24 (10.7%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 15 (6.7%)
+  - galaxy: 15 (6.7%)
+  - mushroom: 13 (5.8%)
+  - king: 15 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 27 (47.4%)
+  - sunken_boat: 30 (52.6%)
+
+### Level 70 — BOSS: Crimson Moon Beast
+- Deniz rengi: #3D0018
+- Gökyüzü rengi: üst #250010, alt #4A0E0E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 68s
+- Yakıt maliyeti: 430
+- Maksimum ekrandaki varlık sayısı: 114
+- Baz spawn şansı: 0.222
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 8, kaya 5, coral 5, anchor 3
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 14 (6.2%)
+  - sakura: 13 (5.8%)
+  - zap: 40 (17.7%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 16 (7.1%)
+  - galaxy: 16 (7.1%)
+  - mushroom: 14 (6.2%)
+  - king: 16 (7.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 45 (30.4%)
+  - gold_doubloon: 58 (39.2%)
+  - sunken_boat: 45 (30.4%)
+
+## The Infinite Maelstrom
+
+### Level 71 — Dimension Gate
+- Deniz rengi: #475656ff
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 50s
+- Yakıt maliyeti: 440
+- Maksimum ekrandaki varlık sayısı: 115.2
+- Baz spawn şansı: 0.225
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 6, kaya 5, coral 4, anchor 3
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 14 (6.2%)
+  - sakura: 13 (5.8%)
+  - zap: 40 (17.7%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 16 (7.1%)
+  - galaxy: 16 (7.1%)
+  - mushroom: 14 (6.2%)
+  - king: 16 (7.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (30.1%)
+  - gold_doubloon: 35 (37.6%)
+  - sunken_boat: 30 (32.3%)
+
+### Level 72 — Curse: Chain Reaction
+- Deniz rengi: #001A1A
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 443
+- Maksimum ekrandaki varlık sayısı: 116.4
+- Baz spawn şansı: 0.228
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 4, anchor 3
+- Curse: chain_reaction
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 14 (6.2%)
+  - sakura: 13 (5.8%)
+  - zap: 40 (17.7%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 16 (7.1%)
+  - galaxy: 16 (7.1%)
+  - mushroom: 14 (6.2%)
+  - king: 16 (7.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (46.4%)
+  - sunken_boat: 30 (53.6%)
+
+### Level 73 — Curse: Invisible Fish
+- Deniz rengi: #001A1A
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 446
+- Maksimum ekrandaki varlık sayısı: 117.6
+- Baz spawn şansı: 0.231
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 4, anchor 3
+- Curse: invisible_fish
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 14 (6.2%)
+  - sakura: 13 (5.8%)
+  - zap: 40 (17.7%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (8.0%)
+  - leaf: 13 (5.8%)
+  - crystal: 16 (7.1%)
+  - galaxy: 16 (7.1%)
+  - mushroom: 14 (6.2%)
+  - king: 16 (7.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (43.3%)
+  - gold_doubloon: 34 (56.7%)
+
+### Level 74 — Breather
+- Deniz rengi: #001A1A
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 55s
+- Yakıt maliyeti: 420
+- Maksimum ekrandaki varlık sayısı: 118.8
+- Baz spawn şansı: 0.234
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 22 (9.2%)
+  - sakura: 20 (8.4%)
+  - zap: 38 (16.0%)
+  - candy: 26 (10.9%)
+  - moon: 23 (9.7%)
+  - lava: 22 (9.2%)
+  - tide: 17 (7.1%)
+  - leaf: 14 (5.9%)
+  - crystal: 15 (6.3%)
+  - galaxy: 14 (5.9%)
+  - mushroom: 13 (5.5%)
+  - king: 14 (5.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 58 (38.2%)
+  - gold_doubloon: 52 (34.2%)
+  - sunken_boat: 42 (27.6%)
+
+### Level 75 — Curse: Countdown
+- Deniz rengi: #001A1A
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 450
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.237
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 5, anchor 3
+- Curse: countdown
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 14 (6.2%)
+  - sakura: 13 (5.7%)
+  - zap: 40 (17.6%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 16 (7.0%)
+  - galaxy: 16 (7.0%)
+  - mushroom: 14 (6.2%)
+  - king: 17 (7.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (29.5%)
+  - gold_doubloon: 34 (38.6%)
+  - sunken_boat: 28 (31.8%)
+
+### Level 76 — Curse: Reverse Market
+- Deniz rengi: #001A1A
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 453
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.240
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 4, anchor 3
+- Curse: reverse_market
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 14 (6.2%)
+  - sakura: 13 (5.7%)
+  - zap: 40 (17.6%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 16 (7.0%)
+  - galaxy: 16 (7.0%)
+  - mushroom: 14 (6.2%)
+  - king: 17 (7.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (46.4%)
+  - sunken_boat: 30 (53.6%)
+
+### Level 77 — Curse: Skeleton Army
+- Deniz rengi: #001A1A
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 456
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.243
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 4, anchor 3
+- Curse: skeleton_army
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 14 (6.2%)
+  - sakura: 13 (5.7%)
+  - zap: 40 (17.6%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 16 (7.0%)
+  - galaxy: 16 (7.0%)
+  - mushroom: 14 (6.2%)
+  - king: 17 (7.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (44.1%)
+  - gold_doubloon: 33 (55.9%)
+
+### Level 78 — Breather
+- Deniz rengi: #001A1A
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 55s
+- Yakıt maliyeti: 430
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.246
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 22 (9.2%)
+  - sakura: 20 (8.4%)
+  - zap: 38 (15.9%)
+  - candy: 26 (10.9%)
+  - moon: 23 (9.6%)
+  - lava: 22 (9.2%)
+  - tide: 17 (7.1%)
+  - leaf: 14 (5.9%)
+  - crystal: 15 (6.3%)
+  - galaxy: 14 (5.9%)
+  - mushroom: 14 (5.9%)
+  - king: 14 (5.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 58 (37.2%)
+  - gold_doubloon: 54 (34.6%)
+  - sunken_boat: 44 (28.2%)
+
+### Level 79 — Everything Active
+- Deniz rengi: #001A1A
+- Gökyüzü rengi: üst #001226, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 46s
+- Yakıt maliyeti: 458
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.249
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 8, kaya 5, coral 5, anchor 3
+- Curse: random_curse
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 13 (5.7%)
+  - sakura: 12 (5.3%)
+  - zap: 40 (17.6%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 16 (7.0%)
+  - galaxy: 16 (7.0%)
+  - mushroom: 15 (6.6%)
+  - king: 18 (7.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (29.5%)
+  - gold_doubloon: 34 (38.6%)
+  - sunken_boat: 28 (31.8%)
+
+### Level 80 — BOSS: Chaos Lord
+- Deniz rengi: #002020
+- Gökyüzü rengi: üst #001830, alt #4A148C
+- Hava durumu ağırlıkları: magic 1
+- Süre: 70s
+- Yakıt maliyeti: 480
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.252
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 8, kaya 6, coral 5, anchor 4
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 12 (5.3%)
+  - sakura: 11 (4.8%)
+  - zap: 40 (17.6%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.7%)
+  - lava: 24 (10.6%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 16 (7.0%)
+  - galaxy: 17 (7.5%)
+  - mushroom: 15 (6.6%)
+  - king: 19 (8.4%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 50 (31.3%)
+  - gold_doubloon: 60 (37.5%)
+  - sunken_boat: 50 (31.3%)
+
+## The Paragon's Run
+
+### Level 81 — Golden Darkness
+- Deniz rengi: #67551cff
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 50s
+- Yakıt maliyeti: 490
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.255
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 5, anchor 3
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 12 (5.3%)
+  - sakura: 11 (4.8%)
+  - zap: 40 (17.5%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.6%)
+  - lava: 24 (10.5%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 17 (7.5%)
+  - galaxy: 17 (7.5%)
+  - mushroom: 15 (6.6%)
+  - king: 19 (8.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (29.8%)
+  - gold_doubloon: 36 (38.3%)
+  - sunken_boat: 30 (31.9%)
+
+### Level 82 — Combined Curse I
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 493
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.258
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 5, anchor 3
+- Curse: combo_1
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 12 (5.3%)
+  - sakura: 11 (4.8%)
+  - zap: 40 (17.5%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.6%)
+  - lava: 24 (10.5%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 17 (7.5%)
+  - galaxy: 17 (7.5%)
+  - mushroom: 15 (6.6%)
+  - king: 19 (8.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (46.4%)
+  - sunken_boat: 30 (53.6%)
+
+### Level 83 — Combined Curse II
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 496
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.261
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 5, anchor 3
+- Curse: combo_2
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 12 (5.3%)
+  - sakura: 11 (4.8%)
+  - zap: 40 (17.5%)
+  - candy: 20 (8.8%)
+  - moon: 22 (9.6%)
+  - lava: 24 (10.5%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 17 (7.5%)
+  - galaxy: 17 (7.5%)
+  - mushroom: 15 (6.6%)
+  - king: 19 (8.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (42.6%)
+  - gold_doubloon: 35 (57.4%)
+
+### Level 84 — Breather
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 55s
+- Yakıt maliyeti: 470
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.264
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 20 (8.4%)
+  - sakura: 18 (7.6%)
+  - zap: 38 (16.0%)
+  - candy: 25 (10.5%)
+  - moon: 23 (9.7%)
+  - lava: 22 (9.2%)
+  - tide: 17 (7.1%)
+  - leaf: 14 (5.9%)
+  - crystal: 16 (6.7%)
+  - galaxy: 15 (6.3%)
+  - mushroom: 14 (5.9%)
+  - king: 16 (6.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 60 (37.5%)
+  - gold_doubloon: 55 (34.4%)
+  - sunken_boat: 45 (28.1%)
+
+### Level 85 — Curse: Time Pressure
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 35s
+- Yakıt maliyeti: 500
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.267
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 4, anchor 3
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 12 (5.2%)
+  - sakura: 11 (4.8%)
+  - zap: 40 (17.5%)
+  - candy: 20 (8.7%)
+  - moon: 22 (9.6%)
+  - lava: 24 (10.5%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 17 (7.4%)
+  - galaxy: 17 (7.4%)
+  - mushroom: 15 (6.6%)
+  - king: 20 (8.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (42.6%)
+  - gold_doubloon: 35 (57.4%)
+
+### Level 86 — Curse: Reverse Weight
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 503
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.270
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 5, coral 4, anchor 3
+- Curse: reverse_weight
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 12 (5.2%)
+  - sakura: 11 (4.8%)
+  - zap: 40 (17.5%)
+  - candy: 20 (8.7%)
+  - moon: 22 (9.6%)
+  - lava: 24 (10.5%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 17 (7.4%)
+  - galaxy: 17 (7.4%)
+  - mushroom: 15 (6.6%)
+  - king: 20 (8.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (46.4%)
+  - sunken_boat: 30 (53.6%)
+
+### Level 87 — Curse: Fish Escape
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 506
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.273
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 7, kaya 6, coral 5, anchor 3
+- Curse: fish_escape
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 12 (5.2%)
+  - sakura: 11 (4.8%)
+  - zap: 40 (17.5%)
+  - candy: 20 (8.7%)
+  - moon: 22 (9.6%)
+  - lava: 24 (10.5%)
+  - tide: 18 (7.9%)
+  - leaf: 13 (5.7%)
+  - crystal: 17 (7.4%)
+  - galaxy: 17 (7.4%)
+  - mushroom: 15 (6.6%)
+  - king: 20 (8.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 25 (42.4%)
+  - gold_doubloon: 34 (57.6%)
+
+### Level 88 — Breather
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 54s
+- Yakıt maliyeti: 480
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.276
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 20 (8.3%)
+  - sakura: 18 (7.5%)
+  - zap: 38 (15.8%)
+  - candy: 25 (10.4%)
+  - moon: 23 (9.6%)
+  - lava: 22 (9.2%)
+  - tide: 17 (7.1%)
+  - leaf: 14 (5.8%)
+  - crystal: 16 (6.7%)
+  - galaxy: 15 (6.3%)
+  - mushroom: 15 (6.3%)
+  - king: 17 (7.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 58 (36.7%)
+  - gold_doubloon: 55 (34.8%)
+  - sunken_boat: 45 (28.5%)
+
+### Level 89 — All Curses
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 46s
+- Yakıt maliyeti: 508
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.279
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 8, kaya 6, coral 5, anchor 4
+- Curse: combo_3
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 12 (5.2%)
+  - sakura: 11 (4.8%)
+  - zap: 40 (17.4%)
+  - candy: 20 (8.7%)
+  - moon: 22 (9.6%)
+  - lava: 24 (10.4%)
+  - tide: 18 (7.8%)
+  - leaf: 13 (5.7%)
+  - crystal: 17 (7.4%)
+  - galaxy: 17 (7.4%)
+  - mushroom: 15 (6.5%)
+  - king: 21 (9.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 25 (28.7%)
+  - gold_doubloon: 34 (39.1%)
+  - sunken_boat: 28 (32.2%)
+
+### Level 90 — BOSS: Golden Dragon
+- Deniz rengi: #201A00
+- Gökyüzü rengi: üst #150F00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 72s
+- Yakıt maliyeti: 530
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.282
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 9, kaya 6, coral 6, anchor 4
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.8%)
+  - sakura: 10 (4.3%)
+  - zap: 40 (17.3%)
+  - candy: 20 (8.7%)
+  - moon: 22 (9.5%)
+  - lava: 24 (10.4%)
+  - tide: 18 (7.8%)
+  - leaf: 13 (5.6%)
+  - crystal: 17 (7.4%)
+  - galaxy: 18 (7.8%)
+  - mushroom: 16 (6.9%)
+  - king: 22 (9.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 52 (31.3%)
+  - gold_doubloon: 62 (37.3%)
+  - sunken_boat: 52 (31.3%)
+
+## Legend's End
+
+### Level 91 — The Final Voyage Begins
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 50s
+- Yakıt maliyeti: 540
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.285
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 8, kaya 6, coral 5, anchor 4
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.8%)
+  - sakura: 10 (4.3%)
+  - zap: 40 (17.3%)
+  - candy: 20 (8.7%)
+  - moon: 22 (9.5%)
+  - lava: 24 (10.4%)
+  - tide: 18 (7.8%)
+  - leaf: 13 (5.6%)
+  - crystal: 17 (7.4%)
+  - galaxy: 18 (7.8%)
+  - mushroom: 16 (6.9%)
+  - king: 22 (9.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 28 (29.8%)
+  - gold_doubloon: 36 (38.3%)
+  - sunken_boat: 30 (31.9%)
+
+### Level 92 — Curse: Time Bomb
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 543
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.288
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 8, kaya 6, coral 5, anchor 4
+- Curse: time_bomb
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.8%)
+  - sakura: 10 (4.3%)
+  - zap: 40 (17.3%)
+  - candy: 20 (8.7%)
+  - moon: 22 (9.5%)
+  - lava: 24 (10.4%)
+  - tide: 18 (7.8%)
+  - leaf: 13 (5.6%)
+  - crystal: 17 (7.4%)
+  - galaxy: 18 (7.8%)
+  - mushroom: 16 (6.9%)
+  - king: 22 (9.5%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 26 (46.4%)
+  - sunken_boat: 30 (53.6%)
+
+### Level 93 — Curse: Dark Matter
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 546
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.291
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 8, kaya 6, coral 6, anchor 4
+- Curse: dark_matter
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.7%)
+  - sakura: 10 (4.3%)
+  - zap: 40 (17.2%)
+  - candy: 20 (8.6%)
+  - moon: 22 (9.5%)
+  - lava: 24 (10.3%)
+  - tide: 18 (7.8%)
+  - leaf: 13 (5.6%)
+  - crystal: 17 (7.3%)
+  - galaxy: 18 (7.8%)
+  - mushroom: 16 (6.9%)
+  - king: 23 (9.9%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 25 (41.7%)
+  - gold_doubloon: 35 (58.3%)
+
+### Level 94 — Last Breath
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 55s
+- Yakıt maliyeti: 520
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.294
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat
+- Engeller (adet): kelp 4, kaya 3, coral 2, anchor 0
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 18 (7.6%)
+  - sakura: 17 (7.2%)
+  - zap: 37 (15.6%)
+  - candy: 24 (10.1%)
+  - moon: 23 (9.7%)
+  - lava: 22 (9.3%)
+  - tide: 17 (7.2%)
+  - leaf: 14 (5.9%)
+  - crystal: 16 (6.8%)
+  - galaxy: 16 (6.8%)
+  - mushroom: 15 (6.3%)
+  - king: 18 (7.6%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 62 (36.9%)
+  - gold_doubloon: 58 (34.5%)
+  - sunken_boat: 48 (28.6%)
+
+### Level 95 — Combined Curse: Final I
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 47s
+- Yakıt maliyeti: 550
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.297
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 9, kaya 6, coral 6, anchor 4
+- Curse: final_1
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.7%)
+  - sakura: 10 (4.3%)
+  - zap: 40 (17.2%)
+  - candy: 20 (8.6%)
+  - moon: 22 (9.4%)
+  - lava: 24 (10.3%)
+  - tide: 18 (7.7%)
+  - leaf: 13 (5.6%)
+  - crystal: 17 (7.3%)
+  - galaxy: 18 (7.7%)
+  - mushroom: 16 (6.9%)
+  - king: 24 (10.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 25 (28.4%)
+  - gold_doubloon: 35 (39.8%)
+  - sunken_boat: 28 (31.8%)
+
+### Level 96 — Combined Curse: Final II
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 46s
+- Yakıt maliyeti: 553
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.300
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 9, kaya 6, coral 6, anchor 4
+- Curse: final_2
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.7%)
+  - sakura: 10 (4.3%)
+  - zap: 40 (17.2%)
+  - candy: 20 (8.6%)
+  - moon: 22 (9.4%)
+  - lava: 24 (10.3%)
+  - tide: 18 (7.7%)
+  - leaf: 13 (5.6%)
+  - crystal: 17 (7.3%)
+  - galaxy: 18 (7.7%)
+  - mushroom: 16 (6.9%)
+  - king: 24 (10.3%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 25 (45.5%)
+  - sunken_boat: 30 (54.5%)
+
+### Level 97 — Combined Curse: Final III
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 46s
+- Yakıt maliyeti: 556
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.303
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 9, kaya 7, coral 6, anchor 5
+- Curse: final_3
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.7%)
+  - sakura: 10 (4.3%)
+  - zap: 40 (17.1%)
+  - candy: 20 (8.5%)
+  - moon: 22 (9.4%)
+  - lava: 24 (10.3%)
+  - tide: 18 (7.7%)
+  - leaf: 13 (5.6%)
+  - crystal: 17 (7.3%)
+  - galaxy: 18 (7.7%)
+  - mushroom: 16 (6.8%)
+  - king: 25 (10.7%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 25 (41.0%)
+  - gold_doubloon: 36 (59.0%)
+
+### Level 98 — Silent Storm
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 45s
+- Yakıt maliyeti: 558
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.306
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, sunken_boat, gold_doubloon, whirlpool, shark_skeleton
+- Engeller (adet): kelp 9, kaya 7, coral 6, anchor 5
+- Curse: none
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.7%)
+  - sakura: 10 (4.3%)
+  - zap: 40 (17.0%)
+  - candy: 20 (8.5%)
+  - moon: 22 (9.4%)
+  - lava: 24 (10.2%)
+  - tide: 18 (7.7%)
+  - leaf: 13 (5.5%)
+  - crystal: 17 (7.2%)
+  - galaxy: 18 (7.7%)
+  - mushroom: 16 (6.8%)
+  - king: 26 (11.1%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 25 (27.5%)
+  - gold_doubloon: 36 (39.6%)
+  - sunken_boat: 30 (33.0%)
+
+### Level 99 — One Chance
+- Deniz rengi: #1A1400
+- Gökyüzü rengi: üst #0D0D00, alt #4E342E
+- Hava durumu ağırlıkları: magic 1
+- Süre: 48s
+- Yakıt maliyeti: 560
+- Maksimum ekrandaki varlık sayısı: 120
+- Baz spawn şansı: 0.309
+- Balık havuzu (LEVEL_CONFIG.fish): bubble, sakura, zap, candy, moon, lava, tide, leaf, crystal, galaxy, mushroom, king
+- Dinamik nesneler (LEVEL_CONFIG.dynamic): shell, gold_doubloon, sunken_boat, whirlpool, shark_skeleton
+- Engeller (adet): kelp 9, kaya 7, coral 7, anchor 5
+- Curse: one_chance
+- Balık spawn ağırlıkları ve yüzdeleri:
+  - bubble: 11 (4.7%)
+  - sakura: 10 (4.2%)
+  - zap: 40 (16.9%)
+  - candy: 20 (8.5%)
+  - moon: 22 (9.3%)
+  - lava: 24 (10.2%)
+  - tide: 18 (7.6%)
+  - leaf: 13 (5.5%)
+  - crystal: 17 (7.2%)
+  - galaxy: 18 (7.6%)
+  - mushroom: 16 (6.8%)
+  - king: 27 (11.4%)
+- Nesne spawn ağırlıkları ve yüzdeleri:
+  - shell: 25 (26.3%)
+  - gold_doubloon: 38 (40.0%)
+  - sunken_boat: 32 (33.7%)

@@ -1,0 +1,13 @@
+node_modules
+dist
+.local
+.orchids
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+.venv
+.vscode
+android/app/release.jks
+android/key.properties
+android/*.txt

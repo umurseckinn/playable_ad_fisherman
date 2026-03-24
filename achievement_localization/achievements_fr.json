@@ -1,0 +1,438 @@
+{
+"first_catch": {
+"title": "Première prise",
+"description": "Attrapez votre premier poisson."
+},
+"bubble_5": {
+"title": "Chasseur de Bubble Fish",
+"description": "Attrapez 5 Bubble Fish."
+},
+"bubble_50": {
+"title": "Tempête de Bubble Fish",
+"description": "Attrapez 50 Bubble Fish."
+},
+"sakura_5": {
+"title": "Fleur de cerisier",
+"description": "Attrapez 5 Sakura Fish."
+},
+"sakura_50": {
+"title": "Pluie de Sakura Fish",
+"description": "Attrapez 50 Sakura Fish."
+},
+"zap_1": {
+"title": "Électrocuté",
+"description": "Attrapez votre premier Zap Fish."
+},
+"zap_10": {
+"title": "Chasseur de tempêtes",
+"description": "Attrapez 10 Zap Fish."
+},
+"lava_1": {
+"title": "Touche de lave",
+"description": "Attrapez votre premier Lava Fish."
+},
+"lava_10": {
+"title": "Pêcheur volcanique",
+"description": "Attrapez 10 Lava Fish."
+},
+"moon_1": {
+"title": "Clair de lune",
+"description": "Attrapez votre premier Moon Fish."
+},
+"moon_10": {
+"title": "Pêcheur lunaire",
+"description": "Attrapez 10 Moon Fish."
+},
+"candy_10": {
+"title": "Pêche sucrée",
+"description": "Attrapez 10 Candy Fish."
+},
+"crystal_1": {
+"title": "Clarté de cristal",
+"description": "Attrapez votre premier Crystal Fish."
+},
+"crystal_10": {
+"title": "Collecteur de Crystal Fish",
+"description": "Attrapez 10 Crystal Fish."
+},
+"leaf_10": {
+"title": "Murmure de feuille",
+"description": "Attrapez 10 Leaf Fish."
+},
+"tide_1": {
+"title": "Moment de marée",
+"description": "Attrapez votre premier Tide Fish."
+},
+"tide_10": {
+"title": "Maître des marées",
+"description": "Attrapez 10 Tide Fish."
+},
+"mushroom_1": {
+"title": "Touche empoisonnée",
+"description": "Attrapez votre premier Mushroom Fish."
+},
+"mushroom_5": {
+"title": "Forêt de champignons",
+"description": "Attrapez 5 Mushroom Fish."
+},
+"galaxy_1": {
+"title": "Porte galactique",
+"description": "Attrapez votre premier Galaxy Fish."
+},
+"galaxy_5": {
+"title": "Ramasseur d'étoiles",
+"description": "Attrapez 5 Galaxy Fish."
+},
+"king_1": {
+"title": "L'arrivée du roi",
+"description": "Attrapez votre premier King Fish."
+},
+"king_5": {
+"title": "Chasseur de King Fish",
+"description": "Attrapez 5 King Fish."
+},
+"king_10": {
+"title": "Pêcheur couronné",
+"description": "Attrapez 10 King Fish."
+},
+"doubloon_10": {
+"title": "Or perdu",
+"description": "Attrapez 10 doublons d'or."
+},
+"shell_10": {
+"title": "Voix de la mer",
+"description": "Attrapez 10 coquillages."
+},
+"catch_100": {
+"title": "Club des cent",
+"description": "Attrapez 100 poissons au total."
+},
+"catch_500": {
+"title": "Maître du filet",
+"description": "Attrapez 500 poissons au total."
+},
+"catch_1000": {
+"title": "Maître de la mer",
+"description": "Attrapez 1 000 poissons au total."
+},
+"all_types": {
+"title": "Collection complète",
+"description": "Attrapez chaque type de poisson au moins une fois."
+},
+"boat_t1": {
+"title": "Prenez la mer",
+"description": "Faites votre premier voyage avec The Dinghy."
+},
+"boat_t2": {
+"title": "Voile peinte",
+"description": "Achetez The Painted Skiff."
+},
+"boat_t3": {
+"title": "Puissance de la fibre",
+"description": "Achetez The Fiberglass."
+},
+"boat_t4": {
+"title": "Grondement du moteur",
+"description": "Achetez The Motor Cruiser."
+},
+"boat_t5": {
+"title": "Comme le vent",
+"description": "Achetez The Speedster."
+},
+"boat_t6": {
+"title": "Bateau de pêche",
+"description": "Achetez The Trawler."
+},
+"boat_t7": {
+"title": "Navire du capitaine",
+"description": "Achetez The Captain's Vessel."
+},
+"boat_t8": {
+"title": "Chercheur",
+"description": "Achetez The Research Vessel."
+},
+"boat_t9": {
+"title": "Chemin du corsaire",
+"description": "Achetez The Corsair."
+},
+"boat_t10": {
+"title": "Capitaine légendaire",
+"description": "Achetez The Legend."
+},
+"first_upgrade": {
+"title": "Premier pas",
+"description": "Achetez n'importe quelle amélioration."
+},
+"rod_max_any": {
+"title": "Canne d'acier",
+"description": "Améliorez la canne au maximum sur n'importe quel bateau."
+},
+"storage_max_any": {
+"title": "Grande cale",
+"description": "Améliorez le stockage au maximum sur n'importe quel bateau."
+},
+"both_max_any": {
+"title": "Entièrement équipé",
+"description": "Améliorez la canne et le stockage au maximum sur le même bateau."
+},
+"legend_full": {
+"title": "Navire parfait",
+"description": "Terminez toutes les améliorations sur The Legend."
+},
+"level_5": {
+"title": "Sorti de Dawnbreak",
+"description": "Terminez les 5 premiers niveaux."
+},
+"level_10": {
+"title": "Bienvenue à Twilight Reef",
+"description": "Terminez Dawnbreak Cove (1-10)."
+},
+"level_20": {
+"title": "Au-delà des atolls",
+"description": "Terminez Twilight Reef (11-20)."
+},
+"level_30": {
+"title": "Porte de l'abîme",
+"description": "Terminez Whispering Atolls (21-30)."
+},
+"level_40": {
+"title": "La tempête est passée",
+"description": "Terminez Abyssal Blue (31-40)."
+},
+"level_50": {
+"title": "À mi-chemin",
+"description": "Terminez Tempest Strait (41-50)."
+},
+"level_60": {
+"title": "Sous l'aurore",
+"description": "Terminez Aurora Depths (51-60)."
+},
+"level_70": {
+"title": "Sous la Crimson Moon",
+"description": "Terminez Crimson Moon (61-70)."
+},
+"level_80": {
+"title": "Survécu au Chaos Vortex",
+"description": "Terminez Chaos Vortex (71-80)."
+},
+"level_90": {
+"title": "Sentier du Parangon",
+"description": "Terminez le Parcours du Parangon (81-90)."
+},
+"level_100": {
+"title": "Legend's End",
+"description": "Terminez chaque région. Vous êtes la légende maintenant."
+},
+"no_death_10": {
+"title": "Canne incassable",
+"description": "Terminez les 10 premiers niveaux sans casser votre canne."
+},
+"combo_2": {
+"title": "2 d'affilée !",
+"description": "Créez une chaîne de combo de 2 coups."
+},
+"combo_5": {
+"title": "En feu !",
+"description": "Créez une chaîne de combo de 5 coups."
+},
+"combo_7": {
+"title": "Inarrêtable !",
+"description": "Créez une chaîne de combo de 7 coups."
+},
+"combo_10": {
+"title": "Mode Poséidon",
+"description": "Créez une chaîne de combo de 10 coups."
+},
+"combo_10_once": {
+"title": "D'un seul souffle",
+"description": "Atteignez une chaîne de combo de 10 coups en une seule partie."
+},
+"use_harpoon": {
+"title": "Harpon tiré",
+"description": "Utilisez le harpon pour la première fois."
+},
+"use_net": {
+"title": "Lancez le filet",
+"description": "Utilisez le filet pour la première fois."
+},
+"use_tnt": {
+"title": "C'est l'heure du boum",
+"description": "Utilisez de la TNT pour la première fois."
+},
+"use_anchor": {
+"title": "Jetez l'ancre",
+"description": "Utilisez le booster d'ancre pour la première fois."
+},
+"all_boosters": {
+"title": "Arsenal complet",
+"description": "Utilisez chaque type de booster au moins une fois."
+},
+"harpoon_multi": {
+"title": "Brochette",
+"description": "Attrapez 3 poissons ou plus avec un seul tir de harpon."
+},
+"tnt_5_once": {
+"title": "Explosif",
+"description": "Détruisez 5 poissons ou plus avec une seule utilisation de TNT."
+},
+"first_curse": {
+"title": "Première malédiction",
+"description": "Terminez votre premier niveau maudit."
+},
+"curse_heavy_waters": {
+"title": "Eaux lourdes",
+"description": "Terminez la malédiction Eaux lourdes."
+},
+"curse_fast_current": {
+"title": "Courant rapide",
+"description": "Terminez la malédiction Courant rapide."
+},
+"curse_blind_spot": {
+"title": "Angle mort",
+"description": "Terminez la malédiction Angle mort."
+},
+"curse_reverse_current": {
+"title": "Courant inversé",
+"description": "Terminez la malédiction Courant inversé."
+},
+"curse_double_damage": {
+"title": "Double douleur",
+"description": "Terminez la malédiction Double dégâts."
+},
+"curse_economic_crisis": {
+"title": "Crise économique",
+"description": "Terminez la malédiction Crise économique."
+},
+"curse_countdown": {
+"title": "Compte à rebours",
+"description": "Terminez la malédiction Compte à rebours."
+},
+"curse_skeleton_army": {
+"title": "Armée de squelettes",
+"description": "Terminez la malédiction Armée de squelettes."
+},
+"curse_fish_escape": {
+"title": "Poissons en fuite",
+"description": "Terminez la malédiction Fuite de poissons."
+},
+"curse_time_bomb": {
+"title": "Bombe à retardement",
+"description": "Terminez la malédiction Bombe à retardement."
+},
+"curse_dark_matter": {
+"title": "Matière noire",
+"description": "Terminez la malédiction Matière noire."
+},
+"curse_chain_reaction": {
+"title": "Réaction en chaîne",
+"description": "Terminez la malédiction Réaction en chaîne."
+},
+"curse_invisible_fish": {
+"title": "Poissons invisibles",
+"description": "Terminez la malédiction Poissons invisibles."
+},
+"curse_reverse_market": {
+"title": "Marché inversé",
+"description": "Terminez la malédiction Marché inversé."
+},
+"curse_random_loop": {
+"title": "Boucle aléatoire",
+"description": "Terminez la malédiction Boucle aléatoire."
+},
+"curse_reverse_weight": {
+"title": "Poids inversé",
+"description": "Terminez la malédiction Poids inversé."
+},
+"curse_random_curse": {
+"title": "Jeu de hasard",
+"description": "Terminez la malédiction Malédiction aléatoire."
+},
+"curse_combo_1": {
+"title": "Double problème",
+"description": "Terminez le Combo 1 (Eaux lourdes + Courant rapide)."
+},
+"curse_combo_2": {
+"title": "Désastre économique",
+"description": "Terminez le Combo 2 (Crise économique + Double dégâts)."
+},
+"curse_combo_3": {
+"title": "Triple problème",
+"description": "Terminez le Combo 3 (Eaux lourdes + Courant rapide + Crise économique)."
+},
+"curse_final_1": {
+"title": "Contre le cauchemar",
+"description": "Terminez le Final 1 (Poissons invisibles + Armée de squelettes + Double dégâts)."
+},
+"curse_final_2": {
+"title": "Moment de l'effondrement",
+"description": "Terminez le Final 2 (Compte à rebours + Réaction en chaîne + Courant rapide)."
+},
+"curse_final_3": {
+"title": "Krach boursier",
+"description": "Terminez le Final 3 (Marché inversé + Fuite de poissons)."
+},
+"curse_one_chance": {
+"title": "Une seule chance",
+"description": "Terminez la malédiction Une seule chance."
+},
+"all_curses": {
+"title": "Briseur de malédictions",
+"description": "Terminez les 24 malédictions au moins une fois."
+},
+"score_1000": {
+"title": "Score de débutant",
+"description": "Gagnez 1 000 points."
+},
+"score_10000": {
+"title": "Grand pêcheur",
+"description": "Gagnez 10 000 points."
+},
+"score_50000": {
+"title": "Score de légende",
+"description": "Gagnez 50 000 points."
+},
+"coins_1000": {
+"title": "Crésus",
+"description": "Accumulez 1 000 pièces permanentes."
+},
+"coins_10000": {
+"title": "Salle du trésor",
+"description": "Accumulez 10 000 pièces permanentes."
+},
+"personal_best": {
+"title": "Record battu",
+"description": "Enregistrez votre premier record personnel."
+},
+"sink_once": {
+"title": "Capitaine naufragé",
+"description": "Coulez le bateau lors d'une partie."
+},
+"rod_break_5": {
+"title": "Némésis de la canne",
+"description": "Cassez la canne 5 fois."
+},
+"play_midnight": {
+"title": "Chasseur nocturne",
+"description": "Jouez entre minuit et 05h00."
+},
+"full_storage": {
+"title": "Plein à craquer",
+"description": "Remplissez complètement le stockage."
+},
+"catch_during_curse": {
+"title": "Roi sous la malédiction",
+"description": "Attrapez un King Fish pendant qu'une malédiction est active."
+},
+"whirlpool_escape": {
+"title": "Échappez au tourbillon",
+"description": "Attrapez un poisson avec succès pendant qu'un tourbillon est actif."
+},
+"skeleton_curse_king": {
+"title": "Roi parmi les ossements",
+"description": "Attrapez un King Fish pendant que la malédiction Armée de squelettes est active."
+},
+"anchor_full_storage": {
+"title": "Dernier souffle",
+"description": "Utilisez le booster d'ancre alors que le stockage est plein."
+}
+}

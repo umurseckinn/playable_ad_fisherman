@@ -1,0 +1,438 @@
+{
+"first_catch": {
+"title": "Erster Fang",
+"description": "Fange deinen ersten Fisch."
+},
+"bubble_5": {
+"title": "Bubble Fish-Jäger",
+"description": "Fange 5 Bubble Fish."
+},
+"bubble_50": {
+"title": "Bubble Fish-Sturm",
+"description": "Fange 50 Bubble Fish."
+},
+"sakura_5": {
+"title": "Kirschblüte",
+"description": "Fange 5 Sakura Fish."
+},
+"sakura_50": {
+"title": "Sakura Fish-Regen",
+"description": "Fange 50 Sakura Fish."
+},
+"zap_1": {
+"title": "Schockiert",
+"description": "Fange deinen ersten Zap Fish."
+},
+"zap_10": {
+"title": "Sturmjäger",
+"description": "Fange 10 Zap Fish."
+},
+"lava_1": {
+"title": "Hauch von Lava",
+"description": "Fange deinen ersten Lava Fish."
+},
+"lava_10": {
+"title": "Vulkanischer Angler",
+"description": "Fange 10 Lava Fish."
+},
+"moon_1": {
+"title": "Mondschein",
+"description": "Fange deinen ersten Moon Fish."
+},
+"moon_10": {
+"title": "Mondfischer",
+"description": "Fange 10 Moon Fish."
+},
+"candy_10": {
+"title": "Süßes Angeln",
+"description": "Fange 10 Candy Fish."
+},
+"crystal_1": {
+"title": "Kristallklare Sicht",
+"description": "Fange deinen ersten Crystal Fish."
+},
+"crystal_10": {
+"title": "Kristallsammler",
+"description": "Fange 10 Crystal Fish."
+},
+"leaf_10": {
+"title": "Blattgeflüster",
+"description": "Fange 10 Leaf Fish."
+},
+"tide_1": {
+"title": "Gezeitenmoment",
+"description": "Fange deinen ersten Tide Fish."
+},
+"tide_10": {
+"title": "Gezeitenmeister",
+"description": "Fange 10 Tide Fish."
+},
+"mushroom_1": {
+"title": "Giftige Berührung",
+"description": "Fange deinen ersten Mushroom Fish."
+},
+"mushroom_5": {
+"title": "Pilzwald",
+"description": "Fange 5 Mushroom Fish."
+},
+"galaxy_1": {
+"title": "Galaxietor",
+"description": "Fange deinen ersten Galaxy Fish."
+},
+"galaxy_5": {
+"title": "Sternensammler",
+"description": "Fange 5 Galaxy Fish."
+},
+"king_1": {
+"title": "Der König trifft ein",
+"description": "Fange deinen ersten King Fish."
+},
+"king_5": {
+"title": "King Fish-Jäger",
+"description": "Fange 5 King Fish."
+},
+"king_10": {
+"title": "Gekrönter Fischer",
+"description": "Fange 10 King Fish."
+},
+"doubloon_10": {
+"title": "Verlorenes Gold",
+"description": "Fange 10 Gold-Dublonen."
+},
+"shell_10": {
+"title": "Stimme des Meeres",
+"description": "Fange 10 Muscheln."
+},
+"catch_100": {
+"title": "Hunderter-Club",
+"description": "Fange insgesamt 100 Fische."
+},
+"catch_500": {
+"title": "Netzmeister",
+"description": "Fange insgesamt 500 Fische."
+},
+"catch_1000": {
+"title": "Meister des Meeres",
+"description": "Fange insgesamt 1.000 Fische."
+},
+"all_types": {
+"title": "Vollständige Sammlung",
+"description": "Fange jede Fischart mindestens einmal."
+},
+"boat_t1": {
+"title": "Leinen los",
+"description": "Unternimm deine erste Fahrt mit The Dinghy."
+},
+"boat_t2": {
+"title": "Bemaltes Segel",
+"description": "Kaufe The Painted Skiff."
+},
+"boat_t3": {
+"title": "Fiberglas-Power",
+"description": "Kaufe The Fiberglass."
+},
+"boat_t4": {
+"title": "Motorgrollen",
+"description": "Kaufe The Motor Cruiser."
+},
+"boat_t5": {
+"title": "Wie der Wind",
+"description": "Kaufe The Speedster."
+},
+"boat_t6": {
+"title": "Fischereifahrzeug",
+"description": "Kaufe The Trawler."
+},
+"boat_t7": {
+"title": "Schiff des Kapitäns",
+"description": "Kaufe The Captain's Vessel."
+},
+"boat_t8": {
+"title": "Forscher",
+"description": "Kaufe The Research Vessel."
+},
+"boat_t9": {
+"title": "Pfad des Korsaren",
+"description": "Kaufe The Corsair."
+},
+"boat_t10": {
+"title": "Legendärer Kapitän",
+"description": "Kaufe The Legend."
+},
+"first_upgrade": {
+"title": "Erster Schritt",
+"description": "Kaufe ein beliebiges Upgrade."
+},
+"rod_max_any": {
+"title": "Stahlrute",
+"description": "Verbessere die Rute auf einem beliebigen Boot auf das Maximum."
+},
+"storage_max_any": {
+"title": "Großer Laderaum",
+"description": "Verbessere den Lagerraum auf einem beliebigen Boot auf das Maximum."
+},
+"both_max_any": {
+"title": "Voll ausgestattet",
+"description": "Verbessere Rute und Lagerraum auf demselben Boot auf das Maximum."
+},
+"legend_full": {
+"title": "Perfektes Schiff",
+"description": "Schließe alle Upgrades für The Legend ab."
+},
+"level_5": {
+"title": "Raus aus Dawnbreak",
+"description": "Schließe die ersten 5 Level ab."
+},
+"level_10": {
+"title": "Willkommen im Twilight Reef",
+"description": "Schließe Dawnbreak Cove ab (1-10)."
+},
+"level_20": {
+"title": "Vorbei an den Atollen",
+"description": "Schließe Twilight Reef ab (11-20)."
+},
+"level_30": {
+"title": "Tor zum Abgrund",
+"description": "Schließe Whispering Atolls ab (21-30)."
+},
+"level_40": {
+"title": "Sturm überstanden",
+"description": "Schließe Abyssal Blue ab (31-40)."
+},
+"level_50": {
+"title": "Halbzeit",
+"description": "Schließe Tempest Strait ab (41-50)."
+},
+"level_60": {
+"title": "Unter der Aurora",
+"description": "Schließe Aurora Depths ab (51-60)."
+},
+"level_70": {
+"title": "Unter dem Crimson Moon",
+"description": "Schließe Crimson Moon ab (61-70)."
+},
+"level_80": {
+"title": "Chaos Vortex überlebt",
+"description": "Schließe Chaos Vortex ab (71-80)."
+},
+"level_90": {
+"title": "Pfad des Paragons",
+"description": "Schließe den Lauf des Paragons ab (81-90)."
+},
+"level_100": {
+"title": "Legend's End",
+"description": "Schließe jede Region ab. Du bist jetzt die Legende."
+},
+"no_death_10": {
+"title": "Unzerbrechliche Rute",
+"description": "Schließe die ersten 10 Level ab, ohne deine Rute zu zerbrechen."
+},
+"combo_2": {
+"title": "2 in Folge!",
+"description": "Baue eine 2er-Combo-Kette auf."
+},
+"combo_5": {
+"title": "In Fahrt!",
+"description": "Baue eine 5er-Combo-Kette auf."
+},
+"combo_7": {
+"title": "Unaufhaltsam!",
+"description": "Baue eine 7er-Combo-Kette auf."
+},
+"combo_10": {
+"title": "Poseidon-Modus",
+"description": "Baue eine 10er-Combo-Kette auf."
+},
+"combo_10_once": {
+"title": "Ein einziger Atemzug",
+"description": "Erreiche eine 10er-Combo-Kette in einem einzigen Durchgang."
+},
+"use_harpoon": {
+"title": "Harpune abgefeuert",
+"description": "Benutze zum ersten Mal die Harpune."
+},
+"use_net": {
+"title": "Das Netz auswerfen",
+"description": "Benutze zum ersten Mal das Netz."
+},
+"use_tnt": {
+"title": "Bumm-Zeit",
+"description": "Benutze zum ersten Mal TNT."
+},
+"use_anchor": {
+"title": "Anker setzen",
+"description": "Benutze zum ersten Mal den Anker-Booster."
+},
+"all_boosters": {
+"title": "Volles Arsenal",
+"description": "Benutze jeden Booster-Typ mindestens einmal."
+},
+"harpoon_multi": {
+"title": "Aufgespießt",
+"description": "Fange 3 oder mehr Fische mit einem einzigen Harpunenschuss."
+},
+"tnt_5_once": {
+"title": "Explosiv",
+"description": "Zerstöre 5 oder mehr Fische mit einem TNT-Einsatz."
+},
+"first_curse": {
+"title": "Erster Fluch",
+"description": "Schließe dein erstes verfluchtes Level ab."
+},
+"curse_heavy_waters": {
+"title": "Schweres Wasser",
+"description": "Schließe den Schweres Wasser-Fluch ab."
+},
+"curse_fast_current": {
+"title": "Schnelle Strömung",
+"description": "Schließe den Schnelle Strömung-Fluch ab."
+},
+"curse_blind_spot": {
+"title": "Blinder Fleck",
+"description": "Schließe den Blinder Fleck-Fluch ab."
+},
+"curse_reverse_current": {
+"title": "Umgekehrte Strömung",
+"description": "Schließe den Umgekehrte Strömung-Fluch ab."
+},
+"curse_double_damage": {
+"title": "Doppelter Schmerz",
+"description": "Schließe den Doppelter Schaden-Fluch ab."
+},
+"curse_economic_crisis": {
+"title": "Wirtschaftskrise",
+"description": "Schließe den Wirtschaftskrise-Fluch ab."
+},
+"curse_countdown": {
+"title": "Countdown",
+"description": "Schließe den Countdown-Fluch ab."
+},
+"curse_skeleton_army": {
+"title": "Skelettarmee",
+"description": "Schließe den Skelettarmee-Fluch ab."
+},
+"curse_fish_escape": {
+"title": "Flüchtende Fische",
+"description": "Schließe den Fischflucht-Fluch ab."
+},
+"curse_time_bomb": {
+"title": "Zeitbombe",
+"description": "Schließe den Zeitbombe-Fluch ab."
+},
+"curse_dark_matter": {
+"title": "Dunkle Materie",
+"description": "Schließe den Dunkle Materie-Fluch ab."
+},
+"curse_chain_reaction": {
+"title": "Kettenreaktion",
+"description": "Schließe den Kettenreaktion-Fluch ab."
+},
+"curse_invisible_fish": {
+"title": "Unsichtbare Fische",
+"description": "Schließe den Unsichtbare Fische-Fluch ab."
+},
+"curse_reverse_market": {
+"title": "Umgekehrter Markt",
+"description": "Schließe den Umgekehrter Markt-Fluch ab."
+},
+"curse_random_loop": {
+"title": "Zufallsschleife",
+"description": "Schließe den Zufallsschleife-Fluch ab."
+},
+"curse_reverse_weight": {
+"title": "Umgekehrtes Gewicht",
+"description": "Schließe den Umgekehrtes Gewicht-Fluch ab."
+},
+"curse_random_curse": {
+"title": "Glücksspiel",
+"description": "Schließe den Zufallsfluch-Fluch ab."
+},
+"curse_combo_1": {
+"title": "Doppelter Ärger",
+"description": "Schließe Combo 1 ab (Schweres Wasser + Schnelle Strömung)."
+},
+"curse_combo_2": {
+"title": "Wirtschaftliche Katastrophe",
+"description": "Schließe Combo 2 ab (Wirtschaftskrise + Doppelter Schaden)."
+},
+"curse_combo_3": {
+"title": "Dreifacher Ärger",
+"description": "Schließe Combo 3 ab (Schweres Wasser + Schnelle Strömung + Wirtschaftskrise)."
+},
+"curse_final_1": {
+"title": "Gegen den Albtraum",
+"description": "Schließe Final 1 ab (Unsichtbare Fische + Skelettarmee + Doppelter Schaden)."
+},
+"curse_final_2": {
+"title": "Moment des Zusammenbruchs",
+"description": "Schließe Final 2 ab (Countdown + Kettenreaktion + Schnelle Strömung)."
+},
+"curse_final_3": {
+"title": "Marktcrash",
+"description": "Schließe Final 3 ab (Umgekehrter Markt + Fischflucht)."
+},
+"curse_one_chance": {
+"title": "Eine Chance",
+"description": "Schließe den Eine Chance-Fluch ab."
+},
+"all_curses": {
+"title": "Fluchbrecher",
+"description": "Schließe alle 24 Fluche mindestens einmal ab."
+},
+"score_1000": {
+"title": "Anfänger-Punktzahl",
+"description": "Erreiche eine Punktzahl von 1.000."
+},
+"score_10000": {
+"title": "Großer Fischer",
+"description": "Erreiche eine Punktzahl von 10.000."
+},
+"score_50000": {
+"title": "Legenden-Punktzahl",
+"description": "Erreiche eine Punktzahl von 50.000."
+},
+"coins_1000": {
+"title": "Geldsack",
+"description": "Sammle 1.000 permanente Münzen an."
+},
+"coins_10000": {
+"title": "Schatzkammer",
+"description": "Sammle 10.000 permanente Münzen an."
+},
+"personal_best": {
+"title": "Rekord gebrochen",
+"description": "Speichere deine erste persönliche Bestleistung."
+},
+"sink_once": {
+"title": "Gesunkener Kapitän",
+"description": "Lasse das Boot in einem Durchgang sinken."
+},
+"rod_break_5": {
+"title": "Ruten-Nemesis",
+"description": "Zerbrich die Rute 5-mal."
+},
+"play_midnight": {
+"title": "Nachtjäger",
+"description": "Spiele zwischen Mitternacht und 05:00 Uhr."
+},
+"full_storage": {
+"title": "Vollgepackt",
+"description": "Fülle das Lager vollständig."
+},
+"catch_during_curse": {
+"title": "König unter dem Fluch",
+"description": "Fange einen King Fish, während ein Fluch aktiv ist."
+},
+"whirlpool_escape": {
+"title": "Dem Strudel entkommen",
+"description": "Fange erfolgreich einen Fisch, während ein Strudel aktiv ist."
+},
+"skeleton_curse_king": {
+"title": "König unter Knochen",
+"description": "Fange einen King Fish, während der Skelettarmee-Fluch aktiv ist."
+},
+"anchor_full_storage": {
+"title": "Letzter Atemzug",
+"description": "Benutze den Anker-Booster, während das Lager voll ist."
+}
+}

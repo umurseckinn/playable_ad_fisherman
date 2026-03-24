@@ -1,0 +1,1453 @@
+{
+  "common": {
+    "buy": "KAUFEN",
+    "active": "AKTIV",
+    "repair_rod": "Angel reparieren",
+    "game_over": "GAME OVER",
+    "score": "Punktestand",
+    "coins": "Münzen",
+    "fuel": "Treibstoff",
+    "weight": "Gewicht",
+    "storage": "Laderaum",
+    "claim": "EINLÖSEN!",
+    "resume": "Fortsetzen",
+    "menu": "Menü",
+    "store": "Shop",
+    "use_pass": "Passkarte verwenden",
+    "get_pass_card": "Passkarte holen",
+    "powerup_collection": "Power-up-Sammlung",
+    "level": "Level",
+    "region": "Region",
+    "capacity": "Kapazität",
+    "speed": "Tempo",
+    "depth": "Tiefe",
+    "attempts": "Versuche",
+    "protection": "Schutz",
+    "reduction": "Reduzierung",
+    "info": "INFO",
+    "tap_anywhere": "Zum Fortfahren tippen",
+    "tap_to_continue": "Tippe zum Fortfahren",
+    "kg": "kg",
+    "story": "Geschichte",
+    "ability_effect": "Fähigkeit / Effekt",
+    "type": "Typ",
+    "radius": "Radius",
+    "aspect": "Aspekt",
+    "obstacle": "Hindernis",
+    "catchable": "Fangbar",
+    "close": "Schließen",
+    "visibility": "Sichtbarkeit",
+    "direction": "Richtung",
+    "coral": "Koralle",
+    "curse": "FLUCH",
+    "value": "Wert",
+    "spawn": "Erscheinen",
+    "escape": "Flucht",
+    "inventory": "Inventar",
+    "obstacles": "Hindernisse",
+    "chain": "Kette",
+    "prices": "Preise",
+    "swing": "Schwung",
+    "gauge": "Anzeige",
+    "cycle": "Zyklus",
+    "owned": "Besitzt",
+    "unlocked": "Freigeschaltet",
+    "locked": "Gesperrt",
+    "buy_now": "JETZT KAUFEN",
+    "select": "WÄHLEN",
+    "selected": "AUSGEWÄHLT",
+    "min_level": "Min. Level {level}",
+    "storage_lv": "Laderaum Lv{level}",
+    "rod_lv": "Angel Lv{level}",
+    "storage_max": "Laderaum MAX",
+    "rod_max": "Angel MAX",
+    "effective_stats": "Aktuelle Werte",
+    "start_fishing": "ANGELN STARTEN →",
+    "loading": "Laden...",
+    "hall_of_fame": "Ruhmeshalle",
+    "top_fishermen": "Legendäre Fischer",
+    "no_scores": "Noch keine Punkte. Sei der Erste!",
+    "island": "Insel",
+    "island_level": "Insel Level {level}",
+    "training_bay": "Trainingsbucht",
+    "tutorial_harbor": "Tutorial-Hafen",
+    "unknown_waters": "Unbekannte Gewässer",
+    "deep_sea_market": "Tiefseemarkt",
+    "deep_voyage": "Tiefseereise",
+    "sell_haul": "Fang verkaufen",
+    "fish_count": "{count} Fische",
+    "empty_nets": "Leere Netze...",
+    "sell_all": "Alles verkaufen",
+    "boat_services": "Boot-Service",
+    "refill_fuel": "Tanken",
+    "repair_rod_btn": "Angel reparieren",
+    "needs_fuel": "Treibstoff benötigt",
+    "set_sail_btn": "Setz die Segel!",
+    "end_journey_confirm": "Reise beenden? Alle Fortschritte gehen verloren!",
+    "end_journey_reason": "Treibstoff leer! Reise endete am Markt.",
+    "end_journey_btn": "Reise beenden (Aufgeben)",
+    "you_won": "Gewonnen!",
+    "you_won_msg": "Du hast alle Inseln erreicht. Eine legendäre Reise!",
+    "restart_btn": "NEUSTART",
+    "boss": "BOSS",
+    "checkpoint": "CHECKPOINT",
+    "language": "Sprache",
+    "free": "GRATIS",
+    "most_popular": "BELIEBTESTE",
+    "best_value": "BESTER WERT",
+    "snaps_hook": "Haken bricht!",
+    "danger": "Gefahr!",
+    "boost": "Boost 💨",
+    "harpoon": "Harpune",
+    "net": "Netz",
+    "tnt": "TNT",
+    "anchor_booster": "Anker"
+  },
+  "game": {
+    "over": {
+      "boat_sank": "Das Boot ist gesunken! Es wurde unter der Last zerquetscht.",
+      "no_hooks": "Angel unbrauchbar! Alle Haken sind gebrochen."
+    },
+    "hud": {
+      "weight": "{current} / {max} kg",
+      "score": "{score} 🪙",
+      "storage": "Laderaum",
+      "hook": "Haken",
+      "storage_almost_full": "LADERAUM FAST VOLL! ⚠️",
+      "boat_sinking": "BOOT SINKT! LADERAUM VOLL! 🚨"
+    },
+    "feedback": {
+      "legendary": "LEGENDÄR!",
+      "rod_broken": "ANGEL GEBROCHEN!",
+      "combo_2": "2 IN FOLGE!",
+      "combo_3": "COMBO x3!",
+      "combo_5": "IN FAHRT x5!",
+      "combo_7": "UNAUFHALTBAR x7!",
+      "combo_poseidon": "POSEIDON! x{combo}",
+      "weight_reduced": "-2 kg"
+    }
+  },
+  "discovery": {
+    "fish": {
+      "bubble": {
+        "subtitle": "Die Blasen wurden hoerbar! 🫧"
+      },
+      "bubbles": {
+        "subtitle": "Zeit zum Entspannen! 💦"
+      },
+      "candy": {
+        "subtitle": "Eine suesse Ueberraschung! 🍬"
+      },
+      "crystal": {
+        "subtitle": "Eine kristallklare Entdeckung! 💎"
+      },
+      "galaxy": {
+        "subtitle": "Ein Besucher aus der Galaxie! 🌌"
+      },
+      "lava": {
+        "subtitle": "Aus vulkanischen Tiefen aufgestiegen! 🌋"
+      },
+      "leaf": {
+        "subtitle": "Ein Gruss aus den Herbstwassern! 🍂"
+      },
+      "moon": {
+        "subtitle": "Aus dem Mondschein geboren! 🌙"
+      },
+      "mushroom": {
+        "subtitle": "Das Geheimnis des Zauberwaldes! 🍄"
+      },
+      "sakura": {
+        "subtitle": "Der Tanz der Kirschblueten! 🌸"
+      },
+      "tide": {
+        "subtitle": "Die Gezeiten haben sich gemeldet! 🌊"
+      },
+      "zap": {
+        "subtitle": "Ein elektrischer Schlag! ⚡"
+      },
+      "king": {
+        "subtitle": "Der legendaere Koenig der Meere! 👑"
+      },
+      "default": {
+        "subtitle": "Ein neuer Fisch wurde entdeckt! ✨"
+      }
+    },
+    "item": {
+      "gold_doubloon": {
+        "subtitle": "Du hast Gold erhalten! 🪙"
+      },
+      "env_bubbles": {
+        "subtitle": "Du hast Blasen erhalten! 🫧"
+      },
+      "shell": {
+        "subtitle": "Du hast eine Muschel erhalten! 🐚"
+      },
+      "default": {
+        "subtitle": "Du hast eine neue Belohnung erhalten! ✨"
+      }
+    }
+  },
+  "ui": {
+    "storage_full": "Laderaum voll!",
+    "out_of_fuel": "Treibstoff leer!",
+    "rod_broken": "Angel gebrochen!",
+    "level_complete": "Level abgeschlossen!",
+    "next_level": "Nächstes Level",
+    "try_again": "Nochmal versuchen",
+    "back_to_home": "Home",
+    "garage": "Garage",
+    "leaderboard": "Bestenliste",
+    "settings": "Einstellungen",
+    "repair_cost": "Reparaturkosten",
+    "unlock_cost": "Freischaltkosten",
+    "insufficient_balance": "Guthaben reicht nicht!",
+    "need_fuel_msg": "Du brauchst {cost} 🪙 für Treibstoff. Nutze eine Pass-Karte oder wähle eine Option.",
+    "use_pass_card": "Pass-Karte nutzen",
+    "get_pass_cards": "Mehr Pass-Karten",
+    "watch_ad": "Werbung sehen",
+    "back_to_market": "Zurück zum Markt",
+    "give_up": "Aufgeben (Reise beenden)",
+    "get_ad_free": "Werbefrei holen",
+    "repair_needed": "Reparatur nötig!",
+    "need_repair_msg": "Du brauchst {cost} 🪙 für die Angel. Wähle eine Option.",
+    "get_more_doubloons": "Mehr Münzen",
+    "watch_ad_amount": "Werbung sehen (+{amount} 🪙)",
+    "island_select": "Insel wählen",
+    "explorer_mode": "🗺️ ENTDECKER-MODUS",
+    "prev_stage": "Vorherige",
+    "next_stage": "Nächste",
+    "set_sail": "Segel setzen!",
+    "level_locked_msg": "Level gesperrt! Schließe erst vorherige Level ab.",
+    "tutorial": "Tutorial",
+    "new_region": "Neue Region",
+    "back_to_level_select": "ZURÜCK",
+    "island_clear": "Insel geklärt!",
+    "refueling_msg": "Tanken für die nächste Reise...",
+    "current_gold": "Aktuelle Münzen",
+    "fuel_cost": "Treibstoffkosten",
+    "remaining": "Restlich",
+    "travel_to_island": "Reise zu Insel {island}",
+    "rod_broken_title": "Oje! Angel gebrochen!",
+    "boat_sunk_title": "Zu schwer! Boot gesunken!",
+    "out_of_fuel_title": "Gestrandet! Kein Sprit!",
+    "island_reached": "Insel {island} erreicht",
+    "new_record": "NEUER REKORD!",
+    "total_score": "GESAMTPUNKTE",
+    "base_score": "Basispunkte",
+    "depth_bonus": "Tiefenbonus",
+    "king_bounty": "Königsgeld",
+    "vault_earnings": "Tresorgewinn",
+    "menu": "MENÜ",
+    "retry": "WIEDERHOLEN",
+    "play_tutorial": "TUTORIAL SPIELEN",
+    "play_game": "SPIEL STARTEN",
+    "levels_title": "LEVEL",
+    "admin_mode_msg": "Admin-Modus Auswahl",
+    "unlocked_up_to": "Freigeschaltet bis L{level}",
+    "admin_mode": "Admin-Modus",
+    "select_level": "Level wählen",
+    "reset_confirm": "Bist du sicher? Alle Fortschritte werden gelöscht!",
+    "reset_progress": "Fortschritt löschen",
+    "restore_purchases": "Käufe wiederherstellen",
+    "restore_purchases_success_title": "Käufe wiederhergestellt",
+    "restore_purchases_success_msg": "Deine verfügbaren Premium-Käufe wurden erfolgreich wiederhergestellt.",
+    "restore_purchases_empty_title": "Keine Käufe gefunden",
+    "restore_purchases_empty_msg": "Für diese Apple-ID wurden keine aktiven Käufe zum Wiederherstellen gefunden.",
+    "restore_purchases_failed_title": "Wiederherstellung fehlgeschlagen",
+    "logo_text": "Des Fischers Ruder",
+    "shop": {
+      "pass_pouch": "Basis-Passbeutel",
+      "pass_sack": "Beliebter Passsack",
+      "pass_chest": "Kapitäns-Passtruhe",
+      "doubloon_pouch": "Fischer-Dublonenbeutel",
+      "doubloon_sack": "Experten-Dublonensack",
+      "doubloon_chest": "Kapitäns-Dublonentruhe",
+      "doubloon_hoard": "Poseidons Dublonenschatz",
+      "welcome_gift": "Willkommensgeschenk!",
+      "level_2_reached": "Level 2 erreicht!",
+      "claim_gift": "GESCHENK HOLEN",
+      "claim_now": "JETZT HOLEN"
+    },
+    "daily_rewards": {
+      "day": "TAG {day}",
+      "title": "Tägliche Login-Belohnung",
+      "close_aria": "Tagesbelohnung schließen",
+      "locked_badge": "Gesperrt",
+      "preview_label": "Belohnungsvorschau",
+      "claimed_label": "Abgeholte Belohnung",
+      "available_label": "Verfügbare Belohnung",
+      "locked_message": "Wird an Tag {day} freigeschaltet. Du kannst sie jetzt ansehen, aber sie bleibt gesperrt, bis deine Serie diesen Tag erreicht.",
+      "claimed_message": "Die Belohnung für Tag {day} ist bereits Teil deiner Serie.",
+      "today_message": "Heute kannst du Tag {day} einsammeln und deine Serie fortsetzen.",
+      "calendar": "Belohnungskalender",
+      "tap_to_preview": "Tippe auf einen Tag für die Vorschau",
+      "claim": "BELOHNUNG HOLEN →",
+      "claim_day": "TAG {day} HOLEN →",
+      "claimed_button": "BELOHNUNG GEHOLT",
+      "claim_hint": "Der Button holt weiterhin die heutige Belohnung: Tag {day}.",
+      "booster_label": "{amount}x {booster}",
+      "pass_card_label": "{amount}x Pass-Karte",
+      "ad_free_label": "{hours} Std. werbefrei",
+      "gold_doubloons": "Golddublonen",
+      "precision_booster": "Präzisions-Booster",
+      "wide_catch_booster": "Weitfang-Booster",
+      "blast_booster": "Explosions-Booster",
+      "stability_booster": "Stabilitäts-Booster",
+      "pass_card_detail": "Sofort-Weiter-Spielmarke",
+      "ad_free_detail": "Premium-Hafenzugang",
+      "boat_unlock_detail": "Boot-Freischaltbelohnung",
+      "bundle_detail": "{count}er-Belohnungspaket"
+    },
+    "boosters": {
+      "out_of": "Kein {booster} mehr?",
+      "mega_pack": "Mega-Pack",
+      "epic_pack": "Epic-Pack",
+      "all_boosters": "{amount}x ALLE Booster",
+      "single_booster": "{amount}x {booster}",
+      "how_it_works": "Wie es funktioniert",
+      "tips": "Tipps",
+      "harpoon": {
+        "phrase": "Erlege störrische Beute mühelos!",
+        "summary": "Feuert eine Harpune ab, um ein Ziel sofort zu fangen.",
+        "usage": [
+          "Tippen zum Starten; sie durchbohrt alles und fängt das erste Ziel.",
+          "Bestens für wertvolle Fische oder enge Stellen.",
+          "Harpunen-Fänge zählen während des Boosts nicht zum Ladegewicht."
+        ],
+        "tips": [
+          "Nutze sie, wenn das Ziel auf einer Linie mit dem Boot ist.",
+          "Ideal für brenzlige Momente, wenn die Zeit knapp ist."
+        ]
+      },
+      "net": {
+        "phrase": "Sammle alles in deinem Weg ein!",
+        "summary": "Wirft ein weites Netz aus, das Fische im Umkreis fängt.",
+        "usage": [
+          "Tippen zum Auswerfen; alles im Kreis wird gesammelt.",
+          "Perfekt für dichte Schwärme.",
+          "Netz-Fänge zählen während des Boosts nicht zum Ladegewicht."
+        ],
+        "tips": [
+          "Warte auf eine Gruppe, bevor du feuerst.",
+          "Nutze ruhige Momente für große Gruppen."
+        ]
+      },
+      "tnt": {
+        "phrase": "Spreng den Meeresboden frei!",
+        "summary": "Sprengt einen 3x3 Bereich frei und sammelt Beute ein.",
+        "usage": [
+          "Tippen zum Platzieren; die Explosion räumt sofort auf.",
+          "Ideal für Zonen mit vielen Hindernissen.",
+          "TNT-Fänge zählen während des Boosts nicht zum Ladegewicht."
+        ],
+        "tips": [
+          "Dort abwerfen, wo die Hindernisse am dichtesten sind.",
+          "Nutze es, um Wege zu öffnen, wenn du feststeckst."
+        ]
+      },
+      "anchor": {
+        "phrase": "Friere die Zeit ein!",
+        "summary": "Hält die Zeit kurz an, damit du sicher sammeln kannst.",
+        "usage": [
+          "Tippen zum Aktivieren; Zeit vergeht langsamer.",
+          "Bestens für präzises Sammeln und Ausweichen.",
+          "Anker-Fänge zählen während des Boosts nicht zum Ladegewicht."
+        ],
+        "tips": [
+          "Aktiviere ihn kurz vor einem riskanten Wurf.",
+          "Nutze ihn zur Stabilisierung bei wenigen Haken."
+        ]
+      }
+    },
+    "premium_store": {
+      "title": "Premium-Shop",
+      "subtitle": "Fülle deine Hafen-Wallet auf, lagere Booster und sichere dir Premium-Pakete an einem Ort.",
+      "tab_bundles": "PAKETE",
+      "tab_gold": "GOLD",
+      "tab_pass_cards": "PÄSSE",
+      "tab_boosters": "BOOSTER",
+      "bundle_detail_badge": "PREMIUM-PAKET",
+      "bundle_contents_title": "Paketinhalt",
+      "buy_bundle_btn": "Fur {price} kaufen",
+      "bundle_subtitle_starter": "15.000 Gold, 5 Pass Cards und x10 von jedem Booster.",
+      "bundle_subtitle_voyage": "50.000 Gold, 20 Pass Cards und x30 von jedem Booster.",
+      "bundle_subtitle_fleet": "150.000 Gold, 50 Pass Cards, x50 aller Booster und The Corsair.",
+      "bundle_line_starter_gold": "15.000 Gold-Dublonen",
+      "bundle_line_starter_pass": "5 Pass Cards",
+      "bundle_line_starter_boosters": "10 von jedem Booster",
+      "bundle_line_voyage_gold": "50.000 Gold-Dublonen",
+      "bundle_line_voyage_pass": "20 Pass Cards",
+      "bundle_line_voyage_boosters": "30 von jedem Booster",
+      "bundle_line_fleet_gold": "150.000 Gold-Dublonen",
+      "bundle_line_fleet_pass": "50 Pass Cards",
+      "bundle_line_fleet_boosters": "50 von jedem Booster",
+      "bundle_line_fleet_boat": "Sofort freischalten: The Corsair",
+      "gold_added_title": "Gold hinzugefügt",
+      "gold_added_msg": "{amount} Dublonen wurden für {price} zu deiner Hafen-Wallet hinzugefügt.",
+      "pass_added_title": "Pass Cards geliefert",
+      "pass_added_msg": "{amount} Pass Cards wurden für {price} zu deiner Hafen-Wallet hinzugefügt.",
+      "ad_free_title": "Premium aktiviert",
+      "ad_free_msg": "Der Premium-Zugang ist jetzt für {plan} aktiv. Die Premium-Rettungsrechte werden zu Beginn eines neuen Runs erneuert.",
+      "booster_added_title": "Booster-Vorrat aktualisiert",
+      "booster_added_msg": "{label} wurde deinem Vorrat hinzugefügt.",
+      "bundle_claimed_title": "Paket eingelöst",
+      "starter_bundle_msg": "Sailor's Starter Kit lieferte 15.000 Dublonen, 5 Pass Cards und 10 von jedem Booster.",
+      "voyage_bundle_msg": "Captain's Voyage Pack lieferte 50.000 Dublonen, 20 Pass Cards und 30 von jedem Booster.",
+      "compensation_title": "Corsair bereits freigeschaltet",
+      "compensation_msg": "The Corsair war bereits freigeschaltet, deshalb gab die Flottenkiste zusätzliche 50.000 Dublonen.",
+      "fleet_unlock_title": "Flottenkiste geliefert",
+      "fleet_unlock_msg": "Admiral's Fleet Chest lieferte {amount} Dublonen, 50 Pass Cards, 50 von jedem Booster und schaltete The Corsair frei.",
+      "not_enough_gold_title": "Nicht genug Dublonen",
+      "not_enough_gold_msg": "Du brauchst {cost} Dublonen, um diesen Booster zu kaufen.",
+      "ad_free_badge": "PREMIUM-VORTEIL",
+      "ad_free_info_title": "Werbefreier Hafen-Pass",
+      "ad_free_info_subtitle": "Premium-Rettungsrechte werden zu Beginn jedes neuen Runs erneuert.",
+      "ad_free_feature_no_ads_title": "Werbefreies Spielvergnügen",
+      "ad_free_feature_no_ads_desc": "Genieße das Spiel, ohne dass Interstitial-Anzeigen deine Reise unterbrechen.",
+      "ad_free_feature_global_title": "1 komplette Run-Auffrischung",
+      "ad_free_feature_global_desc": "Einmal pro Run werden nach einem Rod- oder Storage-Game-Over sowohl Lager als auch alle Haken vollständig wiederhergestellt.",
+      "ad_free_feature_scenario_title": "1 szenariobasierte Wiederherstellung",
+      "ad_free_feature_scenario_desc": "Einmal pro Run wird genau die Bedingung vollständig wiederhergestellt, die den Game Over ausgelöst hat: alle Haken oder das komplette Lager.",
+      "ad_free_feature_quick_title": "3 Sofortrettungen pro Typ",
+      "ad_free_feature_quick_desc": "Jeder Run enthält 3 Haken- und 3 Lager-Rettungen, die die normale Werbe-Belohnung ohne Werbung gewähren.",
+      "ad_free_feature_fallback_title": "Werbung kehrt danach zurück",
+      "ad_free_feature_fallback_desc": "Wenn alle Premium-Rettungen im selben Run verbraucht sind, erscheint wieder das normale Werbe-Popup.",
+      "ad_free_owned": "Premium ist auf diesem Profil bereits aktiv.",
+      "ad_free_unlock": "Für $4.99 freischalten",
+      "ad_free_unlock_monthly": "Monatlich für {price}",
+      "ad_free_unlock_yearly": "Jährlich für {price}",
+      "ad_free_active_label": "ACTIVE",
+      "bundle_subtitle_fishermans_start": "400 GD, 2 Passkarten und x1 von jedem Booster.",
+      "bundle_subtitle_sailors_voyage_pack": "1.600 GD, 3 Passkarten und x2 von jedem Booster.",
+      "bundle_subtitle_captains_fleet_chest": "3.500 GD, 6 Passkarten und x4 von jedem Booster.",
+      "bundle_subtitle_admirals_legend_bundle": "8.500 GD, 12 Passkarten, x8 aller Booster und The Trawler.",
+      "bundle_line_fishermans_start_gold": "400 Gold-Dublonen",
+      "bundle_line_fishermans_start_pass": "2 Passkarten",
+      "bundle_line_fishermans_start_boosters": "1 von jedem Booster",
+      "bundle_line_sailors_voyage_pack_gold": "1.600 Gold-Dublonen",
+      "bundle_line_sailors_voyage_pack_pass": "3 Passkarten",
+      "bundle_line_sailors_voyage_pack_boosters": "2 von jedem Booster",
+      "bundle_line_captains_fleet_chest_gold": "3.500 Gold-Dublonen",
+      "bundle_line_captains_fleet_chest_pass": "6 Passkarten",
+      "bundle_line_captains_fleet_chest_boosters": "4 von jedem Booster",
+      "bundle_line_admirals_legend_bundle_gold": "8.500 Gold-Dublonen",
+      "bundle_line_admirals_legend_bundle_pass": "12 Passkarten",
+      "bundle_line_admirals_legend_bundle_boosters": "8 von jedem Booster",
+      "bundle_line_admirals_legend_bundle_boat": "Sofort freigeschaltet: The Trawler",
+      "bundle_claimed_fishermans_start": "Start des Fischers brachte 400 Dublonen, 2 Passkarten und 1 von jedem Booster.",
+      "bundle_claimed_sailors_voyage_pack": "Das Reisepaket des Seemanns brachte 1.600 Dublonen, 3 Passkarten und 2 von jedem Booster.",
+      "bundle_claimed_captains_fleet_chest": "Die Flottentruhe des Kapitans brachte 3.500 Dublonen, 6 Passkarten und 4 von jedem Booster.",
+      "bundle_claimed_admirals_legend_owned": "{boat} war bereits freigeschaltet, daher brachte das Legenden-Bundle des Admirals {amount} Dublonen inklusive Ausgleich.",
+      "bundle_claimed_admirals_legend_new": "Das Legenden-Bundle des Admirals brachte {amount} Dublonen, 12 Passkarten, 8 von jedem Booster und schaltete {boat} frei.",
+      "legend_comp_applied": "Legenden-Ausgleich angewendet",
+      "legend_bundle_opened": "Legenden-Bundle geoffnet",
+      "gold_shop_title": "Gold-Dublonen-Shop",
+      "gold_shop_subtitle": "Gib Gold-Dublonen fur Booster, Treibstoff, Reparaturen und mehr aus.",
+      "coin_shop_title": "Münzladen",
+      "coin_shop_subtitle": "Hole dir Munzen fur Treibstoff, Reparaturen und das Fortsetzen deines aktuellen Laufs.",
+      "gold_unit_label": "Gold-Dublonen",
+      "pass_cards_unit": "Passkarten",
+      "pass_shop_title": "Keine Passe mehr",
+      "pass_shop_subtitle": "Hol dir eine Passkarte, um deinen Fang zu behalten und weiterzufischen.",
+      "pass_shop_decline": "Nein danke, ich gebe auf",
+      "gold_pack_castaway_title": "Beutel des Schiffbrüchigen",
+      "gold_pack_castaway_subtitle": "Kleiner Dublonen-Vorrat fur den Start.",
+      "gold_pack_sailor_title": "Sack des Seemanns",
+      "gold_pack_sailor_subtitle": "Ausgewogener Vorrat mit kleinem Bonus.",
+      "gold_pack_captain_title": "Truhe des Kapitans",
+      "gold_pack_captain_subtitle": "Die beste mittlere Auffullung fur aktive Spieler.",
+      "gold_pack_admiral_title": "Beute des Admirals",
+      "gold_pack_admiral_subtitle": "Großer Vorrat fur ernsthaften Garagenfortschritt.",
+      "gold_pack_poseidon_title": "Poseidons Tresor",
+      "gold_pack_poseidon_subtitle": "Großer Dublonen-Tresor mit besserem Gegenwert.",
+      "gold_pack_legend_title": "Schatz der Legende",
+      "gold_pack_legend_subtitle": "Der beste langfristige Dublonenwert.",
+      "pass_pack_sailor_title": "Pass des Seemanns",
+      "pass_pack_sailor_subtitle": "Eine Notfall-Fortsetzung.",
+      "pass_pack_voyager_title": "Reisenden-Bundle",
+      "pass_pack_voyager_subtitle": "Nützlicher Vorrat fur langere Laufe.",
+      "pass_pack_captain_title": "Tresor des Kapitans",
+      "pass_pack_captain_subtitle": "Großer Vorrat fur tiefe Fahrten.",
+      "bundle_title_fishermans_start": "Start des Fischers",
+      "bundle_title_sailors_voyage_pack": "Reisepaket des Seemanns",
+      "bundle_title_captains_fleet_chest": "Flottentruhe des Kapitans",
+      "bundle_title_admirals_legend_bundle": "Legenden-Bundle des Admirals"
+    },
+    "continue_journey_title": "Reise fortsetzen",
+    "watch_ad_continue": "Werbung ansehen",
+    "continue_offer_rod_broken": "Sieh dir eine Werbung an, um 1 zusätzlichen Haken zu erhalten und deine Reise fortzusetzen.",
+    "continue_offer_storage_full": "Sieh dir eine Werbung an, um deinen letzten Fang aus dem Laderaum zu entfernen und deine Reise fortzusetzen.",
+    "ad_free_owned_badge": "WERBEFREIE RETTUNG",
+    "ad_free_continue_title": "Wähle deine Premium-Rettung",
+    "ad_free_continue_subtitle": "Du besitzt Werbefrei, daher hat dieser Run noch Premium-Rettungen, bevor das normale Werbe-Popup zurückkehrt.",
+    "ad_free_full_refresh_title": "Komplette Run-Auffrischung",
+    "ad_free_full_refresh_desc": "Stellt alle Hakenversuche wieder her und leert das gesamte Lager in einer einzigen Premium-Rettung.",
+    "ad_free_scenario_refresh_title_rod": "Komplette Haken-Wiederherstellung",
+    "ad_free_scenario_refresh_title_storage": "Komplette Lager-Wiederherstellung",
+    "ad_free_scenario_refresh_desc_rod": "Füllt alle Hakenversuche dieses Runs wieder auf und schickt dich sofort zurück aufs Meer.",
+    "ad_free_scenario_refresh_desc_storage": "Leert dein Lager vollständig, damit das Boot sofort wieder weiterfahren kann.",
+    "ad_free_quick_save_title_rod": "Sofortige Haken-Rettung",
+    "ad_free_quick_save_title_storage": "Sofortige Lager-Rettung",
+    "ad_free_quick_save_desc_rod": "Erhalte die normale Fortsetzungsbelohnung sofort und bekomme 1 zusätzlichen Haken ohne Werbung.",
+    "ad_free_quick_save_desc_storage": "Erhalte die normale Fortsetzungsbelohnung sofort und wirf nur deinen letzten Fang ohne Werbung ab.",
+    "ad_free_one_time": "1x RUN",
+    "ad_free_uses_left": "{count} ÜBRIG",
+    "rescue_right_exhausted_title": "Rescue Limit Reached",
+    "rescue_right_exhausted_msg": "This run's rescue ad right is exhausted."
+  },
+  "garage": {
+    "current_stats": "Aktuelle Werte",
+    "storage": "Laderaum",
+    "swing": "Schwung",
+    "depth": "Tiefe",
+    "casts": "Würfe",
+    "coral": "Koralle",
+    "owned": "Besitzt",
+    "start_fishing": "ANGELN STARTEN →",
+    "story_intro": "Wenn {captain} mit {vehicle} den Hafen verlässt, wirkt selbst die Tide für einen Augenblick aufmerksam. Jede Ausfahrt beginnt wie der erste Satz einer Seefahrergeschichte.",
+    "story_hold": "Das Deck trägt {storage} kg, und die Crew vertraut auf {casts} verlässliche Würfe, bevor das Meer eine kurze Pause verlangt.",
+    "story_edge": "Mit einem Schwungwert von {swing}, einer Hakentiefe von {depth}%, einer Rückholgeschwindigkeit von {returnSpeed} und {coral}% Schutz vor Korallen hält {vehicle} tapfer Kurs. Unten am Kai erzählt man sich, dass {captain} nie nur mit Fischen zurückkehrt.",
+    "story_close": "Schließen",
+    "new_boat_badge": "NEUES BOOT!"
+  },
+  "leaderboard": {
+    "loading": "Lade Punkte...",
+    "no_scores": "Noch keine Punkte. Sei der Erste!",
+    "island": "Insel"
+  },
+  "upgrades": {
+    "storage_capacity": "Laderaum-Kapazität",
+    "swing_speed": "Schwung-Tempo",
+    "cast_speed": "Wurf-Tempo",
+    "return_speed": "Einhol-Tempo",
+    "hook_depth": "Angel-Tiefe",
+    "cast_attempts": "Wurf-Versuche",
+    "coral_protection": "Korallen-Schutz",
+    "kelp_duration": "Algen-Dauer"
+  },
+  "vehicles": {
+    "t1": {
+      "name": "Das Dingi",
+      "captain": "Bobber Bill",
+      "lore": "Als Bobber Bill zum ersten Mal Das Dingi betrat, glaubte kaum jemand an ihn. Das Boot war klein, das Meer gewaltig. Doch Bill wusste, dass jedes große Abenteuer auf einem bescheidenen Deck beginnt. Seine Leine kennt vorerst noch vor allem die Oberfläche, und die Tiefe hat ihm noch vieles beizubringen. Mit jedem Wurf wird er sicherer, und mit jeder Rückkehr bringt er etwas mehr in den Hafen."
+    },
+    "t2": {
+      "name": "Der bemalte Kahn",
+      "captain": "Wagemutiger Danny",
+      "lore": "Danny hat jede Farbe auf Der bemalte Kahn selbst aufgetragen, über Bretter, die Stürme gesehen haben, und Kratzer, die in der Sonne verdient wurden. Das Boot kennt das Meer inzwischen; seine Leine taucht sicherer ein und greift mutiger nach der Tiefe. Für Danny ist jede Fahrt besser als die vorige."
+    },
+    "t3": {
+      "name": "Das Glasfaserboot",
+      "captain": "Experte Eddie",
+      "lore": "Eddie ruderte jahrelang Holzboote, bis er Das Glasfaserboot fand. Leicht, robust und niemals im Streit mit dem Wasser. Nun fischt er mit zwei Leinen zugleich, eine sucht die Tiefe, die andere wartet auf den richtigen Augenblick. Korallenriffe schrecken ihn nicht mehr; dieser Rumpf weiß, wie man standhält."
+    },
+    "t4": {
+      "name": "Der Motorkreuzer",
+      "captain": "Kapitän Ken",
+      "lore": "Kapitän Ken steht am Steuer, wenn er von Insel zu Insel zieht. Der Motorkreuzer trägt nicht nur Geschwindigkeit, sondern auch Verlässlichkeit. Es taucht in tieferes Wasser und verspricht die sichere Rückkehr gegen jede Strömung. Mit zwei starken Würfen vor sich kehrt Ken stets zurück, während am Horizont schon die nächste Insel wartet."
+    },
+    "t5": {
+      "name": "Der Speedster",
+      "captain": "Turbo Trev",
+      "lore": "Trev mochte es noch nie, langsam zu sein. Der Speedster schneidet nicht nur durchs Wasser, sondern auch durch die Zeit und macht die Entfernung zwischen Inseln zu einem Atemzug. Mit drei Würfen findet es in der Tiefe, was es sucht, und auf dem Rückweg kommt kaum eine Welle hinterher. Korallen ritzen es nicht, Strömungen halten es nicht auf, und Trev ist meist schon verschwunden."
+    },
+    "t6": {
+      "name": "Der Trawler",
+      "captain": "Seefahrer Sam",
+      "lore": "Seefahrer Sam steht früh auf, doch Der Trawler ist noch früher bereit. Sein breites Deck liebt schwere Lasten, und sein starker Rumpf kennt das Wesen der Wellen. Mit drei Würfen geht es hinaus, zieht seine Leine durch Korallen und scheint selbst Skelette zu ehrlichem Benehmen zu bewegen. In jedem Hafen weiß man: Sam kehrt nie mit leeren Händen zurück."
+    },
+    "t7": {
+      "name": "Das Kapitänsschiff",
+      "captain": "Kapitän Theo",
+      "lore": "Kapitän Theo sucht mit seinem Fernrohr den Horizont ab und hat vier starke Würfe, um zu erreichen, was er sieht. Das Kapitänsschiff gleitet durch tiefe Gewässer wie ein Herrscher über sein Reich; sein Haken reicht bis zu Böden, die kaum jemand je berührt, und die Korallen machen ihm Platz. Am Kai wartet man auf Theos Rückkehr, denn er erzählt nicht nur von Fischen, sondern von den Geheimnissen des Meeres."
+    },
+    "t8": {
+      "name": "Das Forschungsschiff",
+      "captain": "Professor Pippa",
+      "lore": "Pippa liest nicht die Karten, sondern das Meer selbst. Das Forschungsschiff ist zugleich Labor und Brücke, und es gibt kaum eine Tiefe, die ihm fremd ist. Sein Radar reicht doppelt so weit, und mit vier Würfen bringt Pippa weit mehr zurück als das, was an der Oberfläche sichtbar war. Selbst Korallen scheinen ihre Ankunft zu spüren und weichen zur Seite."
+    },
+    "t9": {
+      "name": "Der Korsar",
+      "captain": "Schwarzer Cam",
+      "lore": "Schwarzer Cam sieht mit einem Auge mehr als andere Kapitäne mit zweien. Der Korsar fährt allein durch die Wasser; Wracks grüßen ihn, und Flüche verlieren in seiner Nähe ihren Mut. Mit fünf mächtigen Würfen taucht er dorthin, wo sich nichts lange verbergen kann, und kein Riff ist kühn genug, ihn aufzuhalten. In den Häfen flüstert man, dass Schwarzer Cams Netz nie leer bleibt, weil das Meer ihm noch etwas schuldet."
+    },
+    "t10": {
+      "name": "Die Legende",
+      "captain": "Der legendäre Fischer",
+      "lore": "Wenn Der legendäre Fischer mit Die Legende den Hafen verlässt, hält selbst die Flut einen Moment inne. Jede Fahrt beginnt wie der erste Satz einer neuen Seegeschichte. Sein Deck trägt schwere Lasten gern, und die Mannschaft vertraut auf fünf starke Würfe, bevor sich der Rhythmus des Wassers wandelt. Sein Haken reicht bis zum tiefsten Grund, seine Rückkehr ist schneller als der Wind, und Korallen teilen sich ehrfürchtig vor ihm. An den Kais sagt man, dass Der legendäre Fischer und Die Legende immer mit mehr als nur Fisch heimkehren."
+    }
+  },
+  "regions": {
+    "r1": "Morgenbucht",
+    "r2": "Dämmerungsriff",
+    "r3": "Flüsternde Atolle",
+    "r4": "Abyss-Blau",
+    "r5": "Sturmstraße",
+    "r6": "Aurora-Tiefen",
+    "r7": "Blutmond",
+    "r8": "Chaos-Wirbel",
+    "r9": "Goldenes Heiligtum",
+    "r10": "Ende der Legende"
+  },
+  "levels": {
+    "1": "Unerwartete Strömung",
+    "2": "Kelp-Wiege",
+    "3": "Markt der Ersten Ernte",
+    "4": "Süße Entdeckung",
+    "5": "Prüfung des Windes",
+    "6": "Nervenkitzel der Goldenen Truhe",
+    "7": "Abstieg des Mondsturzes",
+    "8": "Druck der Tiefe",
+    "9": "Goldene Legende der Morgenröte",
+    "10": "Verrostete Fessel",
+    "11": "Lockruf der Lava",
+    "12": "Ein Tiefer Atemzug",
+    "13": "Gezeitensturm",
+    "14": "Korallenverlies",
+    "15": "Flüstern der Blätter",
+    "16": "Nacht der Knochen",
+    "17": "Erwachender Strudel",
+    "18": "Letzter Atem des Ozeans",
+    "19": "BOSS: Grausame Königin der Bucht",
+    "20": "Korallenschock",
+    "21": "Zwillingsriff-Falle",
+    "22": "Inferno der Strömung",
+    "23": "Sonniger Zufluchtsort",
+    "24": "Kosmisches Tor",
+    "25": "Korridor der Skelette",
+    "26": "Tanz der Zwillingsstrudel",
+    "27": "Prüfung des Anglers",
+    "28": "Rast in Ruhigen Gewässern",
+    "29": "BOSS: Erwachen der Goldenen Koralle",
+    "30": "Erster Blick in den Abgrund",
+    "31": "Zusammenbruch des Laderaums",
+    "32": "Regenfalle",
+    "33": "Kurze Stille",
+    "34": "Ruf des Königs",
+    "35": "Pechschwarze Tiefen",
+    "36": "Nachttanz der Pilze",
+    "37": "Nacht des Sternenjägers",
+    "38": "Unvermeidlicher Letzter Zug",
+    "39": "BOSS: Bestie des Blauen Abgrunds",
+    "40": "Tore des Sturms",
+    "41": "Qual der Zwillingsskelett",
+    "42": "Bruchpunkt der Ladung",
+    "43": "Zuflucht in der Meerenge",
+    "44": "Saison der Aufsteigenden Könige",
+    "45": "Durchgang durch Dunkle Wasser",
+    "46": "Giftiger Pilzwald",
+    "47": "Kosmische Sintflut",
+    "48": "Prüfung des Unwetters",
+    "49": "BOSS: Herr der Stürme",
+    "50": "Tränen der Aurora",
+    "51": "Jagd im Dunkeln",
+    "52": "Magische Rast",
+    "53": "Königlicher Überfall",
+    "54": "Labyrinth der Korallen",
+    "55": "Krieg der Dimensionen",
+    "56": "Stille Bedrohung",
+    "57": "Sturm des Lichts",
+    "58": "Nacht des Herrschenden Chaos",
+    "59": "BOSS: Zorn des Aurora-Drachen",
+    "60": "Zur Blutigen Phosphoreszenz",
+    "61": "Fluch der Schweren Wasser",
+    "62": "Fluch der Reißenden Strömung",
+    "63": "Karmesinheiligtum",
+    "64": "Fluch des Blinden Flecks",
+    "65": "Rache der Umkehrströmung",
+    "66": "Fluch der Doppelten Qual",
+    "67": "Blutige Stille",
+    "68": "Prüfung der Entbehrung",
+    "69": "BOSS: Albtraum des Karmesinmonds",
+    "70": "Dimensionales Tor",
+    "71": "Fluch der Kettenkatastrophe",
+    "72": "Fluch der Unsichtbaren Bedrohung",
+    "73": "Insel im Chaos",
+    "74": "Fluch der Sande der Zeit",
+    "75": "Fluch des Einstürzenden Markts",
+    "76": "Fluch der Skelett-Armada",
+    "77": "Letzte Zuflucht im Mahlstrom",
+    "78": "Totale Rebellion",
+    "79": "BOSS: Dunkler Herr des Chaos",
+    "80": "Goldene Finsternis",
+    "81": "Zwillingsgeißel: Das Erste Siegel",
+    "82": "Zwillingsgeißel: Das Zweite Erwachen",
+    "83": "Atem des Champions",
+    "84": "Unerbittlicher Griff der Zeit",
+    "85": "Fluch der Umgekehrten Last",
+    "86": "Rache der Flüchtigen",
+    "87": "Ruhe vor dem Drachenhort",
+    "88": "Jüngster Tag",
+    "89": "BOSS: Herrschaft des Goldenen Drachen",
+    "90": "Morgendämmerung der Letzten Reise",
+    "91": "Fluch der Tickenden Bombe",
+    "92": "Gewicht der Dunklen Materie",
+    "93": "Letzter Atem der Legende",
+    "94": "Erster Herold der Apokalypse",
+    "95": "Abstieg in den Abgrund",
+    "96": "Punkt ohne Wiederkehr",
+    "97": "Schreiende Stille",
+    "98": "Nur noch eine Kugel",
+    "99": "BOSS: Herz des Ozeans",
+    "100": "FINAL BOSS: Legendenfürst"
+  },
+  "tutorial": {
+    "storage": "Achte auf den Laderaum! Wenn das Boot zu schwer wird, sinkt es.",
+    "tnt": "Zieh das TNT, um den Bereich zu sprengen!",
+    "net": "Tippen, um das Netz auszuwerfen!",
+    "harpoon": "Ziel mit der Harpune auf schnelle Fische!",
+    "anchor": "Tipp ins Meer, um den Anker zu werfen!",
+    "garage_rod": "Eine stärkere Angel fängt größere Fische!\nTipp hier zum Upgraden.",
+    "garage_storage": "Kein Platz mehr?\nTipp hier, um den Laderaum zu erweitern.",
+    "garage_next_boat": "Genug Dublonen für ein besseres Schiff!\nTipp auf den Pfeil.",
+    "garage_buy_boat": "Das ist {boat}!\nTipp zum Kaufen für bessere Werte.",
+    "anchor_intro": "Überfordert? Tippe auf den Anker, um die Zeit zu verlangsamen!",
+    "time_slowed": "ZEIT VERLANGSAMT!",
+    "time_restored": "ZEIT WIEDER NORMAL!",
+    "l2_hook": "Das ist die Haltbarkeit des Hakens. Triffst du zu viele harte Hindernisse, bricht er!",
+    "l2_final": "Alles bereit, Kapitän! Tippe irgendwo, um die Leine auszuwerfen und Fische zu fangen!",
+    "tnt_drag": "Halte gedrückt und ziehe über die Muscheln, um beide zu fangen!",
+    "net_tap": "Tippe irgendwo ins Meer, um alle auf einmal zu fangen!",
+    "harpoon_aim": "Halten, Flugbahn anvisieren und loslassen, um zuzuschlagen!",
+    "anchor_tap": "Tippe ins Meer, um den Anker zu werfen!",
+    "gift_title": "Tutorial-Geschenk!",
+    "gift_msg": "Hier ist eine kostenlose Passkarte, damit du siehst, wie es funktioniert!",
+    "market_sell": "Guter Fang! Tippe hier, um deine Fische zu verkaufen und Münzen zu verdienen.",
+    "market_fuel": "Du brauchst Treibstoff, um weiterzusegeln. Tippe hier, um aufzutanken.",
+    "market_pass": "Keine Münzen? Du kannst auch eine Passkarte nutzen, um kostenlos aufzutanken!",
+    "market_continue": "Alles bereit! Tippe hier, um dein nächstes Abenteuer zu starten."
+  },
+  "region_intros": {
+    "r1": {
+      "title": "Morgenbucht",
+      "story": "Hier atmet jeder Seefahrer zum ersten Mal durch. Unter der ruhigen Oberfläche warten Wracks auf Neulinge. Wenn das erste Licht die seichten Wasser trifft, setzen angehende Legenden zum ersten Mal die Segel."
+    },
+    "r2": {
+      "title": "Dämmerungsriff",
+      "story": "Leuchtende Korallen erhellen das dunkle Wasser. Willkommen im geheimnisvollen Dämmerungsriff. Geflüster vergessener Meeresbewohner hallt durch die Gezeiten. Rüste dich aus und stelle dich den Schatten im Korallenlabyrinth (Level 11-20)."
+    },
+    "r3": {
+      "title": "Flüsternde Atolle",
+      "story": "Wunderschön, aber gnadenlos. Riesige Korallenlabyrinthe verbergen Schätze und hungrige Kreaturen. Nur wer scharfe Instinkte hat, kommt weiter."
+    },
+    "r4": {
+      "title": "Abyss-Blau",
+      "story": "Hier verblasst das Licht. Die Wellen weichen stillen, tödlichen Strudeln. Nur wer der Dunkelheit trotzt, findet die Geheimnisse dieser blauen Hölle."
+    },
+    "r5": {
+      "title": "Sturmstraße",
+      "story": "Der Himmel ist ewig schwarz, das Meer ewig zornig. Riesige Wellen zerquetschen Schiffe. Überleben ist hier kein Glück, sondern ein Sieg gegen die Natur."
+    },
+    "r6": {
+      "title": "Aurora-Tiefen",
+      "story": "Ein mystisches Reich, erhellt von Lichtern wie am Nordhimmel. Die Strömungen folgen alten Zaubern. Achte auf das Leuchten, es führt dich."
+    },
+    "r7": {
+      "title": "Blutmond",
+      "story": "Ein finsteres Rot badet die Landschaft. Geister und Bestien lauern hier. Nur wer zahllose Schlachten überlebt hat, hält der Verderbnis stand (Level 61-70)."
+    },
+    "r8": {
+      "title": "Chaos-Wirbel",
+      "story": "Zeit und Richtung versinken hier. Endlose Strömungen ziehen Schiffe in eine Spirale. Wenn Kompasse verrücktspielen, musst du deinen eigenen Geist beherrschen."
+    },
+    "r9": {
+      "title": "Goldenes Heiligtum",
+      "story": "Die letzte Prüfung für jene, die Geschichte schreiben. Jede Meile ist ein Kampf. Wer dies schafft, ist kein Seemann mehr, sondern eine Legende."
+    },
+    "r10": {
+      "title": "Ende der Legende",
+      "story": "Die Erde bebt, der Himmel bricht. Du stehst vor der letzten Schlacht. Götter sind hier gefallen. Deine Fähigkeiten müssen perfekt sein für das Ende (Level 91-100)."
+    }
+  },
+  "entities": {
+    "bubble": {
+      "name": "Blasenfisch",
+      "story": "Treiben wie Laternen an der Oberfläche. Seeleute sagen, sie markieren sicheres Wasser. Sie bilden schimmernde Sternbilder im Meer.",
+      "effect": "Kein Spezialeffekt. Ein leichter Fang mit geringem Wert."
+    },
+    "sakura": {
+      "name": "Sakurafisch",
+      "story": "Blühen im Frühling im seichten Wasser. Ihre Spur führt zu sicheren Passagen. Ein Glücksbringer für jede Reise.",
+      "effect": "Kein Spezialeffekt. Schnell, leicht und meist im flachen Wasser."
+    },
+    "zap": {
+      "name": "Zap-Fisch",
+      "story": "Geboren in Gewittern, tragen sie den Donner in sich. Ein einziger Schlag kann den ganzen Fang des Tages ändern.",
+      "effect": "Schockt das Boot für 3s; andere Fische entkommen leichter."
+    },
+    "candy": {
+      "name": "Candy-Fisch",
+      "story": "Sammeln sich bei warmen Strömungen. Ihr Geschmack soll das Herz und den Laderaum leichter machen.",
+      "effect": "Bis zu 3-mal stapelbar. Jeder Fang senkt das Gewicht aller gelagerten Beute um 1 kg."
+    },
+    "moon": {
+      "name": "Mondfisch",
+      "story": "Leuchten bei klarem Nachthimmel. Sie lauschen Gezeiten, die nur sie hören können. Sie bewachen geheime Pfade.",
+      "effect": "Verlangsamt alle anderen Fische um 40% für 10s."
+    },
+    "lava": {
+      "name": "Lavafisch",
+      "story": "Schwimmen bei kochenden Schloten. Sie sind wie lebende Glut aus den tiefsten Gräben.",
+      "effect": "Startet einen Brand: +1 kg pro Sekunde für 5 Sek., oder 3 Sek. ab Boots-Stufe 3."
+    },
+    "tide": {
+      "name": "Gezeitenfisch",
+      "story": "Rasen wie Torpedos am Rand von Stürmen. Ein falscher Zug und sie verschwinden im Sprühnebel.",
+      "effect": "Verursacht kurz ein Gewichtsflattern und lässt mit 20 % Chance ein zufälliges gelagertes Teil fallen."
+    },
+    "leaf": {
+      "name": "Blattfisch",
+      "story": "Leicht wie Algen, verschwinden sie bei Gefahr. Sie garantieren Wohlstand für die ganze Reise.",
+      "effect": "Erhöht den Fischwert pro Fang um 10 %, bis zu 3 Stapel (+30 %)."
+    },
+    "crystal": {
+      "name": "Kristallfisch",
+      "story": "Wachsen in Mineralhöhlen. Ihr Körper bricht das Licht in seltsamen Farben. Schönheit und Risiko zugleich.",
+      "effect": "Wert schwankt beim Fang: +50, 0 oder -30 Münzen."
+    },
+    "galaxy": {
+      "name": "Galaxiefisch",
+      "story": "Schwimmen zwischen Strömungen und Sternen. Sie hinterlassen violetten Nebel. Wer sie findet, wird belohnt.",
+      "effect": "30 % Chance: +100 Run-Münzen. 30 % Chance: aktuelle Treibstoffkosten -10 %. Sonst kein Bonus."
+    },
+    "mushroom": {
+      "name": "Pilzfisch",
+      "story": "Treiben durch glitzernde Sporen. Ihr Zauber verdoppelt den Wert eines bereits gefangenen Schatzes.",
+      "effect": "Verdoppelt den Wert eines zufälligen bereits gelagerten Gegenstands."
+    },
+    "king": {
+      "name": "Königsfisch",
+      "story": "Eine lebende Legende. Das Meer wird still, wenn er vorbeizieht. Er zu fangen ist wie eine Krönung.",
+      "effect": "Erhöht Wertgewinne um 20 % und versetzt kleinere Fische in Panik."
+    },
+    "coral": {
+      "name": "Korallenriff",
+      "story": "Stille Wächter des Bodens. Haken kommen oft gebrochen zurück. Sie sind heilige Grenzen.",
+      "effect": "Bricht einen Haken bei Kontakt."
+    },
+    "sea_kelp": {
+      "name": "Algen",
+      "story": "Wie sanfte Bänder, aber sie können eine Leine mit Kraft festhalten. Lass sie lieber ziehen.",
+      "effect": "Verheddert die Leine, zwingt zum Einholen, zerbricht einen normalen Hakenversuch und setzt die Kombo zurück."
+    },
+    "sea_kelp_horizontal": {
+      "name": "Treibalgen",
+      "story": "Verstecken sich im Schlamm. Sie können die Leine ohne Warnung zur Seite ziehen.",
+      "effect": "Verheddert die Leine, zwingt zum Einholen, zerbricht einen normalen Hakenversuch und setzt die Kombo zurück."
+    },
+    "sea_rock": {
+      "name": "Meeresfelsen",
+      "story": "Alte Knochen der Küste. Sie lassen die Leine sofort zurückschnellen.",
+      "effect": "Trifft die Leine hart, zwingt zum Einholen, zerbricht einen normalen Hakenversuch und setzt die Kombo zurück."
+    },
+    "sea_rock_large": {
+      "name": "Großer Felsen",
+      "story": "Wände unter Wasser. Sie teilen Strömungen und stoppen jeden Wurf.",
+      "effect": "Wirkt wie eine brutale Felswand: Sie zwingt zum Einholen, zerbricht einen normalen Hakenversuch und setzt die Kombo zurück."
+    },
+    "gold_doubloon": {
+      "name": "Golddublone",
+      "story": "Treiben wie gefallene Sterne aus Wracks. Sie locken Gierige in die Gefahr.",
+      "effect": "Schwerer Fang mit levelabhängigem Wert. Sein Wert steigt von 25 bis 240."
+    },
+    "whirlpool": {
+      "name": "Strudel",
+      "story": "Wunden im Ozean. Überlebe ihn und das Meer wird deinen Namen kennen.",
+      "effect": "Hält den Haken 3 Umdrehungen fest und kann ihn dann hinauswerfen, mit -3 Sek. zurückziehen oder freigeben."
+    },
+    "sunken_boat": {
+      "name": "Wrack",
+      "story": "Gräber alter Reisen. Jedes Wrack ist eine Warnung der Geschichte.",
+      "effect": "Fügt ein schweres Wrack hinzu und würfelt dann Bonusbeute: kleine Fische, Bonusmünzen, Tide/Candy, Moon/Lava oder ein -10-Münzen-Fehlschlag."
+    },
+    "shark_skeleton": {
+      "name": "Haifischskelett",
+      "story": "Verfallene Relikte der Tiefe. Knochen zu fangen bringt nur Bedauern.",
+      "effect": "Kostet bei Kontakt 10 Münzen, versetzt Fische in Panik und bricht einen normalen Haken."
+    },
+    "env_bubbles": {
+      "name": "Blasen",
+      "story": "Steigen aus Schloten auf. Sie geben der Ausrüstung einen seltsamen Auftrieb.",
+      "effect": "Erhöht 5 Sek. lang die Hakengeschwindigkeit und entfernt bis zu 2 kg vom aktuellen Lagergewicht."
+    },
+    "anchor": {
+      "name": "Rostiger Anker",
+      "story": "Rostige Anker liegen halb im Meeresboden vergraben, wo vergessene Schiffe einst Halt suchten. Sie sind nicht dasselbe wie dein Anker-Booster. Hier unten sind sie nur totes Gewicht, das die Leine verheddert und dir wertvolle Sekunden stiehlt.",
+      "effect": "Verheddert die Leine 2 Sek. lang und zieht bei Kontakt 2 Sek. von der Zeit ab."
+    },
+    "shell": {
+      "name": "Muschel",
+      "story": "Verstecken sich im Sand. Jede erzählt eine andere Geschichte der Gezeiten.",
+      "effect": "Gibt sofort +20 Run-Münzen und mit 25 % Chance zusätzlich Bubble- oder Sakura-Fische."
+    }
+  },
+  "curses": {
+    "none": {
+      "title": "Kein Fluch",
+      "story": "Das Meer ist ruhig. Ein guter Tag zum Angeln."
+    },
+    "heavy_waters": {
+      "title": "Schweres Wasser",
+      "story": "Das Wasser wird dick wie Melasse. Alles ist schwerer, der Raum wird schneller voll."
+    },
+    "fast_current": {
+      "title": "Schnelle Strömung",
+      "story": "Fische rasen vorbei. Nur schnelle Reaktionen führen hier zum Erfolg."
+    },
+    "blind_spot": {
+      "title": "Blinder Fleck",
+      "story": "Kalter Nebel schluckt die Sicht. Vertrau deinen Instinkten mehr als deinen Augen."
+    },
+    "reverse_current": {
+      "title": "Gegenströmung",
+      "story": "Die Strömung dreht sich. Fische fliehen zum offenen Meer. Ein Labyrinth der Türen."
+    },
+    "double_damage": {
+      "title": "Doppelschaden",
+      "story": "Jeder Fehler schmerzt doppelt. Präzision ist dein einziger Schutz."
+    },
+    "economic_crisis": {
+      "title": "Wirtschaftskrise",
+      "story": "Märkte trocknen aus. Nur wer Masse macht, macht hier noch Gewinn."
+    },
+    "countdown": {
+      "title": "Countdown",
+      "story": "Der Laderaum schrumpft alle 10 Sekunden. Beeil dich, bevor alles weg ist."
+    },
+    "skeleton_army": {
+      "title": "Skelett-Armee",
+      "story": "Knochen steigen auf und zehren an deinem Fang. Halte Abstand!"
+    },
+    "fish_escape": {
+      "title": "Fischflucht",
+      "story": "Fische sind scheu und schlüpfen im letzten Moment weg. Geduld ist hier der Schlüssel."
+    },
+    "time_bomb": {
+      "title": "Zeitbombe",
+      "story": "Deine Fracht verschwindet alle 8 Sekunden. Fang schnell, bevor es zu spät ist."
+    },
+    "dark_matter": {
+      "title": "Dunkle Materie",
+      "story": "Das Meer ist im Schatten. Jedes Auswerfen birgt das Risiko eines abrupten Stopps."
+    },
+    "chain_reaction": {
+      "title": "Kettenreaktion",
+      "story": "Ein Fisch zieht andere mit sich. Wähle dein Ziel weise."
+    },
+    "invisible_fish": {
+      "title": "Unsichtbare Fische",
+      "story": "Du hörst das Plitschen, siehst sie ama nicht. Ein Test für Rhythmus und Nerven."
+    },
+    "reverse_market": {
+      "title": "Rückwärts-Markt",
+      "story": "Preise steigen, Gewinne sinken. Nur die Mutigen machen hier Dublonen."
+    },
+    "random_loop": {
+      "title": "Zufallsschleife",
+      "story": "Der Haken wackelt unvorhersehbar. Flexibilität schlägt hier Gewohnheit."
+    },
+    "reverse_weight": {
+      "title": "Rückwärts-Gewicht",
+      "story": "Die Waage lügt. Vertrau deinem Gedächtnis, nicht der Anzeige."
+    },
+    "random_curse": {
+      "title": "Zufallsfluch",
+      "story": "Alle 15 Sekunden ändert sich die Gefahr. Pass dich schneller an als die Flut."
+    },
+    "combo_1": {
+      "title": "Kombi I: Schwer & Schnell",
+      "story": "Dickes Wasser und schnelle Fische. Kraft und Tempo sind gefragt."
+    },
+    "combo_2": {
+      "title": "Kombi II: Krise & Gefahr",
+      "story": "Weniger Gewinn, mehr Schaden. Nur vorsichtige Seefahrer bestehen hier."
+    },
+    "combo_3": {
+      "title": "Kombi III: Das Trio",
+      "story": "Fische sind schwer, schnell und wertlos. Überlebe und werde zur Legende."
+    },
+    "final_1": {
+      "title": "Finale I: Geister & Knochen",
+      "story": "Unsichtbare Beute und Skelette. Jeder Wurf ist ein Glücksspiel."
+    },
+    "final_2": {
+      "title": "Finale II: Zeitrausch",
+      "story": "Die Zeit rennt, der Raum schrumpft, die Fische rasen. Vertrau deinem Instinkt."
+    },
+    "final_3": {
+      "title": "Finale III: Der letzte Widerstand",
+      "story": "Der Markt ist gegen dich, Fische fliehen. Zeig Beharrlichkeit und werde zur Legende."
+    },
+    "one_chance": {
+      "title": "Eine Chance",
+      "story": "Ein einziger Wurf entscheidet alles. Wähle deinen Moment weise."
+    },
+    "card": {
+      "label": "Verfluchtes Level",
+      "start": "Level starten"
+    }
+  },
+  "achievements": {
+    "ui": {
+      "title": "Erfolge",
+      "summary": "{unlocked} / {total} abgeschlossen",
+      "secret_locked_hint": "Schalte diesen Erfolg frei, um die Details zu sehen.",
+      "unlocked": "Freigeschaltet",
+      "in_progress": "In Arbeit",
+      "progress": "Fortschritt",
+      "status": "Status",
+      "status_unlocked": "Erfolg freigeschaltet",
+      "status_locked": "Noch nicht freigeschaltet",
+      "unlocked_on": "Freigeschaltet am"
+    },
+    "categories": {
+      "fish": "Fische",
+      "boat": "Boote",
+      "upgrade": "Upgrades",
+      "level": "Level",
+      "combo": "Combo",
+      "booster": "Booster",
+      "curse": "Fluche",
+      "score": "Punktzahl",
+      "secret": "Geheim"
+    },
+    "items": {
+      "first_catch": {
+        "title": "Erster Fang",
+        "description": "Fange deinen ersten Fisch."
+      },
+      "bubble_5": {
+        "title": "Bubble Fish-Jäger",
+        "description": "Fange 5 Bubble Fish."
+      },
+      "bubble_50": {
+        "title": "Bubble Fish-Sturm",
+        "description": "Fange 50 Bubble Fish."
+      },
+      "sakura_5": {
+        "title": "Kirschblüte",
+        "description": "Fange 5 Sakura Fish."
+      },
+      "sakura_50": {
+        "title": "Sakura Fish-Regen",
+        "description": "Fange 50 Sakura Fish."
+      },
+      "zap_1": {
+        "title": "Schockiert",
+        "description": "Fange deinen ersten Zap Fish."
+      },
+      "zap_10": {
+        "title": "Sturmjäger",
+        "description": "Fange 10 Zap Fish."
+      },
+      "lava_1": {
+        "title": "Hauch von Lava",
+        "description": "Fange deinen ersten Lava Fish."
+      },
+      "lava_10": {
+        "title": "Vulkanischer Angler",
+        "description": "Fange 10 Lava Fish."
+      },
+      "moon_1": {
+        "title": "Mondschein",
+        "description": "Fange deinen ersten Moon Fish."
+      },
+      "moon_10": {
+        "title": "Mondfischer",
+        "description": "Fange 10 Moon Fish."
+      },
+      "candy_10": {
+        "title": "Süßes Angeln",
+        "description": "Fange 10 Candy Fish."
+      },
+      "crystal_1": {
+        "title": "Kristallklare Sicht",
+        "description": "Fange deinen ersten Crystal Fish."
+      },
+      "crystal_10": {
+        "title": "Kristallsammler",
+        "description": "Fange 10 Crystal Fish."
+      },
+      "leaf_10": {
+        "title": "Blattgeflüster",
+        "description": "Fange 10 Leaf Fish."
+      },
+      "tide_1": {
+        "title": "Gezeitenmoment",
+        "description": "Fange deinen ersten Tide Fish."
+      },
+      "tide_10": {
+        "title": "Gezeitenmeister",
+        "description": "Fange 10 Tide Fish."
+      },
+      "mushroom_1": {
+        "title": "Giftige Berührung",
+        "description": "Fange deinen ersten Mushroom Fish."
+      },
+      "mushroom_5": {
+        "title": "Pilzwald",
+        "description": "Fange 5 Mushroom Fish."
+      },
+      "galaxy_1": {
+        "title": "Galaxietor",
+        "description": "Fange deinen ersten Galaxy Fish."
+      },
+      "galaxy_5": {
+        "title": "Sternensammler",
+        "description": "Fange 5 Galaxy Fish."
+      },
+      "king_1": {
+        "title": "Der König trifft ein",
+        "description": "Fange deinen ersten King Fish."
+      },
+      "king_5": {
+        "title": "King Fish-Jäger",
+        "description": "Fange 5 King Fish."
+      },
+      "king_10": {
+        "title": "Gekrönter Fischer",
+        "description": "Fange 10 King Fish."
+      },
+      "doubloon_10": {
+        "title": "Verlorenes Gold",
+        "description": "Fange 10 Gold-Dublonen."
+      },
+      "shell_10": {
+        "title": "Stimme des Meeres",
+        "description": "Fange 10 Muscheln."
+      },
+      "catch_100": {
+        "title": "Hunderter-Club",
+        "description": "Fange insgesamt 100 Fische."
+      },
+      "catch_500": {
+        "title": "Netzmeister",
+        "description": "Fange insgesamt 500 Fische."
+      },
+      "catch_1000": {
+        "title": "Meister des Meeres",
+        "description": "Fange insgesamt 1.000 Fische."
+      },
+      "all_types": {
+        "title": "Vollständige Sammlung",
+        "description": "Fange jede Fischart mindestens einmal."
+      },
+      "boat_t1": {
+        "title": "Leinen los",
+        "description": "Unternimm deine erste Fahrt mit The Dinghy."
+      },
+      "boat_t2": {
+        "title": "Bemaltes Segel",
+        "description": "Kaufe The Painted Skiff."
+      },
+      "boat_t3": {
+        "title": "Fiberglas-Power",
+        "description": "Kaufe The Fiberglass."
+      },
+      "boat_t4": {
+        "title": "Motorgrollen",
+        "description": "Kaufe The Motor Cruiser."
+      },
+      "boat_t5": {
+        "title": "Wie der Wind",
+        "description": "Kaufe The Speedster."
+      },
+      "boat_t6": {
+        "title": "Fischereifahrzeug",
+        "description": "Kaufe The Trawler."
+      },
+      "boat_t7": {
+        "title": "Schiff des Kapitäns",
+        "description": "Kaufe The Captain's Vessel."
+      },
+      "boat_t8": {
+        "title": "Forscher",
+        "description": "Kaufe The Research Vessel."
+      },
+      "boat_t9": {
+        "title": "Pfad des Korsaren",
+        "description": "Kaufe The Corsair."
+      },
+      "boat_t10": {
+        "title": "Legendärer Kapitän",
+        "description": "Kaufe The Legend."
+      },
+      "first_upgrade": {
+        "title": "Erster Schritt",
+        "description": "Kaufe ein beliebiges Upgrade."
+      },
+      "rod_max_any": {
+        "title": "Stahlrute",
+        "description": "Verbessere die Rute auf einem beliebigen Boot auf das Maximum."
+      },
+      "storage_max_any": {
+        "title": "Großer Laderaum",
+        "description": "Verbessere den Lagerraum auf einem beliebigen Boot auf das Maximum."
+      },
+      "both_max_any": {
+        "title": "Voll ausgestattet",
+        "description": "Verbessere Rute und Lagerraum auf demselben Boot auf das Maximum."
+      },
+      "legend_full": {
+        "title": "Perfektes Schiff",
+        "description": "Schließe alle Upgrades für The Legend ab."
+      },
+      "level_5": {
+        "title": "Raus aus Dawnbreak",
+        "description": "Schließe die ersten 5 Level ab."
+      },
+      "level_10": {
+        "title": "Willkommen im Twilight Reef",
+        "description": "Schließe Dawnbreak Cove ab (1-10)."
+      },
+      "level_20": {
+        "title": "Vorbei an den Atollen",
+        "description": "Schließe Twilight Reef ab (11-20)."
+      },
+      "level_30": {
+        "title": "Tor zum Abgrund",
+        "description": "Schließe The Whispering Atolls ab (21-30)."
+      },
+      "level_40": {
+        "title": "Sturm überstanden",
+        "description": "Schließe The Abyssal Blue ab (31-40)."
+      },
+      "level_50": {
+        "title": "Halbzeit",
+        "description": "Schließe Tempest Strait ab (41-50)."
+      },
+      "level_60": {
+        "title": "Unter der Aurora",
+        "description": "Schließe Aurora Depths ab (51-60)."
+      },
+      "level_70": {
+        "title": "Unter dem Crimson Moon",
+        "description": "Schließe Crimson Moon ab (61-70)."
+      },
+      "level_80": {
+        "title": "Chaos Vortex überlebt",
+        "description": "Schließe Chaos Vortex ab (71-80)."
+      },
+      "level_90": {
+        "title": "Pfad des Paragons",
+        "description": "Schließe The Paragon's Run ab (81-90)."
+      },
+      "level_100": {
+        "title": "Legend's End",
+        "description": "Schließe jede Region ab. Du bist jetzt die Legende."
+      },
+      "no_death_10": {
+        "title": "Unzerbrechliche Rute",
+        "description": "Schließe die ersten 10 Level ab, ohne deine Rute zu zerbrechen."
+      },
+      "combo_2": {
+        "title": "2 in Folge!",
+        "description": "Baue eine 2er-Combo-Kette auf."
+      },
+      "combo_5": {
+        "title": "In Fahrt!",
+        "description": "Baue eine 5er-Combo-Kette auf."
+      },
+      "combo_7": {
+        "title": "Unaufhaltsam!",
+        "description": "Baue eine 7er-Combo-Kette auf."
+      },
+      "combo_10": {
+        "title": "Poseidon-Modus",
+        "description": "Baue eine 10er-Combo-Kette auf."
+      },
+      "combo_10_once": {
+        "title": "Ein einziger Atemzug",
+        "description": "Erreiche eine 10er-Combo-Kette in einem einzigen Durchgang."
+      },
+      "use_harpoon": {
+        "title": "Harpune abgefeuert",
+        "description": "Benutze zum ersten Mal die Harpune."
+      },
+      "use_net": {
+        "title": "Das Netz auswerfen",
+        "description": "Benutze zum ersten Mal das Netz."
+      },
+      "use_tnt": {
+        "title": "Bumm-Zeit",
+        "description": "Benutze zum ersten Mal TNT."
+      },
+      "use_anchor": {
+        "title": "Anker setzen",
+        "description": "Benutze zum ersten Mal den Anker-Booster."
+      },
+      "all_boosters": {
+        "title": "Volles Arsenal",
+        "description": "Benutze jeden Booster-Typ mindestens einmal."
+      },
+      "harpoon_multi": {
+        "title": "Aufgespießt",
+        "description": "Fange 3 oder mehr Fische mit einem einzigen Harpunenschuss."
+      },
+      "tnt_5_once": {
+        "title": "Explosiv",
+        "description": "Zerstöre 5 oder mehr Fische mit einem TNT-Einsatz."
+      },
+      "first_curse": {
+        "title": "Erster Fluch",
+        "description": "Schließe dein erstes verfluchtes Level ab."
+      },
+      "curse_heavy_waters": {
+        "title": "Schweres Wasser",
+        "description": "Schließe den Schweres Wasser-Fluch ab."
+      },
+      "curse_fast_current": {
+        "title": "Schnelle Strömung",
+        "description": "Schließe den Schnelle Strömung-Fluch ab."
+      },
+      "curse_blind_spot": {
+        "title": "Blinder Fleck",
+        "description": "Schließe den Blinder Fleck-Fluch ab."
+      },
+      "curse_reverse_current": {
+        "title": "Umgekehrte Strömung",
+        "description": "Schließe den Umgekehrte Strömung-Fluch ab."
+      },
+      "curse_double_damage": {
+        "title": "Doppelter Schmerz",
+        "description": "Schließe den Doppelter Schaden-Fluch ab."
+      },
+      "curse_economic_crisis": {
+        "title": "Wirtschaftskrise",
+        "description": "Schließe den Wirtschaftskrise-Fluch ab."
+      },
+      "curse_countdown": {
+        "title": "Countdown",
+        "description": "Schließe den Countdown-Fluch ab."
+      },
+      "curse_skeleton_army": {
+        "title": "Skelettarmee",
+        "description": "Schließe den Skelettarmee-Fluch ab."
+      },
+      "curse_fish_escape": {
+        "title": "Flüchtende Fische",
+        "description": "Schließe den Fischflucht-Fluch ab."
+      },
+      "curse_time_bomb": {
+        "title": "Zeitbombe",
+        "description": "Schließe den Zeitbombe-Fluch ab."
+      },
+      "curse_dark_matter": {
+        "title": "Dunkle Materie",
+        "description": "Schließe den Dunkle Materie-Fluch ab."
+      },
+      "curse_chain_reaction": {
+        "title": "Kettenreaktion",
+        "description": "Schließe den Kettenreaktion-Fluch ab."
+      },
+      "curse_invisible_fish": {
+        "title": "Unsichtbare Fische",
+        "description": "Schließe den Unsichtbare Fische-Fluch ab."
+      },
+      "curse_reverse_market": {
+        "title": "Umgekehrter Markt",
+        "description": "Schließe den Umgekehrter Markt-Fluch ab."
+      },
+      "curse_random_loop": {
+        "title": "Zufallsschleife",
+        "description": "Schließe den Zufallsschleife-Fluch ab."
+      },
+      "curse_reverse_weight": {
+        "title": "Umgekehrtes Gewicht",
+        "description": "Schließe den Umgekehrtes Gewicht-Fluch ab."
+      },
+      "curse_random_curse": {
+        "title": "Glücksspiel",
+        "description": "Schließe den Zufallsfluch-Fluch ab."
+      },
+      "curse_combo_1": {
+        "title": "Doppelter Ärger",
+        "description": "Schließe Combo 1 ab (Schweres Wasser + Schnelle Strömung)."
+      },
+      "curse_combo_2": {
+        "title": "Wirtschaftliche Katastrophe",
+        "description": "Schließe Combo 2 ab (Wirtschaftskrise + Doppelter Schaden)."
+      },
+      "curse_combo_3": {
+        "title": "Dreifacher Ärger",
+        "description": "Schließe Combo 3 ab (Schweres Wasser + Schnelle Strömung + Wirtschaftskrise)."
+      },
+      "curse_final_1": {
+        "title": "Gegen den Albtraum",
+        "description": "Schließe Final 1 ab (Unsichtbare Fische + Skelettarmee + Doppelter Schaden)."
+      },
+      "curse_final_2": {
+        "title": "Moment des Zusammenbruchs",
+        "description": "Schließe Final 2 ab (Countdown + Kettenreaktion + Schnelle Strömung)."
+      },
+      "curse_final_3": {
+        "title": "Marktcrash",
+        "description": "Schließe Final 3 ab (Umgekehrter Markt + Fischflucht)."
+      },
+      "curse_one_chance": {
+        "title": "Eine Chance",
+        "description": "Schließe den Eine Chance-Fluch ab."
+      },
+      "all_curses": {
+        "title": "Fluchbrecher",
+        "description": "Schließe alle 24 Fluche mindestens einmal ab."
+      },
+      "score_1000": {
+        "title": "Anfänger-Punktzahl",
+        "description": "Erreiche eine Punktzahl von 1.000."
+      },
+      "score_10000": {
+        "title": "Großer Fischer",
+        "description": "Erreiche eine Punktzahl von 10.000."
+      },
+      "score_50000": {
+        "title": "Legenden-Punktzahl",
+        "description": "Erreiche eine Punktzahl von 50.000."
+      },
+      "coins_1000": {
+        "title": "Geldsack",
+        "description": "Sammle 1.000 permanente Münzen an."
+      },
+      "coins_10000": {
+        "title": "Schatzkammer",
+        "description": "Sammle 10.000 permanente Münzen an."
+      },
+      "personal_best": {
+        "title": "Rekord gebrochen",
+        "description": "Speichere deine erste persönliche Bestleistung."
+      },
+      "sink_once": {
+        "title": "Gesunkener Kapitän",
+        "description": "Lasse das Boot in einem Durchgang sinken."
+      },
+      "rod_break_5": {
+        "title": "Ruten-Nemesis",
+        "description": "Zerbrich die Rute 5-mal."
+      },
+      "play_midnight": {
+        "title": "Nachtjäger",
+        "description": "Spiele zwischen Mitternacht und 05:00 Uhr."
+      },
+      "full_storage": {
+        "title": "Vollgepackt",
+        "description": "Fülle das Lager vollständig."
+      },
+      "catch_during_curse": {
+        "title": "König unter dem Fluch",
+        "description": "Fange einen King Fish, während ein Fluch aktiv ist."
+      },
+      "whirlpool_escape": {
+        "title": "Dem Strudel entkommen",
+        "description": "Fange erfolgreich einen Fisch, während ein Strudel aktiv ist."
+      },
+      "skeleton_curse_king": {
+        "title": "König unter Knochen",
+        "description": "Fange einen King Fish, während der Skelettarmee-Fluch aktiv ist."
+      },
+      "anchor_full_storage": {
+        "title": "Letzter Atemzug",
+        "description": "Benutze den Anker-Booster, während das Lager voll ist."
+      }
+    }
+  }
+}

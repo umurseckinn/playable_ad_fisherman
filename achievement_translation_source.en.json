@@ -1,0 +1,438 @@
+{
+  "first_catch": {
+    "title": "First Catch",
+    "description": "Catch your first fish."
+  },
+  "bubble_5": {
+    "title": "Bubble Hunter",
+    "description": "Catch 5 Bubble Fish."
+  },
+  "bubble_50": {
+    "title": "Bubble Storm",
+    "description": "Catch 50 Bubble Fish."
+  },
+  "sakura_5": {
+    "title": "Cherry Blossom",
+    "description": "Catch 5 Sakura Fish."
+  },
+  "sakura_50": {
+    "title": "Sakura Rain",
+    "description": "Catch 50 Sakura Fish."
+  },
+  "zap_1": {
+    "title": "Shocked",
+    "description": "Catch your first Zap Fish."
+  },
+  "zap_10": {
+    "title": "Storm Hunter",
+    "description": "Catch 10 Zap Fish."
+  },
+  "lava_1": {
+    "title": "Touch of Lava",
+    "description": "Catch your first Lava Fish."
+  },
+  "lava_10": {
+    "title": "Volcanic Angler",
+    "description": "Catch 10 Lava Fish."
+  },
+  "moon_1": {
+    "title": "Moonlit",
+    "description": "Catch your first Moon Fish."
+  },
+  "moon_10": {
+    "title": "Moon Fisher",
+    "description": "Catch 10 Moon Fish."
+  },
+  "candy_10": {
+    "title": "Sweet Fishing",
+    "description": "Catch 10 Candy Fish."
+  },
+  "crystal_1": {
+    "title": "Crystal Clarity",
+    "description": "Catch your first Crystal Fish."
+  },
+  "crystal_10": {
+    "title": "Crystal Collector",
+    "description": "Catch 10 Crystal Fish."
+  },
+  "leaf_10": {
+    "title": "Leaf Whisper",
+    "description": "Catch 10 Leaf Fish."
+  },
+  "tide_1": {
+    "title": "Tidal Moment",
+    "description": "Catch your first Tide Fish."
+  },
+  "tide_10": {
+    "title": "Tide Master",
+    "description": "Catch 10 Tide Fish."
+  },
+  "mushroom_1": {
+    "title": "Poison Touch",
+    "description": "Catch your first Mushroom Fish."
+  },
+  "mushroom_5": {
+    "title": "Mushroom Forest",
+    "description": "Catch 5 Mushroom Fish."
+  },
+  "galaxy_1": {
+    "title": "Galaxy Gate",
+    "description": "Catch your first Galaxy Fish."
+  },
+  "galaxy_5": {
+    "title": "Star Gatherer",
+    "description": "Catch 5 Galaxy Fish."
+  },
+  "king_1": {
+    "title": "The King Arrives",
+    "description": "Catch your first King Fish."
+  },
+  "king_5": {
+    "title": "King Hunter",
+    "description": "Catch 5 King Fish."
+  },
+  "king_10": {
+    "title": "Crowned Fisher",
+    "description": "Catch 10 King Fish."
+  },
+  "doubloon_10": {
+    "title": "Lost Gold",
+    "description": "Catch 10 Gold Doubloons."
+  },
+  "shell_10": {
+    "title": "Voice of the Sea",
+    "description": "Catch 10 Shells."
+  },
+  "catch_100": {
+    "title": "Hundred Club",
+    "description": "Catch 100 fish in total."
+  },
+  "catch_500": {
+    "title": "Net Master",
+    "description": "Catch 500 fish in total."
+  },
+  "catch_1000": {
+    "title": "Master of the Sea",
+    "description": "Catch 1,000 fish in total."
+  },
+  "all_types": {
+    "title": "Full Collection",
+    "description": "Catch every fish type at least once."
+  },
+  "boat_t1": {
+    "title": "Set Sail",
+    "description": "Take your first trip with The Dinghy."
+  },
+  "boat_t2": {
+    "title": "Painted Sail",
+    "description": "Buy The Painted Skiff."
+  },
+  "boat_t3": {
+    "title": "Fiberglass Power",
+    "description": "Buy The Fiberglass."
+  },
+  "boat_t4": {
+    "title": "Motor Rumble",
+    "description": "Buy The Motor Cruiser."
+  },
+  "boat_t5": {
+    "title": "Like the Wind",
+    "description": "Buy The Speedster."
+  },
+  "boat_t6": {
+    "title": "Fishing Vessel",
+    "description": "Buy The Trawler."
+  },
+  "boat_t7": {
+    "title": "Captain's Ship",
+    "description": "Buy The Captain's Vessel."
+  },
+  "boat_t8": {
+    "title": "Researcher",
+    "description": "Buy The Research Vessel."
+  },
+  "boat_t9": {
+    "title": "Corsair's Path",
+    "description": "Buy The Corsair."
+  },
+  "boat_t10": {
+    "title": "Legendary Captain",
+    "description": "Buy The Legend."
+  },
+  "first_upgrade": {
+    "title": "First Move",
+    "description": "Buy any upgrade."
+  },
+  "rod_max_any": {
+    "title": "Steel Rod",
+    "description": "Max out the rod on any boat."
+  },
+  "storage_max_any": {
+    "title": "Big Hold",
+    "description": "Max out storage on any boat."
+  },
+  "both_max_any": {
+    "title": "Fully Equipped",
+    "description": "Max both rod and storage on the same boat."
+  },
+  "legend_full": {
+    "title": "Perfect Ship",
+    "description": "Complete every upgrade on The Legend."
+  },
+  "level_5": {
+    "title": "Out of Dawnbreak",
+    "description": "Complete the first 5 levels."
+  },
+  "level_10": {
+    "title": "Welcome to Twilight Reef",
+    "description": "Finish Dawnbreak Cove (1-10)."
+  },
+  "level_20": {
+    "title": "Past the Atolls",
+    "description": "Finish Twilight Reef (11-20)."
+  },
+  "level_30": {
+    "title": "Gate of the Abyss",
+    "description": "Finish The Whispering Atolls (21-30)."
+  },
+  "level_40": {
+    "title": "Storm Passed",
+    "description": "Finish The Abyssal Blue (31-40)."
+  },
+  "level_50": {
+    "title": "Halfway There",
+    "description": "Finish Tempest Strait (41-50)."
+  },
+  "level_60": {
+    "title": "Under the Aurora",
+    "description": "Finish Aurora Depths (51-60)."
+  },
+  "level_70": {
+    "title": "Under the Crimson Moon",
+    "description": "Finish Crimson Moon (61-70)."
+  },
+  "level_80": {
+    "title": "Survived the Chaos Vortex",
+    "description": "Finish Chaos Vortex (71-80)."
+  },
+  "level_90": {
+    "title": "Trail of the Paragon",
+    "description": "Finish The Paragon's Run (81-90)."
+  },
+  "level_100": {
+    "title": "Legend's End",
+    "description": "Complete every region. You are the legend now."
+  },
+  "no_death_10": {
+    "title": "Unbreakable Rod",
+    "description": "Complete the first 10 levels without breaking your rod."
+  },
+  "combo_2": {
+    "title": "2 in a Row!",
+    "description": "Build a 2-hit combo chain."
+  },
+  "combo_5": {
+    "title": "On Fire!",
+    "description": "Build a 5-hit combo chain."
+  },
+  "combo_7": {
+    "title": "Unstoppable!",
+    "description": "Build a 7-hit combo chain."
+  },
+  "combo_10": {
+    "title": "Poseidon Mode",
+    "description": "Build a 10-hit combo chain."
+  },
+  "combo_10_once": {
+    "title": "Single Breath",
+    "description": "Reach a 10-hit combo chain in a single run."
+  },
+  "use_harpoon": {
+    "title": "Harpoon Fired",
+    "description": "Use the harpoon for the first time."
+  },
+  "use_net": {
+    "title": "Cast the Net",
+    "description": "Use the net for the first time."
+  },
+  "use_tnt": {
+    "title": "Boom Time",
+    "description": "Use TNT for the first time."
+  },
+  "use_anchor": {
+    "title": "Drop Anchor",
+    "description": "Use the anchor booster for the first time."
+  },
+  "all_boosters": {
+    "title": "Full Arsenal",
+    "description": "Use every booster type at least once."
+  },
+  "harpoon_multi": {
+    "title": "Skewer",
+    "description": "Catch 3 or more fish with a single harpoon shot."
+  },
+  "tnt_5_once": {
+    "title": "Explosive",
+    "description": "Destroy 5 or more fish with one TNT use."
+  },
+  "first_curse": {
+    "title": "First Curse",
+    "description": "Complete your first cursed level."
+  },
+  "curse_heavy_waters": {
+    "title": "Heavy Waters",
+    "description": "Complete the Heavy Waters curse."
+  },
+  "curse_fast_current": {
+    "title": "Fast Current",
+    "description": "Complete the Fast Current curse."
+  },
+  "curse_blind_spot": {
+    "title": "Blind Spot",
+    "description": "Complete the Blind Spot curse."
+  },
+  "curse_reverse_current": {
+    "title": "Reverse Current",
+    "description": "Complete the Reverse Current curse."
+  },
+  "curse_double_damage": {
+    "title": "Double Pain",
+    "description": "Complete the Double Damage curse."
+  },
+  "curse_economic_crisis": {
+    "title": "Economic Crisis",
+    "description": "Complete the Economic Crisis curse."
+  },
+  "curse_countdown": {
+    "title": "Countdown",
+    "description": "Complete the Countdown curse."
+  },
+  "curse_skeleton_army": {
+    "title": "Skeleton Army",
+    "description": "Complete the Skeleton Army curse."
+  },
+  "curse_fish_escape": {
+    "title": "Escaping Fish",
+    "description": "Complete the Fish Escape curse."
+  },
+  "curse_time_bomb": {
+    "title": "Time Bomb",
+    "description": "Complete the Time Bomb curse."
+  },
+  "curse_dark_matter": {
+    "title": "Dark Matter",
+    "description": "Complete the Dark Matter curse."
+  },
+  "curse_chain_reaction": {
+    "title": "Chain Reaction",
+    "description": "Complete the Chain Reaction curse."
+  },
+  "curse_invisible_fish": {
+    "title": "Invisible Fish",
+    "description": "Complete the Invisible Fish curse."
+  },
+  "curse_reverse_market": {
+    "title": "Reverse Market",
+    "description": "Complete the Reverse Market curse."
+  },
+  "curse_random_loop": {
+    "title": "Random Loop",
+    "description": "Complete the Random Loop curse."
+  },
+  "curse_reverse_weight": {
+    "title": "Reverse Weight",
+    "description": "Complete the Reverse Weight curse."
+  },
+  "curse_random_curse": {
+    "title": "Game of Chance",
+    "description": "Complete the Random Curse curse."
+  },
+  "curse_combo_1": {
+    "title": "Double Trouble",
+    "description": "Complete Combo 1 (Heavy Waters + Fast Current)."
+  },
+  "curse_combo_2": {
+    "title": "Economic Disaster",
+    "description": "Complete Combo 2 (Economic Crisis + Double Damage)."
+  },
+  "curse_combo_3": {
+    "title": "Triple Trouble",
+    "description": "Complete Combo 3 (Heavy Waters + Fast Current + Economic Crisis)."
+  },
+  "curse_final_1": {
+    "title": "Against the Nightmare",
+    "description": "Complete Final 1 (Invisible Fish + Skeleton Army + Double Damage)."
+  },
+  "curse_final_2": {
+    "title": "Moment of Collapse",
+    "description": "Complete Final 2 (Countdown + Chain Reaction + Fast Current)."
+  },
+  "curse_final_3": {
+    "title": "Market Crash",
+    "description": "Complete Final 3 (Reverse Market + Fish Escape)."
+  },
+  "curse_one_chance": {
+    "title": "One Chance",
+    "description": "Complete the One Chance curse."
+  },
+  "all_curses": {
+    "title": "Curse Breaker",
+    "description": "Complete all 24 curses at least once."
+  },
+  "score_1000": {
+    "title": "Rookie Score",
+    "description": "Earn 1,000 score."
+  },
+  "score_10000": {
+    "title": "Big Fisher",
+    "description": "Earn 10,000 score."
+  },
+  "score_50000": {
+    "title": "Legend Score",
+    "description": "Earn 50,000 score."
+  },
+  "coins_1000": {
+    "title": "Moneybags",
+    "description": "Accumulate 1,000 permanent coins."
+  },
+  "coins_10000": {
+    "title": "Treasure Room",
+    "description": "Accumulate 10,000 permanent coins."
+  },
+  "personal_best": {
+    "title": "Record Broken",
+    "description": "Save your first personal best."
+  },
+  "sink_once": {
+    "title": "Sunken Captain",
+    "description": "Sink the boat in a run."
+  },
+  "rod_break_5": {
+    "title": "Rod Nemesis",
+    "description": "Break the rod 5 times."
+  },
+  "play_midnight": {
+    "title": "Night Hunter",
+    "description": "Play between midnight and 05:00."
+  },
+  "full_storage": {
+    "title": "Packed Tight",
+    "description": "Fill the storage completely."
+  },
+  "catch_during_curse": {
+    "title": "King Under the Curse",
+    "description": "Catch a King Fish while a curse is active."
+  },
+  "whirlpool_escape": {
+    "title": "Escape the Whirlpool",
+    "description": "Catch a fish successfully while a whirlpool is active."
+  },
+  "skeleton_curse_king": {
+    "title": "King Among Bones",
+    "description": "Catch a King Fish while the skeleton_army curse is active."
+  },
+  "anchor_full_storage": {
+    "title": "Last Breath",
+    "description": "Use the anchor booster while storage is full."
+  }
+}

@@ -1,0 +1,1453 @@
+{
+  "common": {
+    "buy": "COMPRAR",
+    "active": "ATIVO",
+    "repair_rod": "Reparar Vara",
+    "game_over": "FIM DE JOGO",
+    "score": "Pontuação",
+    "coins": "Moedas",
+    "fuel": "Combustível",
+    "weight": "Peso",
+    "storage": "Carga",
+    "claim": "RESGATAR!",
+    "resume": "Retomar",
+    "menu": "Menu",
+    "store": "Loja",
+    "use_pass": "Usar Passe",
+    "get_pass_card": "Obter Passe",
+    "powerup_collection": "Coleção de power-ups",
+    "level": "Nível",
+    "region": "Região",
+    "capacity": "Capacidade",
+    "speed": "Velocidade",
+    "depth": "Profundidade",
+    "attempts": "Tentativas",
+    "protection": "Proteção",
+    "reduction": "Redução",
+    "info": "INFO",
+    "tap_anywhere": "Toque em qualquer lugar para continuar",
+    "tap_to_continue": "Toque para continuar",
+    "kg": "kg",
+    "story": "História",
+    "ability_effect": "Habilidade / Efeito",
+    "type": "Tipo",
+    "radius": "Raio",
+    "aspect": "Aspecto",
+    "obstacle": "Obstáculo",
+    "catchable": "Capturável",
+    "close": "Fechar",
+    "visibility": "Visibilidade",
+    "direction": "Direção",
+    "coral": "Coral",
+    "curse": "MALDIÇÃO",
+    "value": "Valor",
+    "spawn": "Surgimento",
+    "escape": "Fuga",
+    "inventory": "Inventário",
+    "obstacles": "Obstáculos",
+    "chain": "Corrente",
+    "prices": "Preços",
+    "swing": "Balanço",
+    "gauge": "Medidor",
+    "cycle": "Ciclo",
+    "owned": "Possuído",
+    "unlocked": "Desbloqueado",
+    "locked": "Bloqueado",
+    "buy_now": "COMPRAR AGORA",
+    "select": "SELECIONAR",
+    "selected": "SELECIONADO",
+    "min_level": "Nível Mín. {level}",
+    "storage_lv": "Carga Nív{level}",
+    "rod_lv": "Vara Nív{level}",
+    "storage_max": "Carga MÁX",
+    "rod_max": "Vara MÁX",
+    "effective_stats": "Atributos Atuais",
+    "start_fishing": "COMEÇAR A PESCAR →",
+    "loading": "Carregando...",
+    "hall_of_fame": "Salão da Fama",
+    "top_fishermen": "Melhores pescadores lendários",
+    "no_scores": "Sem pontuações ainda. Seja o primeiro!",
+    "island": "Ilha",
+    "island_level": "Nível da Ilha {level}",
+    "training_bay": "Baía de Treinamento",
+    "tutorial_harbor": "Porto do Tutorial",
+    "unknown_waters": "Águas Desconhecidas",
+    "deep_sea_market": "Mercado do Mar Profundo",
+    "deep_voyage": "Viagem Profunda",
+    "sell_haul": "Venda sua Pesca",
+    "fish_count": "{count} Peixes",
+    "empty_nets": "Redes vazias...",
+    "sell_all": "Vender Tudo",
+    "boat_services": "Serviços do Barco",
+    "refill_fuel": "Abastecer",
+    "repair_rod_btn": "Reparar Vara",
+    "needs_fuel": "Precisa de Combustível",
+    "set_sail_btn": "Zarpar!",
+    "end_journey_confirm": "Encerrar jornada atual? Todo o progresso será perdido!",
+    "end_journey_reason": "Sem Combustível! A jornada terminou no mercado.",
+    "end_journey_btn": "Encerrar Jornada (Desistir)",
+    "you_won": "Você Venceu",
+    "you_won_msg": "Você chegou a todas as ilhas. Foi uma jornada lendária!",
+    "restart_btn": "REINICIAR",
+    "boss": "CHEFE",
+    "checkpoint": "CHECKPOINT",
+    "language": "Idioma",
+    "free": "GRÁTIS",
+    "most_popular": "MAIS POPULAR",
+    "best_value": "MELHOR VALOR",
+    "snaps_hook": "Quebra o anzol!",
+    "danger": "Perigo!",
+    "boost": "Impulso 💨",
+    "harpoon": "Arpão",
+    "net": "Rede",
+    "tnt": "Dinamite",
+    "anchor_booster": "Âncora"
+  },
+  "game": {
+    "over": {
+      "boat_sank": "O barco afundou! Ele foi esmagado pelo excesso de carga.",
+      "no_hooks": "Vara de pesca inutilizável! Todos os anzóis quebraram."
+    },
+    "hud": {
+      "weight": "{current} / {max} kg",
+      "score": "{score} 🪙",
+      "storage": "Carga",
+      "hook": "Anzol",
+      "storage_almost_full": "CARGA QUASE CHEIA! ⚠️",
+      "boat_sinking": "BARCO AFUNDANDO! CARGA CHEIA! 🚨"
+    },
+    "feedback": {
+      "legendary": "LENDÁRIO!",
+      "rod_broken": "VARA QUEBRADA!",
+      "combo_2": "2 SEGUIDOS!",
+      "combo_3": "COMBO x3!",
+      "combo_5": "PEGANDO FOGO x5!",
+      "combo_7": "IMPARÁVEL x7!",
+      "combo_poseidon": "POSEIDON! x{combo}",
+      "weight_reduced": "-2 kg"
+    }
+  },
+  "discovery": {
+    "fish": {
+      "bubble": {
+        "subtitle": "O som das bolhas ecoou! 🫧"
+      },
+      "bubbles": {
+        "subtitle": "Hora de relaxar! 💦"
+      },
+      "candy": {
+        "subtitle": "Uma doce surpresa! 🍬"
+      },
+      "crystal": {
+        "subtitle": "Uma descoberta cristalina! 💎"
+      },
+      "galaxy": {
+        "subtitle": "Um visitante da galaxia! 🌌"
+      },
+      "lava": {
+        "subtitle": "Surgiu das profundezas vulcanicas! 🌋"
+      },
+      "leaf": {
+        "subtitle": "Uma saudacao das aguas de outono! 🍂"
+      },
+      "moon": {
+        "subtitle": "Nasceu do reflexo da lua! 🌙"
+      },
+      "mushroom": {
+        "subtitle": "O segredo da floresta encantada! 🍄"
+      },
+      "sakura": {
+        "subtitle": "A danca das flores de cerejeira! 🌸"
+      },
+      "tide": {
+        "subtitle": "A mare fez sua voz ser ouvida! 🌊"
+      },
+      "zap": {
+        "subtitle": "Um choque eletrico! ⚡"
+      },
+      "king": {
+        "subtitle": "O lendario rei dos mares! 👑"
+      },
+      "default": {
+        "subtitle": "Um novo peixe foi descoberto! ✨"
+      }
+    },
+    "item": {
+      "gold_doubloon": {
+        "subtitle": "Voce ganhou ouro! 🪙"
+      },
+      "env_bubbles": {
+        "subtitle": "Voce ganhou bolhas! 🫧"
+      },
+      "shell": {
+        "subtitle": "Voce ganhou uma concha! 🐚"
+      },
+      "default": {
+        "subtitle": "Voce ganhou uma nova recompensa! ✨"
+      }
+    }
+  },
+  "ui": {
+    "storage_full": "Carga Cheia!",
+    "out_of_fuel": "Sem Combustível!",
+    "rod_broken": "Vara Quebrada!",
+    "level_complete": "Nível Concluído!",
+    "next_level": "Próximo Nível",
+    "try_again": "Tentar Novamente",
+    "back_to_home": "Início",
+    "garage": "Garagem",
+    "leaderboard": "Ranking",
+    "settings": "Configurações",
+    "repair_cost": "Custo de Reparo",
+    "unlock_cost": "Custo de Desbloqueio",
+    "insufficient_balance": "Saldo Insuficiente!",
+    "need_fuel_msg": "Você precisa de {cost} 🪙 para comprar combustível. Use um Cartão de Passe ou escolha uma opção.",
+    "use_pass_card": "Usar Cartão de Passe",
+    "get_pass_cards": "Obter Mais Cartões",
+    "watch_ad": "Ver Anúncio",
+    "back_to_market": "Voltar ao Mercado",
+    "give_up": "Desistir (Encerrar Jornada)",
+    "get_ad_free": "Obter sem anuncios",
+    "repair_needed": "Reparo Necessário!",
+    "need_repair_msg": "Você precisa de {cost} 🪙 para reparar a vara. Escolha uma opção para continuar.",
+    "get_more_doubloons": "Obter mais moedas",
+    "watch_ad_amount": "Ver Anúncio (+{amount} 🪙)",
+    "island_select": "Seleção de Ilha",
+    "explorer_mode": "🗺️ MODO EXPLORADOR",
+    "prev_stage": "Fase Ant.",
+    "next_stage": "Próxima Fase",
+    "set_sail": "Zarpar!",
+    "level_locked_msg": "Você ainda não tem acesso a este nível! Complete os níveis anteriores primeiro.",
+    "tutorial": "Tutorial",
+    "new_region": "Nova Região",
+    "back_to_level_select": "VOLTAR",
+    "island_clear": "Ilha Concluída!",
+    "refueling_msg": "Abastecendo para a próxima viagem...",
+    "current_gold": "Moedas Atuais",
+    "fuel_cost": "Custo de Combustível",
+    "remaining": "Restante",
+    "travel_to_island": "Viajar para Ilha {island}",
+    "rod_broken_title": "Ops! Vara Quebrada!",
+    "boat_sunk_title": "Excesso de Peso! Barco Afundou!",
+    "out_of_fuel_title": "À Deriva! Sem Combustível!",
+    "island_reached": "Ilha {island} Alcançada",
+    "new_record": "NOVO RECORDE!",
+    "total_score": "PONTUAÇÃO TOTAL",
+    "base_score": "Pontuação Base",
+    "depth_bonus": "Bônus de Profundidade",
+    "king_bounty": "Recompensa Real",
+    "vault_earnings": "Ganhos do Cofre",
+    "menu": "MENU",
+    "retry": "TENTAR",
+    "play_tutorial": "JOGAR TUTORIAL",
+    "play_game": "JOGAR",
+    "levels_title": "NÍVEIS",
+    "admin_mode_msg": "Seleção de modo admin",
+    "unlocked_up_to": "Desbloqueado até N{level}",
+    "admin_mode": "Modo Admin",
+    "select_level": "Selecionar Nível",
+    "reset_confirm": "Tem certeza? Isso resetará todo o seu progresso!",
+    "reset_progress": "Resetar Progresso",
+    "restore_purchases": "Restaurar compras",
+    "restore_purchases_success_title": "Compras restauradas",
+    "restore_purchases_success_msg": "Suas compras premium disponíveis foram restauradas com sucesso.",
+    "restore_purchases_empty_title": "Nenhuma compra encontrada",
+    "restore_purchases_empty_msg": "Nenhuma compra ativa foi encontrada para restaurar com este ID Apple.",
+    "restore_purchases_failed_title": "Falha ao restaurar",
+    "logo_text": "O Canto do Pescador",
+    "shop": {
+      "pass_pouch": "Bolsa de Passe Básica",
+      "pass_sack": "Saco de Passe Popular",
+      "pass_chest": "Baú de Passe do Capitão",
+      "doubloon_pouch": "Bolsa de Dobrões do Pescador",
+      "doubloon_sack": "Saco de Dobrões do Especialista",
+      "doubloon_chest": "Baú de Dobrões do Capitão",
+      "doubloon_hoard": "Tesouro de Dobrões de Poseidon",
+      "welcome_gift": "Presente de Boas-Vindas!",
+      "level_2_reached": "Você chegou ao Nível 2!",
+      "claim_gift": "RESGATAR PRESENTE",
+      "claim_now": "RESGATAR AGORA"
+    },
+    "daily_rewards": {
+      "day": "DIA {day}",
+      "title": "Recompensa diária de login",
+      "close_aria": "Fechar recompensa diária",
+      "locked_badge": "Bloqueado",
+      "preview_label": "Prévia da recompensa",
+      "claimed_label": "Recompensa resgatada",
+      "available_label": "Recompensa disponível",
+      "locked_message": "Desbloqueia no dia {day}. Você pode ver agora, mas continuará bloqueada até sua sequência chegar a esse dia.",
+      "claimed_message": "A recompensa do dia {day} já foi garantida na sua sequência.",
+      "today_message": "Hoje você pode resgatar o dia {day} e manter a sequência.",
+      "calendar": "Calendário de recompensas",
+      "tap_to_preview": "Toque em qualquer dia para ver",
+      "claim": "RESGATAR RECOMPENSA →",
+      "claim_day": "RESGATAR DIA {day} →",
+      "claimed_button": "RECOMPENSA RESGATADA",
+      "claim_hint": "O botão ainda resgata a recompensa de hoje: dia {day}.",
+      "booster_label": "{amount}x {booster}",
+      "pass_card_label": "{amount}x Cartão de Passe",
+      "ad_free_label": "{hours}h sem anúncios",
+      "gold_doubloons": "Dobrões de ouro",
+      "precision_booster": "Booster de precisão",
+      "wide_catch_booster": "Booster de captura ampla",
+      "blast_booster": "Booster explosivo",
+      "stability_booster": "Booster de estabilidade",
+      "pass_card_detail": "Token de continuação instantânea",
+      "ad_free_detail": "Acesso premium ao porto",
+      "boat_unlock_detail": "Recompensa de barco",
+      "bundle_detail": "Pacote com {count} recompensas"
+    },
+    "boosters": {
+      "out_of": "Sem {booster}?",
+      "mega_pack": "Mega Pacote",
+      "epic_pack": "Pacote Épico",
+      "all_boosters": "{amount}x TODOS os Impulsos",
+      "single_booster": "{amount}x {booster}",
+      "how_it_works": "Como funciona",
+      "tips": "Dicas",
+      "harpoon": {
+        "phrase": "Arpoeie aquelas capturas teimosas sem esforço!",
+        "summary": "Dispara um arpão reto para pegar um único alvo instantaneamente.",
+        "usage": [
+          "Toque para lançar; ele perfura para frente e pega o primeiro alvo válido.",
+          "Ideal para peixes valiosos ou corredores apertados onde a precisão importa.",
+          "As capturas do arpão não adicionam peso à carga enquanto transportadas pelo impulso."
+        ],
+        "tips": [
+          "Use enquanto o alvo estiver alinhado com a linha do barco.",
+          "Ótimo para momentos críticos quando o tempo está acabando."
+        ]
+      },
+      "net": {
+        "phrase": "Recolha tudo em seu caminho!",
+        "summary": "Lança uma rede ampla que reúne vários peixes em seu raio.",
+        "usage": [
+          "Toque para implantar; tudo dentro do círculo é coletado.",
+          "Perfeito para cardumes densos e surgimentos acumulados.",
+          "As capturas da rede não adicionam peso à carga enquanto transportadas pelo impulso."
+        ],
+        "tips": [
+          "Espere por um grupo antes de ativar para maximizar o valor.",
+          "Combine com momentos lentos para varrer grandes grupos."
+        ]
+      },
+      "tnt": {
+        "phrase": "Limpe o fundo do mar com uma explosão!",
+        "summary": "Detona uma área 3x3 para limpar obstáculos e pegar saques.",
+        "usage": [
+          "Toque para colocar; a explosão limpa a grade instantaneamente.",
+          "Ideal para zonas com muitos obstáculos e caminhos bloqueados.",
+          "As capturas da dinamite não adicionam peso à carga enquanto transportadas pelo impulso."
+        ],
+        "tips": [
+          "Solte onde os obstáculos são mais densos para máximo impacto.",
+          "Use para abrir rotas quando estiver preso."
+        ]
+      },
+      "anchor": {
+        "phrase": "Congele o tempo e pegue o que quiser!",
+        "summary": "Congele o tempo brevemente para mirar e coletar com segurança.",
+        "usage": [
+          "Toque para ativar; o tempo desacelera e o movimento torna-se controlável.",
+          "Melhor para capturas precisas e evitar perigos.",
+          "As capturas da âncora não adicionam peso à carga enquanto transportadas pelo impulso."
+        ],
+        "tips": [
+          "Ative logo antes de um lançamento arriscado.",
+          "Use para estabilizar quando os anzóis estiverem acabando."
+        ]
+      }
+    },
+    "premium_store": {
+      "title": "Loja Premium",
+      "subtitle": "Recarregue sua carteira do porto, estoque boosters e pegue bundles premium em um só lugar.",
+      "tab_bundles": "BUNDLES",
+      "tab_gold": "OURO",
+      "tab_pass_cards": "PASSES",
+      "tab_boosters": "BOOSTERS",
+      "bundle_detail_badge": "BUNDLE PREMIUM",
+      "bundle_contents_title": "Conteudo do bundle",
+      "buy_bundle_btn": "Comprar por {price}",
+      "bundle_subtitle_starter": "15.000 de ouro, 5 Pass Cards e x10 de cada booster.",
+      "bundle_subtitle_voyage": "50.000 de ouro, 20 Pass Cards e x30 de cada booster.",
+      "bundle_subtitle_fleet": "150.000 de ouro, 50 Pass Cards, x50 de todos os boosters e The Corsair.",
+      "bundle_line_starter_gold": "15.000 Gold Doubloons",
+      "bundle_line_starter_pass": "5 Pass Cards",
+      "bundle_line_starter_boosters": "10 de cada booster",
+      "bundle_line_voyage_gold": "50.000 Gold Doubloons",
+      "bundle_line_voyage_pass": "20 Pass Cards",
+      "bundle_line_voyage_boosters": "30 de cada booster",
+      "bundle_line_fleet_gold": "150.000 Gold Doubloons",
+      "bundle_line_fleet_pass": "50 Pass Cards",
+      "bundle_line_fleet_boosters": "50 de cada booster",
+      "bundle_line_fleet_boat": "Desbloqueio instantaneo: The Corsair",
+      "gold_added_title": "Ouro adicionado",
+      "gold_added_msg": "{amount} doblões foram adicionados à sua carteira do porto por {price}.",
+      "pass_added_title": "Pass Cards entregues",
+      "pass_added_msg": "{amount} Pass Cards foram adicionados à sua carteira do porto por {price}.",
+      "ad_free_title": "Premium ativado",
+      "ad_free_msg": "O acesso Premium agora está ativo para {plan}. Os resgates Premium serão renovados no início de uma nova run.",
+      "booster_added_title": "Estoque de boosters atualizado",
+      "booster_added_msg": "{label} foi adicionado ao seu estoque.",
+      "bundle_claimed_title": "Bundle resgatado",
+      "starter_bundle_msg": "Sailor's Starter Kit entregou 15.000 doblões, 5 Pass Cards e 10 de cada booster.",
+      "voyage_bundle_msg": "Captain's Voyage Pack entregou 50.000 doblões, 20 Pass Cards e 30 de cada booster.",
+      "compensation_title": "Corsair já possuído",
+      "compensation_msg": "The Corsair já estava desbloqueado, então o baú da frota concedeu 50.000 doblões extras.",
+      "fleet_unlock_title": "Baú da frota entregue",
+      "fleet_unlock_msg": "Admiral's Fleet Chest entregou {amount} doblões, 50 Pass Cards, 50 de cada booster e desbloqueou The Corsair.",
+      "not_enough_gold_title": "Doblões insuficientes",
+      "not_enough_gold_msg": "Você precisa de {cost} doblões para comprar este booster.",
+      "ad_free_badge": "BENEFÍCIO PREMIUM",
+      "ad_free_info_title": "Passe do porto sem anúncios",
+      "ad_free_info_subtitle": "Os resgates Premium são renovados no início de cada nova run.",
+      "ad_free_feature_no_ads_title": "Jogo sem anúncios",
+      "ad_free_feature_no_ads_desc": "Aproveite o jogo sem anúncios intersticiais interrompendo sua jornada.",
+      "ad_free_feature_global_title": "1 restauração total por run",
+      "ad_free_feature_global_desc": "Uma vez por run, restaura completamente o armazenamento e toda a capacidade dos anzóis após game over por vara ou armazenamento.",
+      "ad_free_feature_scenario_title": "1 restauração do cenário",
+      "ad_free_feature_scenario_desc": "Uma vez por run, restaura totalmente a condição que causou o game over: todos os anzóis ou todo o espaço do armazenamento.",
+      "ad_free_feature_quick_title": "3 salvamentos instantâneos por tipo",
+      "ad_free_feature_quick_desc": "Cada run inclui 3 salvamentos de anzol e 3 de armazenamento que concedem a recompensa normal do anúncio sem assistir anúncio.",
+      "ad_free_feature_fallback_title": "Os anúncios voltam depois",
+      "ad_free_feature_fallback_desc": "Se todos os resgates premium forem usados na mesma run, o popup normal de anúncio volta a aparecer.",
+      "ad_free_owned": "O Premium já está ativo neste perfil.",
+      "ad_free_unlock": "Desbloquear por $4.99",
+      "ad_free_unlock_monthly": "Mensal por {price}",
+      "ad_free_unlock_yearly": "Anual por {price}",
+      "ad_free_active_label": "ACTIVE",
+      "bundle_subtitle_fishermans_start": "400 GD, 2 Cartoes de Passe e x1 de cada Booster.",
+      "bundle_subtitle_sailors_voyage_pack": "1.600 GD, 3 Cartoes de Passe e x2 de cada Booster.",
+      "bundle_subtitle_captains_fleet_chest": "3.500 GD, 6 Cartoes de Passe e x4 de cada Booster.",
+      "bundle_subtitle_admirals_legend_bundle": "8.500 GD, 12 Cartoes de Passe, x8 de todos os Boosters e The Trawler.",
+      "bundle_line_fishermans_start_gold": "400 Dobrões de Ouro",
+      "bundle_line_fishermans_start_pass": "2 Cartoes de Passe",
+      "bundle_line_fishermans_start_boosters": "1 de cada Booster",
+      "bundle_line_sailors_voyage_pack_gold": "1.600 Dobrões de Ouro",
+      "bundle_line_sailors_voyage_pack_pass": "3 Cartoes de Passe",
+      "bundle_line_sailors_voyage_pack_boosters": "2 de cada Booster",
+      "bundle_line_captains_fleet_chest_gold": "3.500 Dobrões de Ouro",
+      "bundle_line_captains_fleet_chest_pass": "6 Cartoes de Passe",
+      "bundle_line_captains_fleet_chest_boosters": "4 de cada Booster",
+      "bundle_line_admirals_legend_bundle_gold": "8.500 Dobrões de Ouro",
+      "bundle_line_admirals_legend_bundle_pass": "12 Cartoes de Passe",
+      "bundle_line_admirals_legend_bundle_boosters": "8 de cada Booster",
+      "bundle_line_admirals_legend_bundle_boat": "Desbloqueio instantaneo: The Trawler",
+      "bundle_claimed_fishermans_start": "Inicio do Pescador entregou 400 dobrões, 2 Cartoes de Passe e 1 de cada Booster.",
+      "bundle_claimed_sailors_voyage_pack": "O Pacote de Viagem do Marinheiro entregou 1.600 dobrões, 3 Cartoes de Passe e 2 de cada Booster.",
+      "bundle_claimed_captains_fleet_chest": "O Baú da Frota do Capitao entregou 3.500 dobrões, 6 Cartoes de Passe e 4 de cada Booster.",
+      "bundle_claimed_admirals_legend_owned": "{boat} ja estava desbloqueado, entao o Pacote Lendario do Almirante entregou {amount} dobrões, incluindo compensacao extra.",
+      "bundle_claimed_admirals_legend_new": "O Pacote Lendario do Almirante entregou {amount} dobrões, 12 Cartoes de Passe, 8 de cada Booster e desbloqueou {boat}.",
+      "legend_comp_applied": "Compensacao lendaria aplicada",
+      "legend_bundle_opened": "Pacote lendario aberto",
+      "gold_shop_title": "Loja de Dobrões",
+      "gold_shop_subtitle": "Gaste Dobrões de Ouro em boosters, combustivel, reparos e mais.",
+      "coin_shop_title": "Loja de Moedas",
+      "coin_shop_subtitle": "Pegue moedas para combustivel, reparos e para continuar sua partida atual.",
+      "gold_unit_label": "Dobrões de Ouro",
+      "pass_cards_unit": "Cartoes de Passe",
+      "pass_shop_title": "Seus passes acabaram",
+      "pass_shop_subtitle": "Pegue um Cartao de Passe para manter sua captura e continuar pescando.",
+      "pass_shop_decline": "Nao, vou desistir",
+      "gold_pack_castaway_title": "Bolsa do Naufrago",
+      "gold_pack_castaway_subtitle": "Reserva inicial de dobrões.",
+      "gold_pack_sailor_title": "Saco do Marinheiro",
+      "gold_pack_sailor_subtitle": "Reserva equilibrada com um pequeno bonus.",
+      "gold_pack_captain_title": "Baú do Capitao",
+      "gold_pack_captain_subtitle": "A melhor recarga intermediaria para jogadores ativos.",
+      "gold_pack_admiral_title": "Tesouro do Almirante",
+      "gold_pack_admiral_subtitle": "Grande reserva para avancar na garagem.",
+      "gold_pack_poseidon_title": "Cofre de Poseidon",
+      "gold_pack_poseidon_subtitle": "Grande cofre de dobrões com valor melhor.",
+      "gold_pack_legend_title": "Tesouro da Lenda",
+      "gold_pack_legend_subtitle": "O maior valor de dobrões no longo prazo.",
+      "pass_pack_sailor_title": "Passe do Marinheiro",
+      "pass_pack_sailor_subtitle": "Uma continuacao de emergencia.",
+      "pass_pack_voyager_title": "Pacote do Viajante",
+      "pass_pack_voyager_subtitle": "Reserva util para corridas mais longas.",
+      "pass_pack_captain_title": "Cofre do Capitao",
+      "pass_pack_captain_subtitle": "Estoque pesado para viagens profundas.",
+      "bundle_title_fishermans_start": "Inicio do Pescador",
+      "bundle_title_sailors_voyage_pack": "Pacote de Viagem do Marinheiro",
+      "bundle_title_captains_fleet_chest": "Baú da Frota do Capitao",
+      "bundle_title_admirals_legend_bundle": "Pacote Lendario do Almirante"
+    },
+    "continue_journey_title": "Continuar viagem",
+    "watch_ad_continue": "Assistir anúncio",
+    "continue_offer_rod_broken": "Assista a um anúncio para ganhar 1 anzol extra e continuar sua jornada.",
+    "continue_offer_storage_full": "Assista a um anúncio para remover a sua última captura do porão e continuar sua jornada.",
+    "ad_free_owned_badge": "RESGATE SEM ANÚNCIOS",
+    "ad_free_continue_title": "Escolha seu resgate premium",
+    "ad_free_continue_subtitle": "Você possui o modo sem anúncios, então esta run ainda tem opções premium antes do popup normal voltar.",
+    "ad_free_full_refresh_title": "Restauração total da run",
+    "ad_free_full_refresh_desc": "Restaura toda a capacidade dos anzóis e esvazia todo o armazenamento em um único resgate premium.",
+    "ad_free_scenario_refresh_title_rod": "Restauração total dos anzóis",
+    "ad_free_scenario_refresh_title_storage": "Restauração total do armazenamento",
+    "ad_free_scenario_refresh_desc_rod": "Recarrega todas as tentativas de anzol desta run e te manda de volta ao mar imediatamente.",
+    "ad_free_scenario_refresh_desc_storage": "Esvazia completamente o armazenamento para que o barco possa navegar novamente na hora.",
+    "ad_free_quick_save_title_rod": "Salvamento instantâneo de anzol",
+    "ad_free_quick_save_title_storage": "Salvamento instantâneo de armazenamento",
+    "ad_free_quick_save_desc_rod": "Receba imediatamente a recompensa normal e ganhe 1 anzol extra sem assistir anúncio.",
+    "ad_free_quick_save_desc_storage": "Receba imediatamente a recompensa normal e solte apenas sua última captura sem assistir anúncio.",
+    "ad_free_one_time": "1x RUN",
+    "ad_free_uses_left": "{count} RESTANTES",
+    "rescue_right_exhausted_title": "Rescue Limit Reached",
+    "rescue_right_exhausted_msg": "This run's rescue ad right is exhausted."
+  },
+  "garage": {
+    "current_stats": "Atributos Atuais",
+    "storage": "Carga",
+    "swing": "Balanço",
+    "depth": "Profundidade",
+    "casts": "Lançamentos",
+    "coral": "Coral",
+    "owned": "Possuído",
+    "start_fishing": "COMEÇAR A PESCAR →",
+    "story_intro": "Quando {captain} conduz {vehicle} para fora do porto, até a maré parece diminuir o passo para ouvir. Cada partida começa como a primeira linha de uma boa lenda do mar.",
+    "story_hold": "O convés aguenta {storage} kg, e a tripulação confia em {casts} arremessos firmes antes de o oceano pedir um novo fôlego.",
+    "story_edge": "Com balanço de {swing}, anzol alcançando {depth}% de profundidade, retorno em {returnSpeed} e {coral}% de resistência aos corais, {vehicle} encara o mar com serenidade. Nos cais, dizem que {captain} sempre volta com algo além de peixes.",
+    "story_close": "Fechar",
+    "new_boat_badge": "NOVO BARCO!"
+  },
+  "leaderboard": {
+    "loading": "Carregando pontuações...",
+    "no_scores": "Sem pontuações ainda. Seja o primeiro!",
+    "island": "Ilha"
+  },
+  "upgrades": {
+    "storage_capacity": "Capacidade de Carga",
+    "swing_speed": "Velocidade de Balanço",
+    "cast_speed": "Velocidade de Lançamento",
+    "return_speed": "Velocidade de Retorno",
+    "hook_depth": "Profundidade do Anzol",
+    "cast_attempts": "Tentativas de Lançamento",
+    "coral_protection": "Proteção contra Coral",
+    "kelp_duration": "Duração das Algas"
+  },
+  "vehicles": {
+    "t1": {
+      "name": "O Barquinho",
+      "captain": "Bill Boia",
+      "lore": "Quando Bill Boia pisou em O Barquinho pela primeira vez, quase ninguém acreditou nele. O barco era pequeno e o mar parecia infinito. Mas Bill sabia que toda grande aventura começa em um convés humilde. Sua linha ainda conhece melhor a superfície, e as profundezas ainda têm muito a lhe ensinar. A cada arremesso ele fica mais firme, e a cada retorno traz um pouco mais para o porto."
+    },
+    "t2": {
+      "name": "O Esquife Pintado",
+      "captain": "Danny Ousado",
+      "lore": "Danny pintou com as próprias mãos cada cor viva de O Esquife Pintado, sobre tábuas que já viram tempestades e marcas ganhas sob o sol. Agora a embarcação conhece o mar; sua linha entra na água com mais confiança e ousa buscar um pouco mais de profundidade. Para Danny, cada viagem fica melhor do que a anterior."
+    },
+    "t3": {
+      "name": "O de Fibra de Vidro",
+      "captain": "Eddie Experiente",
+      "lore": "Eddie passou anos remando barcos de madeira até encontrar O de Fibra de Vidro. Leve, resistente e sem vontade de brigar com a água. Agora ele pesca com duas linhas: uma busca o fundo e a outra espera a oportunidade certa. Ele não teme mais chegar perto dos recifes de coral; esse casco sabe resistir."
+    },
+    "t4": {
+      "name": "O Cruzador a Motor",
+      "captain": "Capitão Ken",
+      "lore": "Capitão Ken permanece firme ao leme enquanto cruza de ilha em ilha. O Cruzador a Motor carrega mais do que velocidade; carrega confiança. Ele mergulha em águas mais profundas e promete voltar mesmo contra a corrente. Com dois arremessos fortes a seu favor, Ken sempre retorna quando outra ilha já aparece no horizonte."
+    },
+    "t5": {
+      "name": "O Velocista",
+      "captain": "Trev Turbo",
+      "lore": "Trev nunca gostou de ir devagar. O Velocista corta não só a água, mas também o tempo, e transforma a distância entre ilhas em um só fôlego. Em três arremessos encontra nas profundezas o que procura, e na volta até as ondas têm dificuldade para acompanhá-lo. O coral não o arranha, a corrente não o segura, e Trev quase sempre já foi embora."
+    },
+    "t6": {
+      "name": "A Traineira",
+      "captain": "Sam Marinheiro",
+      "lore": "Sam Marinheiro acorda cedo, mas A Traineira parece estar pronta antes dele. Seu convés largo recebe bem as cargas pesadas, e seu casco forte entende o temperamento das ondas. Sai com três arremessos, leva a linha entre os corais e até os esqueletos parecem agir com honestidade diante dela. Em todo porto sabem da mesma coisa: Sam nunca volta de mãos vazias."
+    },
+    "t7": {
+      "name": "O Navio do Capitão",
+      "captain": "Capitão Theo",
+      "lore": "Capitão Theo varre o horizonte com sua luneta e tem quatro arremessos firmes para alcançar aquilo que vê. O Navio do Capitão atravessa águas profundas como um soberano em seu reino; seu anzol toca fundos que quase ninguém já viu, e o coral abre passagem. Nos cais, esperam pela volta de Theo porque ele traz histórias dos segredos do mar, não apenas peixes."
+    },
+    "t8": {
+      "name": "O Navio de Pesquisa",
+      "captain": "Professora Pippa",
+      "lore": "Pippa não lê mapas; ela lê o próprio mar. O Navio de Pesquisa é ao mesmo tempo laboratório e ponte de comando, e quase não existe profundidade que ele desconheça. Seu radar alcança o dobro da distância, e com quatro arremessos à disposição ela volta com muito mais do que a superfície deixa ver. Até o coral parece perceber sua chegada e abrir caminho."
+    },
+    "t9": {
+      "name": "O Corsário",
+      "captain": "Cam Negro",
+      "lore": "Cam Negro enxerga com um olho só mais do que muitos capitães com dois. O Corsário navega sozinho; naufrágios o saúdam e maldições perdem a coragem perto dele. Com cinco arremessos poderosos ele mergulha onde nada consegue se esconder por muito tempo, e nenhum recife ousa barrar seu caminho. Nos portos sussurram que a rede de Cam Negro nunca volta vazia, porque o mar ainda lhe deve algo."
+    },
+    "t10": {
+      "name": "A Lenda",
+      "captain": "O Pescador Lendário",
+      "lore": "Quando O Pescador Lendário deixa o porto a bordo de A Lenda, até a maré faz uma pausa para olhar. Cada viagem começa como a primeira linha de uma nova lenda do mar. Seu convés recebe com prazer as cargas pesadas, e a tripulação confia em cinco arremessos firmes antes que o ritmo da água mude. Seu anzol alcança o fundo mais profundo, o retorno é mais rápido que o vento, e o coral se abre diante dele com respeito. Nos cais dizem que O Pescador Lendário e A Lenda sempre trazem algo além de peixes."
+    }
+  },
+  "regions": {
+    "r1": "Enseada do Alvorecer",
+    "r2": "Recife do Crepúsculo",
+    "r3": "Atóis Sussurrantes",
+    "r4": "Azul Abissal",
+    "r5": "Estreito da Tempestade",
+    "r6": "Profundezas da Aurora",
+    "r7": "Lua Carmesim",
+    "r8": "Vórtice do Caos",
+    "r9": "Santuário Dourado",
+    "r10": "Fim da Lenda"
+  },
+  "levels": {
+    "1": "Corrente Inesperada",
+    "2": "Berço de Algas",
+    "3": "Mercado da Primeira Colheita",
+    "4": "Descoberta Açucarada",
+    "5": "Prova do Vento",
+    "6": "Emoção do Baú Dourado",
+    "7": "Descida da Queda Lunar",
+    "8": "Pressão das Profundezas",
+    "9": "Lenda Dourada da Alvorada",
+    "10": "Grilhão Enferrujado",
+    "11": "Isca da Lava",
+    "12": "Um Respiro Profundo",
+    "13": "Tempestade das Marés",
+    "14": "Masmorra de Coral",
+    "15": "Sussurro das Folhas",
+    "16": "Noite dos Ossos",
+    "17": "Despertar do Redemoinho",
+    "18": "Último Suspiro do Oceano",
+    "19": "BOSS: Rainha Cruel da Enseada",
+    "20": "Choque de Coral",
+    "21": "Armadilha do Recife Gêmeo",
+    "22": "Inferno das Correntes",
+    "23": "Refúgio Ensolarado",
+    "24": "Portal Cósmico",
+    "25": "Corredor dos Esqueletos",
+    "26": "Dança dos Redemoinhos Gêmeos",
+    "27": "Prova do Pescador",
+    "28": "Trégua em Águas Calmas",
+    "29": "BOSS: Despertar do Coral Dourado",
+    "30": "Primeiro Vislumbre do Abismo",
+    "31": "Colapso do Porão",
+    "32": "Armadilha de Chuva",
+    "33": "Breve Silêncio",
+    "34": "Chamado do Rei",
+    "35": "Profundezas Negras",
+    "36": "Dança Noturna dos Cogumelos",
+    "37": "Noite do Caçador de Estrelas",
+    "38": "Movimento Final Inevitável",
+    "39": "BOSS: Fera do Abismo Azul",
+    "40": "Portões da Tempestade",
+    "41": "Tormento dos Esqueletos Gêmeos",
+    "42": "Ponto de Ruptura da Carga",
+    "43": "Refúgio no Estreito",
+    "44": "Estação dos Reis Ascendentes",
+    "45": "Passagem por Águas Sombrias",
+    "46": "Floresta de Cogumelos Tóxicos",
+    "47": "Dilúvio Cósmico",
+    "48": "Prova da Tempestade",
+    "49": "BOSS: Senhor das Tempestades",
+    "50": "Lágrimas da Aurora",
+    "51": "Caça na Escuridão",
+    "52": "Trégua Mágica",
+    "53": "Incursão Real",
+    "54": "Labirinto de Corais",
+    "55": "Guerra das Dimensões",
+    "56": "Ameaça Silenciosa",
+    "57": "Tempestade de Luz",
+    "58": "Noite do Caos Reinante",
+    "59": "BOSS: Ira do Dragão Aurora",
+    "60": "Rumo à Fosforescência Sangrenta",
+    "61": "Maldição das Águas Pesadas",
+    "62": "Maldição da Corrente Rasgadora",
+    "63": "Santuário Carmesim",
+    "64": "Maldição do Ponto Cego",
+    "65": "Vingança da Corrente Inversa",
+    "66": "Maldição da Dupla Agonia",
+    "67": "Silêncio Sangrento",
+    "68": "Prova da Privação",
+    "69": "BOSS: Pesadelo da Lua Carmesim",
+    "70": "Portal Dimensional",
+    "71": "Maldição do Desastre em Cadeia",
+    "72": "Maldição da Ameaça Invisível",
+    "73": "Ilha em Meio ao Caos",
+    "74": "Maldição das Areias do Tempo",
+    "75": "Maldição do Mercado em Colapso",
+    "76": "Maldição da Armada Esquelética",
+    "77": "Último Refúgio no Maelstrom",
+    "78": "Rebelião Total",
+    "79": "BOSS: Senhor Sombrio do Caos",
+    "80": "Escuridão Dourada",
+    "81": "Flagelo Gêmeo: O Primeiro Selo",
+    "82": "Flagelo Gêmeo: O Segundo Despertar",
+    "83": "Fôlego do Campeão",
+    "84": "Garra Implacável do Tempo",
+    "85": "Maldição do Fardo Invertido",
+    "86": "Vingança dos Fugitivos",
+    "87": "Calma Antes do Covil do Dragão",
+    "88": "Juízo Final",
+    "89": "BOSS: Reinado do Dragão Dourado",
+    "90": "Alvorada da Viagem Final",
+    "91": "Maldição da Bomba Tique-taque",
+    "92": "Peso da Matéria Escura",
+    "93": "Último Suspiro da Lenda",
+    "94": "Primeiro Arauto do Apocalipse",
+    "95": "Descida ao Abismo",
+    "96": "O Ponto Sem Retorno",
+    "97": "Silêncio Gritante",
+    "98": "Um Único Tiro Restante",
+    "99": "BOSS: Coração do Oceano",
+    "100": "FINAL BOSS: Senhor das Lendas"
+  },
+  "tutorial": {
+    "storage": "Cuidado com o limite de Carga! Se o seu barco ficar muito pesado, ele afundará.",
+    "tnt": "Arraste a Dinamite para limpar a área!",
+    "net": "Toque para lançar a rede!",
+    "harpoon": "Mire o arpão para pegar peixes velozes!",
+    "anchor": "Toque no mar para soltar a âncora!",
+    "garage_rod": "Uma vara mais forte pega peixes maiores!\nToque aqui para melhorar sua Vara.",
+    "garage_storage": "Ficando sem espaço?\nToque aqui para expandir a carga do seu barco.",
+    "garage_next_boat": "Ganhou o suficiente para um navio melhor!\nToque na seta para ver o próximo barco.",
+    "garage_buy_boat": "Conheça o {boat}!\nToque para comprar e zarpar com melhores atributos.",
+    "anchor_intro": "Sobrecarregado? Toque a Âncora para desacelerar o tempo!",
+    "time_slowed": "TEMPO DESACELERADO!",
+    "time_restored": "TEMPO RESTAURADO!",
+    "l2_hook": "Esta é a vida do Gancho. Se bater em muitos obstáculos duros, ele quebra!",
+    "l2_final": "Tudo pronto, Capitão! Toque em qualquer lugar para lançar a linha e pescar.",
+    "tnt_drag": "Segure e arraste sobre as conchas para pegar as duas!",
+    "net_tap": "Toque em qualquer lugar do mar para pegar todos de uma vez.",
+    "harpoon_aim": "Segure, mire a trajetória e solte para atingir!",
+    "anchor_tap": "Toque o mar para lançar a âncora.",
+    "gift_title": "Presente do tutorial!",
+    "gift_msg": "Aqui vai um Passe grátis para mostrar como funciona!",
+    "market_sell": "Bela pesca! Toque aqui para vender seus peixes e ganhar moedas.",
+    "market_fuel": "Você precisa de combustível para continuar navegando. Toque aqui para abastecer.",
+    "market_pass": "Sem moedas? Você também pode usar um Passe para abastecer grátis!",
+    "market_continue": "Tudo pronto! Toque aqui para iniciar sua próxima aventura."
+  },
+  "region_intros": {
+    "r1": {
+      "title": "Enseada do Alvorecer",
+      "story": "É aqui que todo marinheiro respira pela primeira vez. Sob seu exterior calmo encontram-se antigos naufrágios esperando por novatos. Quando a primeira luz do amanhecer atinge as águas rasas, aqueles que sonham em se tornar lendas içam suas velas aqui pela primeiríssima vez."
+    },
+    "r2": {
+      "title": "Recife do Crepúsculo",
+      "story": "Os corais brilhantes iluminam as águas escuras, marcando sua chegada ao misterioso Recife do Crepúsculo. Sussurros de antigos habitantes do mar ecoam pelas marés enquanto você mergulha mais fundo no belo, porém traiçoeiro, abismo. Agora que você domina o raso, as criaturas encantadas aqui testarão suas crescentes habilidades de combate. Equipe seu traje de mergulho e prepare-se para enfrentar as sombras à espreita nos vibrantes labirintos de coral. Clique aqui para mergulhar na aventura e conquistar os segredos submersos esperando entre os níveis 11 e 20!"
+    },
+    "r3": {
+      "title": "Os Atóis Sussurrantes",
+      "story": "Hipnotizantes com suas cores deslumbrantes, estas águas são, na verdade, um dos campos de batalha mais implacáveis da natureza. Os enormes labirintos de coral abaixo da superfície escondem tesouros inigualáveis e criaturas marinhas sedentas. Apenas aqueles com instintos aguçados podem seguir em frente."
+    },
+    "r4": {
+      "title": "O Azul Abissal",
+      "story": "Esta é a fronteira onde a luz desaparece lentamente, descendo ao coração sombrio do oceano. As ondas familiares da superfície dão lugar a redemoinhos silenciosos e mortais. Apenas aqueles corajosos o suficiente para enfrentar a escuridão podem desenterrar os segredos deste inferno azul."
+    },
+    "r5": {
+      "title": "Estreito da Tempestade",
+      "story": "É uma passagem onde o céu é eternamente negro e o mar é eternamente furioso. Ondas colossais esperam para esmagar até os navios mais resistentes. Sobreviver a este estreito não é uma questão de sorte, mas uma vitória absoluta conquistada contra a fúria da natureza."
+    },
+    "r6": {
+      "title": "Profundezas da Aurora",
+      "story": "Um reino místico iluminado por luzes subaquáticas cintilantes que imitam o céu do norte. As correntes aqui se movem em padrões estranhos e rítmicos, e o silêncio é pesado com magia antiga. Observe o brilho, pois ele guia os dignos."
+    },
+    "r7": {
+      "title": "Lua Carmesim",
+      "story": "Um brilho vermelho sinistro banha a paisagem estéril, avisando a todos que ousam pisar sob a Lua Carmesim. Espíritos vingativos e feras de pesadelo vagam por estas terras assombradas, atraídos pelo cheiro de um guerreiro experiente como você. Apenas aqueles que sobreviveram a inúmeras batalhas podem esperar resistir à corrupção enlouquecedora deste reino sombrio. Afie suas melhores armas e prepare sua mente para as terríveis provações que esperam nas sombras. Entre no luar sangrento hoje e prove seu valor nos desafios mortais dos níveis 61 a 70!"
+    },
+    "r8": {
+      "title": "Vórtice do Caos",
+      "story": "Este é un reino místico onde o tempo e a direção afundam no fundo do oceano. Correntes massivas e intermináveis arrastam os navios para uma espiral sem fim. Nestas águas onde as bússolas enlouquecem, você deve conquistar não o mar, mas sua própria mente."
+    },
+    "r9": {
+      "title": "Santuário Dourado",
+      "story": "A prova final acessível apenas para aqueles que escreverão seus nomes na história com letras de ouro. Cada milha é uma batalha épica pela sobrevivência. Aqueles que completam esta corrida não são mais meros marinheiros, mas lendas vivas."
+    },
+    "r10": {
+      "title": "Fim da Lenda",
+      "story": "A terra treme e os céus se partem enquanto você finalmente está diante do campo de batalha definitivo, o Fim da Lenda. Esta é a arena apocalíptica onde deuses caíram e os maiores heróis da história encontraram seu destino. Cada inimigo monstruoso aqui possui um poder que acaba com o mundo, exigindo perfeição absoluta e domínio tático de suas habilidades. Reúna seus artefatos mais lendários e forme suas alianças mais fortes, pois esta expedição final decidirá o destino de tudo. Aceite seu destino supremo agora e reivindique sua glória eterna conquistando os desafios supremos dos níveis 91 a 100!"
+    }
+  },
+  "entities": {
+    "bubble": {
+      "name": "Peixe Bolha",
+      "story": "Os Peixes Bolha flutuam perto da superfície como lanternas vivas. Suas escamas captam a luz e brilham com um reflexo vítreo. Os marinheiros dizem que eles se reúnem quando o mar está calmo para marcar águas seguras. Eles raramente viajam sozinhos, transformando a superfície em uma constelação flutuante.",
+      "effect": "Sem efeito especial. Uma captura leve e de baixo valor."
+    },
+    "sakura": {
+      "name": "Peixe Sakura",
+      "story": "Os Peixes Sakura florescem no raso a cada maré de primavera. Eles se movem em redemoinhos suaves, como pétalas, que acalmam até as águas agitadas. Antigos capitães os chamam de amuleto da sorte do oceano porque seu rastro aponta para passagens seguras. Dizem que pegar um torna a próxima jornada mais gentil.",
+      "effect": "Sem efeito especial. Rápido, leve e geralmente em águas rasas."
+    },
+    "zap": {
+      "name": "Peixe Zap",
+      "story": "Os Peixes Zap nascem dentro de faixas de tempestade e carregam o trovão com eles. Seus corpos soltam faíscas quando giram, iluminando a água em flashes repentinos. Os pescadores os respeitam porque um único choque pode mudar a pesca do dia. Eles nunca desaceleram, a menos que o próprio mar o faça.",
+      "effect": "Dá choque no barco por 3s, dando 50% de chance de fuga a outros peixes."
+    },
+    "candy": {
+      "name": "Peixe Doce",
+      "story": "Os Peixes Doce reúnem-se em torno de correntes quentes onde crescem algas doces. Suas cores vibrantes são um aviso para os rivais e um farol para os mergulhadores. Alguns dizem que seu sabor pode alegrar tanto o coração quanto o casco. Um cardume calmo de Peixes Doce geralmente sinaliza uma rica rota de profundidade média.",
+      "effect": "Até 3 acúmulos. Cada captura reduz em 1 kg o peso de tudo que está armazenado."
+    },
+    "moon": {
+      "name": "Peixe Lua",
+      "story": "Os Peixes Lua brilham sempre que o céu noturno está limpo. Eles deslizam com um ritmo lento, como se estivessem ouvindo marés que só eles podem ouvir. Marinheiros das profundezas acreditam que eles guardam caminhos escondidos entre regiões. Quando um Peixe Lua sobe, todo o mar parece respirar mais devagar.",
+      "effect": "Desacelera todos os outros peixes em 40% por 10s."
+    },
+    "lava": {
+      "name": "Peixe Lava",
+      "story": "Os Peixes Lava nadam por fendas onde a água ferve. Seu calor deixa um rastro de ar cintilante, e sua presença faz o metal ranger. Lendas afirmam que eles são forjados em tempestades vulcânicas sob a fossa. Pegar um parece segurar uma brasa viva.",
+      "effect": "Aplica queimadura: +1 kg por segundo por 5 s, ou 3 s com Barco Nv. 3+."
+    },
+    "tide": {
+      "name": "Peixe Maré",
+      "story": "Os Peixes Maré correm como torpedos na borda das tempestades. Suas barbatanas cortam linhas nítidas através da corrente, e sua velocidade assusta até os predadores. Marinheiros os rastreiam para prever mudanças repentinas na pressão da água. Um movimento errado e eles desaparecem na espuma.",
+      "effect": "Causa uma breve tremida no peso e tem 20% de chance de derrubar um item aleatório armazenado."
+    },
+    "leaf": {
+      "name": "Peixe Folha",
+      "story": "Ouve-se falar mais dos Peixes Folha do que se vê. Eles cavalgam redemoinhos suaves, leves como algas à deriva, e desaparecem ao primeiro sinal de perigo. Antigas tripulações acreditavam que um Peixe Folha garante prosperidade para toda a viagem. Sua presença vira o mercado a seu favor.",
+      "effect": "Aumenta o valor dos peixes em 10% por captura, até 3 acúmulos (+30%)."
+    },
+    "crystal": {
+      "name": "Peixe Cristal",
+      "story": "Os Peixes Cristal crescem em cavernas lentas onde os minerais florescem como flores. Seus corpos refratam a luz em cores estranhas que mudam a cada curva. Os mercadores discutem sobre seu valor porque não há duas capturas iguais. Eles são beleza e risco envoltos em um só.",
+      "effect": "O valor muda na captura: +50, 0 ou -30 moedas."
+    },
+    "galaxy": {
+      "name": "Peixe Galáxia",
+      "story": "Dizem que os Peixes Galáxia nadam entre as correntes e as estrelas. Eles piscam fora de vista e reaparecem em um instante, deixando apenas um rastro de névoa violeta. Exploradores os perseguem por sorte, não apenas por lucro. Se um te encontrar, o mar geralmente recompensa sua coragem.",
+      "effect": "30% de chance: +100 moedas da corrida. 30% de chance: -10% no custo atual de combustível. Caso contrário, sem bônus."
+    },
+    "mushroom": {
+      "name": "Peixe Cogumelo",
+      "story": "Os Peixes Cogumelo flutuam através de esporos profundos que brilham como neve. Suas barbatanas deixam uma névoa tênue que se agarra ao casco. Diários antigos os descrevem como “a colheita do abismo”. Quando pegos, sua magia estranha dobra um tesouro já possuído.",
+      "effect": "Dobra o valor de um item aleatório já armazenado."
+    },
+    "king": {
+      "name": "Peixe Rei",
+      "story": "O Peixe Rei é uma lenda viva, e o mar fica em silêncio quando ele passa. Suas escamas têm tons dourados e são pesadas como uma armadura forjada. Peixes pequenos se espalham em seu rastro, como se ele comandasse a corrente. Içar um é reivindicar uma coroa para a viagem.",
+      "effect": "Aumenta os ganhos de valor em 20% e assusta peixes menores."
+    },
+    "coral": {
+      "name": "Recife de Coral",
+      "story": "Os aglomerados de Recifes de Coral são guardiões silenciosos do fundo do mar. Eles brilham como osso e vidro na luz fraca. Anzóis que os tocam geralmente retornam quebrados ou emaranhados. Os marinheiros os tratam como fronteiras sagradas, não troféus.",
+      "effect": "Quebra uma tentativa de anzol ao contato."
+    },
+    "sea_kelp": {
+      "name": "Algas Marinhas",
+      "story": "As Algas Marinhas balançam como fitas lentas pelo fundo do oceano. Parecem gentis, mas podem segurar uma linha com uma força surpreendente. Muitos anzóis foram perdidos em seu arrasto silencioso. Os sábios as deixam passar e observam a corrente.",
+      "effect": "Enrosca a linha, força o recolhimento, quebra uma tentativa de anzol normal e zera o combo."
+    },
+    "sea_kelp_horizontal": {
+      "name": "Alga Flutuante",
+      "story": "As Algas Horizontais crescem em folhas planas que se escondem no sedimento. Podem prender uma linha e puxá-la lateralmente sem aviso. Os mergulhadores dizem que elas marcam antigos caminhos de inundação pelo fundo do mar. Um lançamento cuidadoso passa direto; um apressado fica preso.",
+      "effect": "Enrosca a linha, força o recolhimento, quebra uma tentativa de anzol normal e zera o combo."
+    },
+    "sea_rock": {
+      "name": "Pedra Marinha",
+      "story": "As Pedras Marinhas são os ossos antigos da costa. Elas ficam quietas até que uma linha as atinge e rompe a tensão da vara. As tripulações as evitam porque desperdiçam tempo e tentativas. O mar as mantém como obstáculos silenciosos.",
+      "effect": "Atinge a linha com força, força o recolhimento, quebra uma tentativa de anzol normal e zera o combo."
+    },
+    "sea_rock_large": {
+      "name": "Pedra Marinha Grande",
+      "story": "As Pedras Marinhas Grandes são recifes escondidos que se erguem como paredes. Sua massa pode parar até mesmo um lançamento forte em seu caminho. Os capitães as mapeiam porque elas dividem as correntes de formas imprevisíveis. Elas nunca se movem, mas moldam toda a caçada.",
+      "effect": "Age como uma parede brutal de pedra: força o recolhimento, quebra uma tentativa de anzol normal e zera o combo."
+    },
+    "gold_doubloon": {
+      "name": "Dobrão de Ouro",
+      "story": "Dobrões de Ouro derivam de naufrágios como estrelas caídas. Eles brilham no escuro e atraem os gananciosos para perto do perigo. Cada um carrega uma história de uma viagem perdida. Quando você pega um, o mar exige um preço mais alto.",
+      "effect": "Captura pesada com valor escalonado pelo nível. Seu valor sobe de 25 a 240."
+    },
+    "whirlpool": {
+      "name": "Redemoinho",
+      "story": "Os Redemoinhos são feridas no oceano, girando mais rápido do que a visão alcança. Eles zumbem com um rugido baixo que faz o convés vibrar. Muitas tripulações perseguiram tesouros em sua espiral e nunca retornaram. Sobreviva a um redemoinho e o mar lembrará seu nome.",
+      "effect": "Prende o anzol por 3 giros e depois pode lançá-lo para fora, forçar recolhimento com -3 s, ou soltá-lo."
+    },
+    "sunken_boat": {
+      "name": "Barco Afundado",
+      "story": "Barcos Afundados são túmulos de antigas viagens. Seus cascos rangem na corrente e suas sombras se alongam nas profundezas. Eles bloqueiam linhas limpas e tentam mergulhos imprudentes. Cada naufrágio é um aviso esculpido na história.",
+      "effect": "Adiciona um naufrágio pesado e depois sorteia bônus: peixes pequenos, moedas extras, Tide/Candy, Moon/Lava, ou um mau resultado de -10 moedas."
+    },
+    "shark_skeleton": {
+      "name": "Esqueleto de Tubarão",
+      "story": "Esqueletos de Tubarão derivam como relíquias assombradas pelas profundezas. Contam uma história de batalhas travadas e perdidas sob as ondas. Seus ossos irregulares prendem anzóis e emaranham linhas. Uma captura de ossos traz apenas arrependimento e uma pequena penalidade.",
+      "effect": "Custa 10 moedas ao tocar, assusta os peixes e quebra um anzol normal."
+    },
+    "env_bubbles": {
+      "name": "Bolhas",
+      "story": "Bolhas sobem em aglomerados de fendas escondidas. Parecem inofensivas, mas mudam a flutuabilidade de tudo o que tocam. Mergulhadores as perseguem pela estranha sustentação que dão ao equipamento. Pegar uma parece o mar empurrando você para cima.",
+      "effect": "Aumenta a velocidade do anzol por 5 s e remove até 2 kg do peso atualmente armazenado."
+    },
+    "anchor": {
+      "name": "Âncora Enferrujada",
+      "story": "Âncoras enferrujadas ficam meio enterradas no fundo do mar onde navios esquecidos um dia tentaram se firmar. Elas não são a mesma coisa que o booster Anchor. Aqui embaixo são apenas peso morto que enrola a linha e rouba segundos preciosos da run.",
+      "effect": "Prende a linha por 2 s e tira 2 s do cronômetro ao tocar."
+    },
+    "shell": {
+      "name": "Concha Marinha",
+      "story": "As Conchas Marinhas escondem-se na areia macia, esperando pelo toque gentil de uma linha. Algumas brilham fracamente, como se guardassem uma luz secreta. Colecionadores as valorizam porque cada uma guarda uma história diferente da maré. São pequenas, mas o mar muitas vezes recompensa os curiosos.",
+      "effect": "Dá +20 moedas da corrida na hora e ainda tem 25% de chance de dar Bubble ou Sakura Fish."
+    }
+  },
+  "curses": {
+    "none": {
+      "title": "Sem Maldição",
+      "story": "O mar está calmo e os peixes são abundantes. Um dia perfeito para uma viagem."
+    },
+    "heavy_waters": {
+      "title": "Águas Pesadas",
+      "story": "O oceano engrossa como se fosse melaço. Cada captura arrasta-se com mais força contra o casco e sua carga enche mais rápido que o normal. Marinheiros antigos dizem que estas águas são pesadas por tesouros esquecidos. Mãos firmes e pescas leves são a única saída."
+    },
+    "fast_current": {
+      "title": "Corrente Rápida",
+      "story": "Uma corrente afiada corta o mar e tudo se move com ela. Os peixes passam velozes pelo anzol, quase sem deixar rastro. As redes parecem mais leves, mas a caçada é muito mais frenética. É um nível que recompensa reações rápidas e lançamentos limpos."
+    },
+    "blind_spot": {
+      "title": "Ponto Cego",
+      "story": "Uma névoa fria paira sobre a superfície e engole a parte superior do mar. O que antes era claro agora é apenas uma silhueta. Você pode sentir os peixes acima, mas não consegue vê-los. O oceano testa seus instintos mais do que seus olhos."
+    },
+    "reverse_current": {
+      "title": "Corrente Reversa",
+      "story": "A corrente volta-se sobre si mesma, confundindo cada cardume. Alguns peixes agora fogem do anzol correndo em direção ao mar aberto. O mar parece um labirinto de portas que se movem. Confie apenas no que você rastreia com paciência."
+    },
+    "double_damage": {
+      "title": "Dano Duplo",
+      "story": "O recife torna-se hostil e cada erro custa o dobro. Anzóis racham e linhas esticam sob a pressão. Veteranos tratam esta maldição como um duelo com o fundo do mar. A precisão torna-se seu maior escudo."
+    },
+    "economic_crisis": {
+      "title": "Crise Econômica",
+      "story": "Os mercados secam ao longo da costa e os preços despencam. Mesmo as capturas raras parecem comuns no livro de contas. A viagem torna-se um teste de volume, não de prestígio. Apenas os astutos transformam a escassez em lucro."
+    },
+    "countdown": {
+      "title": "Contagem Regressiva",
+      "story": "Sua carga começa a vazar como se o próprio tempo a estivesse corroendo. A cada dez segundos, o espaço diminui e as escolhas tornam-se mais difíceis. O oceano sussurra para se apressar, mas o pânico apenas acelera a perda. Pesque com inteligência, venda rápido e siga em frente."
+    },
+    "skeleton_army": {
+      "title": "Exército de Esqueletos",
+      "story": "Ossos erguem-se das profundezas como uma maré marchante. A água enche-se de formas pálidas que sugam sua pesca. Cada esqueleto é um lembrete do que o mar levou antes. Os espertos mantêm sua distância e seu equilíbrio."
+    },
+    "fish_escape": {
+      "title": "Fuga de Peixes",
+      "story": "Os peixes estão assustados esta noite, soltando-se no último segundo. As linhas afrouxam e anzóis vazios retornam em silêncio. Lendas dizem que o mar está avisando para desacelerar. Paciência é a única cura para um cardume em fuga."
+    },
+    "time_bomb": {
+      "title": "Bomba Relógio",
+      "story": "Sua carga torna-se instável, desaparecendo como se fosse arrebatada por mãos invisíveis. A cada oito segundos, algo é perdido para as profundezas. Parece navegar por uma tempestade de ladrões. Capture com urgência e mantenha sua carga enxuta."
+    },
+    "dark_matter": {
+      "title": "Matéria Escura",
+      "story": "O fundo do mar está envolto em sombras e o mundo parece incompleto. Você pode sentir os recifes, mas não consegue vê-los. Cada lançamento arrisca uma parada repentina. O oceano exige memória e cautela em medidas iguais."
+    },
+    "chain_reaction": {
+      "title": "Reação em Cadeia",
+      "story": "Quando um peixe sobe, outros o seguem como se estivessem ligados pelo destino. A água agita-se com um movimento súbito e vinculado. Pode ser uma bênção ou um fardo, dependendo do que você puxar. Escolha seu alvo sabiamente e o mar responderá."
+    },
+    "invisible_fish": {
+      "title": "Peixe Invisível",
+      "story": "O mar está cheio de fantasmas. Você pode ouvir os salpicos e sentir a corrente mudar, mas os peixes em si não são vistos. Os anzóis devem seguir o instinto e o tempo em vez da visão. É um teste silencioso de ritmo e coragem."
+    },
+    "reverse_market": {
+      "title": "Mercado Reverso",
+      "story": "Os mercadores viram seus livros e seus lucros diminuem. As mercadorias custam mais e as vendas mal cobrem a viagem. O mar parece mais cruel quando cada moeda vale menos. Apenas os ousados lucram em uma economia invertida."
+    },
+    "random_loop": {
+      "title": "Loop Aleatório",
+      "story": "A linha balança como se fosse pega por ventos inquietos. O ritmo do anzol nunca permanece o mesmo por muito tempo. Cada lançamento é um novo quebra-cabeça para resolver. A flexibilidade vence o hábito nestas correntes inconstantes."
+    },
+    "reverse_weight": {
+      "title": "Peso Reverso",
+      "story": "As balanças mentem e a carga parece mais leve do que é. O que parece seguro ainda pode afundar você. Capitães sussurram de bússolas amaldiçoadas e marés invertidas. Confie na sua memória, não no medidor."
+    },
+    "random_curse": {
+      "title": "Maldição Aleatória",
+      "story": "O oceano recusa-se a manter uma única regra. A cada quinze segundos, um novo perigo surge e o antigo desaparece. Você deve se adaptar mais rápido que a própria maré. Sobreviva lendo os humores repentinos do mar."
+    },
+    "combo_1": {
+      "title": "Combo I: Águas Pesadas + Corrente Rápida",
+      "story": "Duas maldições fundem-se em uma maré única e avassaladora. A água é espessa e os peixes são rápidos, exigindo força e velocidade. Apenas um verdadeiro mestre das correntes pode içar estes tesouros."
+    },
+    "combo_2": {
+      "title": "Combo II: Crise Econômica + Dano Duplo",
+      "story": "Os lucros caem enquanto o recife torna-se mais afiado. Cada erro agora custa o dobro em tempo e valor. O mar desafia você a continuar pescando de qualquer maneira. A navegação cuidadosa é a única maneira de recuperar o que foi perdido."
+    },
+    "combo_3": {
+      "title": "Combo III: Pesado + Rápido + Econômico",
+      "story": "Esta é uma tempestade de todas as dificuldades ao mesmo tempo. Os peixes são mais pesados, mais rápidos e valem menos que antes. O mar exige coragem mais do que lucro. Sobreviva ao nível e você ganhará uma história que vale a pena contar."
+    },
+    "final_1": {
+      "title": "Final I: Peixe Invisível + Exército de Esqueletos + Dano Duplo",
+      "story": "O abismo esconde suas presas e enche a água de ossos. Você deve fisgar o que não consegue ver enquanto evita o que não pode se dar ao luxo de atingir. Cada lançamento parece uma aposta contra as profundezas. Este é o oceano em seu estado mais implacável."
+    },
+    "final_2": {
+      "title": "Final II: Contagem Regressiva + Reação em Cadeia + Corrente Rápida",
+      "story": "O tempo comprime-se e o mar corre para frente. Sua carga diminui enquanto os peixes surgem mais rápidos do que nunca. O efeito em cadeia pode salvá-lo ou enterrá-lo sob o peso. Escolha rápido, venda mais rápido e confie em seus instintos."
+    },
+    "final_3": {
+      "title": "Final III: Mercado Reverso + Fuga de Peixes",
+      "story": "O mercado vira-se contra você e os peixes recusam-se a ficar. Cada pesca parece desaparecer em suas mãos. É um teste de persistência mais do que de sorte. Siga em frente e reivindique seu lugar entre as lendas."
+    },
+    "one_chance": {
+      "title": "Uma Chance",
+      "story": "Um único lançamento decide o resultado da viagem. Não há segunda chance, nem linha reserva. O mar observa e espera pelo seu movimento. Escolha o seu momento e deixe que ele defina a corrida."
+    },
+    "card": {
+      "label": "Nível Amaldiçoado",
+      "start": "Começar Nível"
+    }
+  },
+  "achievements": {
+    "ui": {
+      "title": "Conquistas",
+      "summary": "{unlocked} / {total} concluidas",
+      "secret_locked_hint": "Desbloqueie esta conquista para revelar os detalhes.",
+      "unlocked": "Desbloqueada",
+      "in_progress": "Em progresso",
+      "progress": "Progresso",
+      "status": "Status",
+      "status_unlocked": "Conquista desbloqueada",
+      "status_locked": "Ainda nao desbloqueada",
+      "unlocked_on": "Desbloqueada em"
+    },
+    "categories": {
+      "fish": "Peixes",
+      "boat": "Barcos",
+      "upgrade": "Melhorias",
+      "level": "Niveis",
+      "combo": "Combo",
+      "booster": "Boosters",
+      "curse": "Maldicoes",
+      "score": "Pontuacao",
+      "secret": "Secreto"
+    },
+    "items": {
+      "first_catch": {
+        "title": "Primeira Captura",
+        "description": "Pegue seu primeiro peixe."
+      },
+      "bubble_5": {
+        "title": "Caçador de Bubble Fish",
+        "description": "Pegue 5 Bubble Fish."
+      },
+      "bubble_50": {
+        "title": "Tempestade de Bubble Fish",
+        "description": "Pegue 50 Bubble Fish."
+      },
+      "sakura_5": {
+        "title": "Flor de Cerejeira",
+        "description": "Pegue 5 Sakura Fish."
+      },
+      "sakura_50": {
+        "title": "Chuva de Sakura Fish",
+        "description": "Pegue 50 Sakura Fish."
+      },
+      "zap_1": {
+        "title": "Eletrizado",
+        "description": "Pegue seu primeiro Zap Fish."
+      },
+      "zap_10": {
+        "title": "Caçador de Tempestades",
+        "description": "Pegue 10 Zap Fish."
+      },
+      "lava_1": {
+        "title": "Toque de Lava",
+        "description": "Pegue seu primeiro Lava Fish."
+      },
+      "lava_10": {
+        "title": "Pescador Vulcânico",
+        "description": "Pegue 10 Lava Fish."
+      },
+      "moon_1": {
+        "title": "Ao Luar",
+        "description": "Pegue seu primeiro Moon Fish."
+      },
+      "moon_10": {
+        "title": "Pescador Lunar",
+        "description": "Pegue 10 Moon Fish."
+      },
+      "candy_10": {
+        "title": "Pesca Doce",
+        "description": "Pegue 10 Candy Fish."
+      },
+      "crystal_1": {
+        "title": "Clareza de Cristal",
+        "description": "Pegue seu primeiro Crystal Fish."
+      },
+      "crystal_10": {
+        "title": "Coletor de Crystal Fish",
+        "description": "Pegue 10 Crystal Fish."
+      },
+      "leaf_10": {
+        "title": "Sussurro de Folha",
+        "description": "Pegue 10 Leaf Fish."
+      },
+      "tide_1": {
+        "title": "Momento da Maré",
+        "description": "Pegue seu primeiro Tide Fish."
+      },
+      "tide_10": {
+        "title": "Mestre da Maré",
+        "description": "Pegue 10 Tide Fish."
+      },
+      "mushroom_1": {
+        "title": "Toque Venenoso",
+        "description": "Pegue seu primeiro Mushroom Fish."
+      },
+      "mushroom_5": {
+        "title": "Floresta de Mushroom Fish",
+        "description": "Pegue 5 Mushroom Fish."
+      },
+      "galaxy_1": {
+        "title": "Portão da Galáxia",
+        "description": "Pegue seu primeiro Galaxy Fish."
+      },
+      "galaxy_5": {
+        "title": "Coletor de Estrelas",
+        "description": "Pegue 5 Galaxy Fish."
+      },
+      "king_1": {
+        "title": "O Rei Chegou",
+        "description": "Pegue seu primeiro King Fish."
+      },
+      "king_5": {
+        "title": "Caçador de King Fish",
+        "description": "Pegue 5 King Fish."
+      },
+      "king_10": {
+        "title": "Pescador Coroado",
+        "description": "Pegue 10 King Fish."
+      },
+      "doubloon_10": {
+        "title": "Ouro Perdido",
+        "description": "Pegue 10 Dobrões de Ouro."
+      },
+      "shell_10": {
+        "title": "Voz do Mar",
+        "description": "Pegue 10 Conchas."
+      },
+      "catch_100": {
+        "title": "Clube dos Cem",
+        "description": "Pegue 100 peixes no total."
+      },
+      "catch_500": {
+        "title": "Mestre da Rede",
+        "description": "Pegue 500 peixes no total."
+      },
+      "catch_1000": {
+        "title": "Mestre do Mar",
+        "description": "Pegue 1.000 peixes no total."
+      },
+      "all_types": {
+        "title": "Coleção Completa",
+        "description": "Pegue cada tipo de peixe pelo menos uma vez."
+      },
+      "boat_t1": {
+        "title": "Zarpar",
+        "description": "Faça sua primeira viagem com The Dinghy."
+      },
+      "boat_t2": {
+        "title": "Vela Pintada",
+        "description": "Compre The Painted Skiff."
+      },
+      "boat_t3": {
+        "title": "Poder da Fibra",
+        "description": "Compre The Fiberglass."
+      },
+      "boat_t4": {
+        "title": "Ronco do Motor",
+        "description": "Compre The Motor Cruiser."
+      },
+      "boat_t5": {
+        "title": "Como o Vento",
+        "description": "Compre The Speedster."
+      },
+      "boat_t6": {
+        "title": "Embarcação de Pesca",
+        "description": "Compre The Trawler."
+      },
+      "boat_t7": {
+        "title": "Navio do Capitão",
+        "description": "Compre The Captain's Vessel."
+      },
+      "boat_t8": {
+        "title": "Pesquisador",
+        "description": "Compre The Research Vessel."
+      },
+      "boat_t9": {
+        "title": "Caminho do Corsário",
+        "description": "Compre The Corsair."
+      },
+      "boat_t10": {
+        "title": "Capitão Lendário",
+        "description": "Compre The Legend."
+      },
+      "first_upgrade": {
+        "title": "Primeiro Passo",
+        "description": "Compre qualquer melhoria."
+      },
+      "rod_max_any": {
+        "title": "Vara de Aço",
+        "description": "Melhore ao máximo a vara em qualquer barco."
+      },
+      "storage_max_any": {
+        "title": "Lugar de sobra",
+        "description": "Melhore ao máximo o armazenamento em qualquer barco."
+      },
+      "both_max_any": {
+        "title": "Totalmente Equipado",
+        "description": "Melhore ao máximo a vara e o armazenamento no mesmo barco."
+      },
+      "legend_full": {
+        "title": "Navio Perfeito",
+        "description": "Complete cada melhoria no The Legend."
+      },
+      "level_5": {
+        "title": "Fora de Dawnbreak",
+        "description": "Complete os primeiros 5 níveis."
+      },
+      "level_10": {
+        "title": "Bem-vindo ao Twilight Reef",
+        "description": "Termine Dawnbreak Cove (1-10)."
+      },
+      "level_20": {
+        "title": "Passando pelos Atóis",
+        "description": "Termine Twilight Reef (11-20)."
+      },
+      "level_30": {
+        "title": "Portão do Abismo",
+        "description": "Termine The Whispering Atolls (21-30)."
+      },
+      "level_40": {
+        "title": "Tempestade Passada",
+        "description": "Termine The Abyssal Blue (31-40)."
+      },
+      "level_50": {
+        "title": "Metade do Caminho",
+        "description": "Termine Tempest Strait (41-50)."
+      },
+      "level_60": {
+        "title": "Sob a Aurora",
+        "description": "Termine Aurora Depths (51-60)."
+      },
+      "level_70": {
+        "title": "Sob a Crimson Moon",
+        "description": "Termine Crimson Moon (61-70)."
+      },
+      "level_80": {
+        "title": "Sobreviveu ao Chaos Vortex",
+        "description": "Termine Chaos Vortex (71-80)."
+      },
+      "level_90": {
+        "title": "Trilha do Paragon",
+        "description": "Conclua The Paragon's Run (81-90)."
+      },
+      "level_100": {
+        "title": "Legend's End",
+        "description": "Complete cada região. Você é a lenda agora."
+      },
+      "no_death_10": {
+        "title": "Vara Inquebrável",
+        "description": "Complete os primeiros 10 níveis sem quebrar sua vara."
+      },
+      "combo_2": {
+        "title": "2 em Seguida!",
+        "description": "Crie uma sequência de combo de 2 acertos."
+      },
+      "combo_5": {
+        "title": "Pegando Fogo!",
+        "description": "Crie uma sequência de combo de 5 acertos."
+      },
+      "combo_7": {
+        "title": "Imparável!",
+        "description": "Crie uma sequência de combo de 7 acertos."
+      },
+      "combo_10": {
+        "title": "Modo Poseidon",
+        "description": "Crie uma sequência de combo de 10 acertos."
+      },
+      "combo_10_once": {
+        "title": "Um Único Fôlego",
+        "description": "Alcance uma sequência de combo de 10 acertos em uma única partida."
+      },
+      "use_harpoon": {
+        "title": "Arpão Disparado",
+        "description": "Use o arpão pela primeira vez."
+      },
+      "use_net": {
+        "title": "Lançar a Rede",
+        "description": "Use a rede pela primeira vez."
+      },
+      "use_tnt": {
+        "title": "Hora do Bum",
+        "description": "Use TNT pela primeira vez."
+      },
+      "use_anchor": {
+        "title": "Soltar Âncora",
+        "description": "Use o impulsionador de âncora pela primeira vez."
+      },
+      "all_boosters": {
+        "title": "Arsenal Completo",
+        "description": "Use todos os tipos de impulsionadores pelo menos uma vez."
+      },
+      "harpoon_multi": {
+        "title": "Espetado",
+        "description": "Pegue 3 ou mais peixes com um único disparo de arpão."
+      },
+      "tnt_5_once": {
+        "title": "Explosivo",
+        "description": "Destrua 5 ou mais peixes com um uso de TNT."
+      },
+      "first_curse": {
+        "title": "Primeira Maldição",
+        "description": "Complete seu primeiro nível amaldiçoado."
+      },
+      "curse_heavy_waters": {
+        "title": "Águas Pesadas",
+        "description": "Complete a maldição Águas Pesadas."
+      },
+      "curse_fast_current": {
+        "title": "Corrente Rápida",
+        "description": "Complete a maldição Corrente Rápida."
+      },
+      "curse_blind_spot": {
+        "title": "Ponto Cego",
+        "description": "Complete a maldição Ponto Cego."
+      },
+      "curse_reverse_current": {
+        "title": "Corrente Reversa",
+        "description": "Complete a maldição Corrente Reversa."
+      },
+      "curse_double_damage": {
+        "title": "Dor Dobrada",
+        "description": "Complete a maldição Dano Dobrado."
+      },
+      "curse_economic_crisis": {
+        "title": "Crise Econômica",
+        "description": "Complete a maldição Crise Econômica."
+      },
+      "curse_countdown": {
+        "title": "Contagem Regressiva",
+        "description": "Complete a maldição Contagem Regressiva."
+      },
+      "curse_skeleton_army": {
+        "title": "Exército de Esqueletos",
+        "description": "Complete a maldição Exército de Esqueletos."
+      },
+      "curse_fish_escape": {
+        "title": "Peixes Fugindo",
+        "description": "Complete a maldição Fuga de Peixes."
+      },
+      "curse_time_bomb": {
+        "title": "Bomba-Relógio",
+        "description": "Complete a maldição Bomba-Relógio."
+      },
+      "curse_dark_matter": {
+        "title": "Matéria Escura",
+        "description": "Complete a maldição Matéria Escura."
+      },
+      "curse_chain_reaction": {
+        "title": "Reação em Cadeia",
+        "description": "Complete a maldição Reação em Cadeia."
+      },
+      "curse_invisible_fish": {
+        "title": "Peixes Invisíveis",
+        "description": "Complete a maldição Peixes Invisíveis."
+      },
+      "curse_reverse_market": {
+        "title": "Mercado Reverso",
+        "description": "Complete a maldição Mercado Reverso."
+      },
+      "curse_random_loop": {
+        "title": "Loop Aleatório",
+        "description": "Complete a maldição Loop Aleatório."
+      },
+      "curse_reverse_weight": {
+        "title": "Peso Reverso",
+        "description": "Complete a maldição Peso Reverso."
+      },
+      "curse_random_curse": {
+        "title": "Jogo de Azar",
+        "description": "Complete a maldição Maldição Aleatória."
+      },
+      "curse_combo_1": {
+        "title": "Problema em Dobro",
+        "description": "Complete o Combo 1 (Águas Pesadas + Corrente Rápida)."
+      },
+      "curse_combo_2": {
+        "title": "Desastre Econômico",
+        "description": "Complete o Combo 2 (Crise Econômica + Dano Dobrado)."
+      },
+      "curse_combo_3": {
+        "title": "Problema Triplo",
+        "description": "Complete o Combo 3 (Águas Pesadas + Corrente Rápida + Crise Econômica)."
+      },
+      "curse_final_1": {
+        "title": "Contra o Pesadelo",
+        "description": "Complete o Final 1 (Peixes Invisíveis + Exército de Esqueletos + Dano Dobrado)."
+      },
+      "curse_final_2": {
+        "title": "Momento do Colapso",
+        "description": "Complete o Final 2 (Contagem Regressiva + Reação em Cadeia + Corrente Rápida)."
+      },
+      "curse_final_3": {
+        "title": "Quebra do Mercado",
+        "description": "Complete o Final 3 (Mercado Reverso + Fuga de Peixes)."
+      },
+      "curse_one_chance": {
+        "title": "Uma Chance",
+        "description": "Complete a maldição Uma Chance."
+      },
+      "all_curses": {
+        "title": "Quebrador de Maldições",
+        "description": "Complete todas as 24 maldições pelo menos uma vez."
+      },
+      "score_1000": {
+        "title": "Pontuação de Novato",
+        "description": "Ganhe 1.000 pontos."
+      },
+      "score_10000": {
+        "title": "Grande Pescador",
+        "description": "Ganhe 10.000 pontos."
+      },
+      "score_50000": {
+        "title": "Pontuação Lendária",
+        "description": "Ganhe 50.000 pontos."
+      },
+      "coins_1000": {
+        "title": "Ricaço",
+        "description": "Acumule 1.000 moedas permanentes."
+      },
+      "coins_10000": {
+        "title": "Sala do Tesouro",
+        "description": "Acumule 10.000 moedas permanentes."
+      },
+      "personal_best": {
+        "title": "Recorde Quebrado",
+        "description": "Salve seu primeiro recorde pessoal."
+      },
+      "sink_once": {
+        "title": "Capitão Naufragado",
+        "description": "Afunde o barco em uma partida."
+      },
+      "rod_break_5": {
+        "title": "Nêmesis da Vara",
+        "description": "Quebre a vara 5 vezes."
+      },
+      "play_midnight": {
+        "title": "Caçador Noturno",
+        "description": "Jogue entre meia-noite e 05:00."
+      },
+      "full_storage": {
+        "title": "Carga Máxima",
+        "description": "Encha o armazenamento completamente."
+      },
+      "catch_during_curse": {
+        "title": "Rei sob a Maldição",
+        "description": "Pegue um King Fish enquanto uma maldição estiver ativa."
+      },
+      "whirlpool_escape": {
+        "title": "Escapar do Redemoinho",
+        "description": "Pegue um peixe com sucesso enquanto um redemoinho estiver ativo."
+      },
+      "skeleton_curse_king": {
+        "title": "Rei entre Ossos",
+        "description": "Pegue um King Fish enquanto a maldição Exército de Esqueletos estiver ativa."
+      },
+      "anchor_full_storage": {
+        "title": "Último Fôlego",
+        "description": "Use o impulsionador de âncora enquanto o armazenamento estiver cheio."
+      }
+    }
+  }
+}

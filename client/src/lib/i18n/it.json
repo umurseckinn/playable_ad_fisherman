@@ -1,0 +1,1453 @@
+{
+  "common": {
+    "buy": "ACQUISTA",
+    "active": "ATTIVO",
+    "repair_rod": "Ripara Canna",
+    "game_over": "GAME OVER",
+    "score": "Punteggio",
+    "coins": "Monete",
+    "fuel": "Carburante",
+    "weight": "Peso",
+    "storage": "Stiva",
+    "claim": "RISCUOTI!",
+    "resume": "Riprendi",
+    "menu": "Menu",
+    "store": "Negozio",
+    "use_pass": "Usa Pass",
+    "get_pass_card": "Ottieni Pass",
+    "powerup_collection": "Collezione di potenziamenti",
+    "level": "Livello",
+    "region": "Regione",
+    "capacity": "Capacità",
+    "speed": "Velocità",
+    "depth": "Profondità",
+    "attempts": "Tentativi",
+    "protection": "Protezione",
+    "reduction": "Riduzione",
+    "info": "INFO",
+    "tap_anywhere": "Tocca ovunque per continuare",
+    "tap_to_continue": "Tocca per continuare",
+    "kg": "kg",
+    "story": "Storia",
+    "ability_effect": "Abilità / Effetto",
+    "type": "Tipo",
+    "radius": "Raggio",
+    "aspect": "Aspetto",
+    "obstacle": "Ostacolo",
+    "catchable": "Catturabile",
+    "close": "Chiudi",
+    "visibility": "Visibilità",
+    "direction": "Direzione",
+    "coral": "Corallo",
+    "curse": "MALEDIZIONE",
+    "value": "Valore",
+    "spawn": "Comparsa",
+    "escape": "Fuga",
+    "inventory": "Inventario",
+    "obstacles": "Ostacoli",
+    "chain": "Catena",
+    "prices": "Prezzi",
+    "swing": "Oscillazione",
+    "gauge": "Indicatore",
+    "cycle": "Ciclo",
+    "owned": "Posseduto",
+    "unlocked": "Sbloccato",
+    "locked": "Bloccato",
+    "buy_now": "ACQUISTA ORA",
+    "select": "SELEZIONA",
+    "selected": "SELEZIONATO",
+    "min_level": "Livello Min {level}",
+    "storage_lv": "Stiva Liv.{level}",
+    "rod_lv": "Canna Liv.{level}",
+    "storage_max": "Stiva MAX",
+    "rod_max": "Canna MAX",
+    "effective_stats": "Statistiche Attuali",
+    "start_fishing": "INIZIA A PESCARE →",
+    "loading": "Caricamento...",
+    "hall_of_fame": "Hall of Fame",
+    "top_fishermen": "Migliori pescatori leggendari",
+    "no_scores": "Nessun punteggio. Sii il primo!",
+    "island": "Isola",
+    "island_level": "Isola Livello {level}",
+    "training_bay": "Baia di Addestramento",
+    "tutorial_harbor": "Porto del Tutorial",
+    "unknown_waters": "Acque Sconosciute",
+    "deep_sea_market": "Mercato Abissale",
+    "deep_voyage": "Viaggio Abissale",
+    "sell_haul": "Vendi il Bottino",
+    "fish_count": "{count} Pesci",
+    "empty_nets": "Reti vuote...",
+    "sell_all": "Vendi Tutto",
+    "boat_services": "Servizi Barca",
+    "refill_fuel": "Rifornimento",
+    "repair_rod_btn": "Ripara Canna",
+    "needs_fuel": "Serve Carburante",
+    "set_sail_btn": "Prendi il mare!",
+    "end_journey_confirm": "Terminare il viaggio? Tutti i progressi andranno perduti!",
+    "end_journey_reason": "Carburante esaurito! Viaggio terminato al mercato.",
+    "end_journey_btn": "Termina Viaggio (Arrenditi)",
+    "you_won": "Hai Vinto",
+    "you_won_msg": "Hai raggiunto tutte le isole. È stato un viaggio leggendario!",
+    "restart_btn": "RICOMINCIA",
+    "boss": "BOSS",
+    "checkpoint": "CHECKPOINT",
+    "language": "Lingua",
+    "free": "GRATIS",
+    "most_popular": "PIÙ POPOLARE",
+    "best_value": "MIGLIOR VALORE",
+    "snaps_hook": "L'amo si rompe!",
+    "danger": "Pericolo!",
+    "boost": "Boost 💨",
+    "harpoon": "Arpione",
+    "net": "Rete",
+    "tnt": "TNT",
+    "anchor_booster": "Ancora"
+  },
+  "game": {
+    "over": {
+      "boat_sank": "La barca è affondata! È stata schiacciata dal troppo carico.",
+      "no_hooks": "Canna inutilizzabile! Tutti gli ami sono rotti."
+    },
+    "hud": {
+      "weight": "{current} / {max} kg",
+      "score": "{score} 🪙",
+      "storage": "Stiva",
+      "hook": "Amo",
+      "storage_almost_full": "STIVA QUASI PIENA! ⚠️",
+      "boat_sinking": "LA BARCA AFFONDA! STIVA PIENA! 🚨"
+    },
+    "feedback": {
+      "legendary": "LEGGENDARIO!",
+      "rod_broken": "CANNA ROTTA!",
+      "combo_2": "2 DI FILA!",
+      "combo_3": "COMBO x3!",
+      "combo_5": "A FUOCO x5!",
+      "combo_7": "INARRESTABILE x7!",
+      "combo_poseidon": "POSEIDONE! x{combo}",
+      "weight_reduced": "-2 kg"
+    }
+  },
+  "discovery": {
+    "fish": {
+      "bubble": {
+        "subtitle": "Si e sentito il richiamo delle bolle! 🫧"
+      },
+      "bubbles": {
+        "subtitle": "E tempo di rilassarsi! 💦"
+      },
+      "candy": {
+        "subtitle": "Una dolce sorpresa! 🍬"
+      },
+      "crystal": {
+        "subtitle": "Una scoperta cristallina! 💎"
+      },
+      "galaxy": {
+        "subtitle": "Un visitatore dalla galassia! 🌌"
+      },
+      "lava": {
+        "subtitle": "Emerso dalle profondita vulcaniche! 🌋"
+      },
+      "leaf": {
+        "subtitle": "Un saluto dalle acque d'autunno! 🍂"
+      },
+      "moon": {
+        "subtitle": "Nato dal riflesso della luna! 🌙"
+      },
+      "mushroom": {
+        "subtitle": "Il segreto della foresta incantata! 🍄"
+      },
+      "sakura": {
+        "subtitle": "La danza dei fiori di ciliegio! 🌸"
+      },
+      "tide": {
+        "subtitle": "La marea ha fatto sentire la sua voce! 🌊"
+      },
+      "zap": {
+        "subtitle": "Una scarica elettrica! ⚡"
+      },
+      "king": {
+        "subtitle": "Il leggendario re dei mari! 👑"
+      },
+      "default": {
+        "subtitle": "Hai scoperto un nuovo pesce! ✨"
+      }
+    },
+    "item": {
+      "gold_doubloon": {
+        "subtitle": "Hai ottenuto oro! 🪙"
+      },
+      "env_bubbles": {
+        "subtitle": "Hai ottenuto bolle! 🫧"
+      },
+      "shell": {
+        "subtitle": "Hai ottenuto una conchiglia! 🐚"
+      },
+      "default": {
+        "subtitle": "Hai ottenuto una nuova ricompensa! ✨"
+      }
+    }
+  },
+  "ui": {
+    "storage_full": "Stiva Piena!",
+    "out_of_fuel": "Carburante Finito!",
+    "rod_broken": "Canna Rotta!",
+    "level_complete": "Livello Completato!",
+    "next_level": "Prossimo Livello",
+    "try_again": "Riprova",
+    "back_to_home": "Home",
+    "garage": "Garage",
+    "leaderboard": "Classifica",
+    "settings": "Impostazioni",
+    "repair_cost": "Costo Riparazione",
+    "unlock_cost": "Costo Sblocco",
+    "insufficient_balance": "Saldo Insufficiente!",
+    "need_fuel_msg": "Ti servono {cost} 🪙 per il carburante. Usa una Carta Pass o scegli un'opzione.",
+    "use_pass_card": "Usa Carta Pass",
+    "get_pass_cards": "Più Carte Pass",
+    "watch_ad": "Guarda Pubblicità",
+    "back_to_market": "Torna al Mercato",
+    "give_up": "Arrenditi (Fine Viaggio)",
+    "get_ad_free": "Ottieni senza pubblicita",
+    "repair_needed": "Riparazione Necessaria!",
+    "need_repair_msg": "Ti servono {cost} 🪙 per riparare la canna. Scegli un'opzione.",
+    "get_more_doubloons": "Ottieni più monete",
+    "watch_ad_amount": "Guarda Pubblicità (+{amount} 🪙)",
+    "island_select": "Scegli Isola",
+    "explorer_mode": "🗺️ MODALITÀ ESPLORATORE",
+    "prev_stage": "Prec.",
+    "next_stage": "Succ.",
+    "set_sail": "Prendi il mare!",
+    "level_locked_msg": "Livello bloccato! Completa prima i livelli precedenti.",
+    "tutorial": "Tutorial",
+    "new_region": "Nuova Regione",
+    "back_to_level_select": "INDIETRO",
+    "island_clear": "Isola Completata!",
+    "refueling_msg": "Rifornimento in corso...",
+    "current_gold": "Monete attuali",
+    "fuel_cost": "Costo Carburante",
+    "remaining": "Rimanente",
+    "travel_to_island": "Viaggio verso Isola {island}",
+    "rod_broken_title": "Accidenti! Canna rotta!",
+    "boat_sunk_title": "Troppo peso! Barca affondata!",
+    "out_of_fuel_title": "Bloccato! Senza carburante!",
+    "island_reached": "Isola {island} Raggiunta",
+    "new_record": "NUOVO RECORD!",
+    "total_score": "PUNTEGGIO TOTALE",
+    "base_score": "Punteggio Base",
+    "depth_bonus": "Bonus Profondità",
+    "king_bounty": "Taglia Reale",
+    "vault_earnings": "Guadagni Caveau",
+    "menu": "MENU",
+    "retry": "RIPROVA",
+    "play_tutorial": "GIOCA TUTORIAL",
+    "play_game": "GIOCA",
+    "levels_title": "LIVELLI",
+    "admin_mode_msg": "Selezione modalità Admin",
+    "unlocked_up_to": "Sbloccato fino a L{level}",
+    "admin_mode": "Modalità Admin",
+    "select_level": "Scegli Livello",
+    "reset_confirm": "Sei sicuro? Tutti i progressi verranno azzerati!",
+    "reset_progress": "Azzera Progressi",
+    "restore_purchases": "Ripristina acquisti",
+    "restore_purchases_success_title": "Acquisti ripristinati",
+    "restore_purchases_success_msg": "I tuoi acquisti premium disponibili sono stati ripristinati con successo.",
+    "restore_purchases_empty_title": "Nessun acquisto trovato",
+    "restore_purchases_empty_msg": "Nessun acquisto attivo da ripristinare è stato trovato per questo ID Apple.",
+    "restore_purchases_failed_title": "Ripristino non riuscito",
+    "logo_text": "L'Eco del Mare",
+    "shop": {
+      "pass_pouch": "Sacchetto Pass Base",
+      "pass_sack": "Sacco Pass Popolare",
+      "pass_chest": "Baule Pass Capitano",
+      "doubloon_pouch": "Sacchetto Dubloni",
+      "doubloon_sack": "Sacco Dubloni Esperto",
+      "doubloon_chest": "Baule Dubloni Capitano",
+      "doubloon_hoard": "Tesoro di Poseidone",
+      "welcome_gift": "Regalo di Benvenuto!",
+      "level_2_reached": "Hai raggiunto il Livello 2!",
+      "claim_gift": "RISCATTA REGALO",
+      "claim_now": "ORA"
+    },
+    "daily_rewards": {
+      "day": "GIORNO {day}",
+      "title": "Ricompensa accesso giornaliero",
+      "close_aria": "Chiudi ricompensa giornaliera",
+      "locked_badge": "Bloccato",
+      "preview_label": "Anteprima ricompensa",
+      "claimed_label": "Ricompensa riscossa",
+      "available_label": "Ricompensa disponibile",
+      "locked_message": "Si sblocca al giorno {day}. Puoi vederla ora, ma resterà bloccata finché la tua serie non raggiunge quel giorno.",
+      "claimed_message": "La ricompensa del giorno {day} è già stata ottenuta nella tua serie.",
+      "today_message": "Oggi puoi riscattare il giorno {day} e continuare la serie.",
+      "calendar": "Calendario ricompense",
+      "tap_to_preview": "Tocca un giorno per l'anteprima",
+      "claim": "RISCATTA RICOMPENSA →",
+      "claim_day": "RISCATTA GIORNO {day} →",
+      "claimed_button": "RICOMPENSA RISCOSSA",
+      "claim_hint": "Il pulsante riscatta comunque la ricompensa di oggi: giorno {day}.",
+      "booster_label": "{amount}x {booster}",
+      "pass_card_label": "{amount}x Pass",
+      "ad_free_label": "{hours}h senza pubblicità",
+      "gold_doubloons": "Dobloni d'oro",
+      "precision_booster": "Booster precisione",
+      "wide_catch_booster": "Booster cattura ampia",
+      "blast_booster": "Booster esplosivo",
+      "stability_booster": "Booster stabilità",
+      "pass_card_detail": "Gettone continua istantaneo",
+      "ad_free_detail": "Accesso premium al porto",
+      "boat_unlock_detail": "Ricompensa sblocco barca",
+      "bundle_detail": "Pacchetto da {count} ricompense"
+    },
+    "boosters": {
+      "out_of": "Finito {booster}?",
+      "mega_pack": "Mega Pack",
+      "epic_pack": "Epic Pack",
+      "all_boosters": "{amount}x TUTTI i Booster",
+      "single_booster": "{amount}x {booster}",
+      "how_it_works": "Come funziona",
+      "tips": "Consigli",
+      "harpoon": {
+        "phrase": "Fiocina le prede ostinate senza sforzo!",
+        "summary": "Lancia un arpione dritto per catturare un bersaglio istantaneamente.",
+        "usage": [
+          "Tocca per lanciare; trafigge tutto e cattura il primo bersaglio.",
+          "Ideale per pesci preziosi o passaggi stretti.",
+          "Le catture con arpione non contano nel peso della stiva durante il boost."
+        ],
+        "tips": [
+          "Usa quando il bersaglio è allineato con la barca.",
+          "Perfetto per i momenti critici quando il tempo stringe."
+        ]
+      },
+      "net": {
+        "phrase": "Raccogli tutto sul tuo cammino!",
+        "summary": "Lancia un'ampia rete che raccoglie i pesci nei paraggi.",
+        "usage": [
+          "Tocca per dispiegare; tutto nel cerchio viene raccolto.",
+          "Perfetto per banchi densi.",
+          "Le catture con rete non contano nel peso della stiva durante il boost."
+        ],
+        "tips": [
+          "Aspetta un gruppo prima di lanciare.",
+          "Usa i momenti di calma per i grandi gruppi."
+        ]
+      },
+      "tnt": {
+        "phrase": "Pulisci il fondale con un'esplosione!",
+        "summary": "Fa esplodere un'area 3x3 per liberare gli ostacoli.",
+        "usage": [
+          "Tocca per piazzare; l'esplosione pulisce tutto istantaneamente.",
+          "Ideale per zone con molti ostacoli.",
+          "Gli oggetti raccolti con TNT non contano nel peso durante il boost."
+        ],
+        "tips": [
+          "Lancialo dove gli ostacoli sono più densi.",
+          "Usalo per aprire percorsi quando sei bloccato."
+        ]
+      },
+      "anchor": {
+        "phrase": "Congela il tempo!",
+        "summary": "Ferma brevemente il tempo per raccogliere in sicurezza.",
+        "usage": [
+          "Tocca per attivare; il tempo scorre più lentamente.",
+          "Ideale per catture precise ed evitare pericoli.",
+          "Gli oggetti raccolti con l'ancora non contano nel peso durante il boost."
+        ],
+        "tips": [
+          "Attivalo appena prima di un lancio rischioso.",
+          "Usalo per stabilizzare quando gli ami sono pochi."
+        ]
+      }
+    },
+    "premium_store": {
+      "title": "Negozio Premium",
+      "subtitle": "Ricarica il tuo portafoglio del porto, fai scorta di booster e prendi pacchetti premium da un solo posto.",
+      "tab_bundles": "PACCHETTI",
+      "tab_gold": "ORO",
+      "tab_pass_cards": "PASS",
+      "tab_boosters": "BOOSTER",
+      "bundle_detail_badge": "PACCHETTO PREMIUM",
+      "bundle_contents_title": "Contenuto del pacchetto",
+      "buy_bundle_btn": "Acquista per {price}",
+      "bundle_subtitle_starter": "15.000 oro, 5 Pass Card e x10 di ogni booster.",
+      "bundle_subtitle_voyage": "50.000 oro, 20 Pass Card e x30 di ogni booster.",
+      "bundle_subtitle_fleet": "150.000 oro, 50 Pass Card, x50 di tutti i booster e The Corsair.",
+      "bundle_line_starter_gold": "15.000 dobloni d'oro",
+      "bundle_line_starter_pass": "5 Pass Card",
+      "bundle_line_starter_boosters": "10 di ogni booster",
+      "bundle_line_voyage_gold": "50.000 dobloni d'oro",
+      "bundle_line_voyage_pass": "20 Pass Card",
+      "bundle_line_voyage_boosters": "30 di ogni booster",
+      "bundle_line_fleet_gold": "150.000 dobloni d'oro",
+      "bundle_line_fleet_pass": "50 Pass Card",
+      "bundle_line_fleet_boosters": "50 di ogni booster",
+      "bundle_line_fleet_boat": "Sblocco immediato: The Corsair",
+      "gold_added_title": "Oro aggiunto",
+      "gold_added_msg": "{amount} dobloni sono stati aggiunti al tuo portafoglio del porto per {price}.",
+      "pass_added_title": "Pass Card consegnate",
+      "pass_added_msg": "{amount} Pass Card sono state aggiunte al tuo portafoglio del porto per {price}.",
+      "ad_free_title": "Premium attivato",
+      "ad_free_msg": "L'accesso Premium è ora attivo per {plan}. I salvataggi Premium si rinnovano all'inizio di una nuova run.",
+      "booster_added_title": "Scorta booster aggiornata",
+      "booster_added_msg": "{label} è stato aggiunto alla tua scorta.",
+      "bundle_claimed_title": "Pacchetto riscattato",
+      "starter_bundle_msg": "Sailor's Starter Kit ha consegnato 15.000 dobloni, 5 Pass Card e 10 di ogni booster.",
+      "voyage_bundle_msg": "Captain's Voyage Pack ha consegnato 50.000 dobloni, 20 Pass Card e 30 di ogni booster.",
+      "compensation_title": "Corsair già posseduto",
+      "compensation_msg": "The Corsair era già sbloccato, quindi il forziere della flotta ha concesso 50.000 dobloni extra.",
+      "fleet_unlock_title": "Forziere della flotta consegnato",
+      "fleet_unlock_msg": "Admiral's Fleet Chest ha consegnato {amount} dobloni, 50 Pass Card, 50 di ogni booster e ha sbloccato The Corsair.",
+      "not_enough_gold_title": "Dobloni insufficienti",
+      "not_enough_gold_msg": "Ti servono {cost} dobloni per comprare questo booster.",
+      "ad_free_badge": "VANTAGGIO PREMIUM",
+      "ad_free_info_title": "Pass porto senza pubblicità",
+      "ad_free_info_subtitle": "I salvataggi Premium si rinnovano all'inizio di ogni nuova run.",
+      "ad_free_feature_no_ads_title": "Gioco senza pubblicità",
+      "ad_free_feature_no_ads_desc": "Goditi il gioco senza annunci interstiziali che interrompono il tuo viaggio.",
+      "ad_free_feature_global_title": "1 ripristino completo per run",
+      "ad_free_feature_global_desc": "Una volta per run, ripristina completamente sia la stiva sia tutta la capacità degli ami dopo un game over per canna o stiva.",
+      "ad_free_feature_scenario_title": "1 ripristino dello scenario",
+      "ad_free_feature_scenario_desc": "Una volta per run, ripristina completamente la condizione che ha causato il game over: tutti gli ami oppure tutto lo spazio della stiva.",
+      "ad_free_feature_quick_title": "3 salvataggi istantanei per tipo",
+      "ad_free_feature_quick_desc": "Ogni run include 3 salvataggi per la canna e 3 per la stiva che danno la normale ricompensa pubblicitaria senza guardare un annuncio.",
+      "ad_free_feature_fallback_title": "Le pubblicità tornano dopo",
+      "ad_free_feature_fallback_desc": "Se esaurisci tutti i salvataggi premium nella stessa run, tornerà il popup normale della pubblicità.",
+      "ad_free_owned": "Premium è già attivo su questo profilo.",
+      "ad_free_unlock": "Sblocca per $4.99",
+      "ad_free_unlock_monthly": "Mensile a {price}",
+      "ad_free_unlock_yearly": "Annuale a {price}",
+      "ad_free_active_label": "ACTIVE",
+      "bundle_subtitle_fishermans_start": "400 GD, 2 Pass Card e x1 di ogni Booster.",
+      "bundle_subtitle_sailors_voyage_pack": "1.600 GD, 3 Pass Card e x2 di ogni Booster.",
+      "bundle_subtitle_captains_fleet_chest": "3.500 GD, 6 Pass Card e x4 di ogni Booster.",
+      "bundle_subtitle_admirals_legend_bundle": "8.500 GD, 12 Pass Card, x8 di tutti i Booster e The Trawler.",
+      "bundle_line_fishermans_start_gold": "400 Dobloni d'Oro",
+      "bundle_line_fishermans_start_pass": "2 Pass Card",
+      "bundle_line_fishermans_start_boosters": "1 di ogni Booster",
+      "bundle_line_sailors_voyage_pack_gold": "1.600 Dobloni d'Oro",
+      "bundle_line_sailors_voyage_pack_pass": "3 Pass Card",
+      "bundle_line_sailors_voyage_pack_boosters": "2 di ogni Booster",
+      "bundle_line_captains_fleet_chest_gold": "3.500 Dobloni d'Oro",
+      "bundle_line_captains_fleet_chest_pass": "6 Pass Card",
+      "bundle_line_captains_fleet_chest_boosters": "4 di ogni Booster",
+      "bundle_line_admirals_legend_bundle_gold": "8.500 Dobloni d'Oro",
+      "bundle_line_admirals_legend_bundle_pass": "12 Pass Card",
+      "bundle_line_admirals_legend_bundle_boosters": "8 di ogni Booster",
+      "bundle_line_admirals_legend_bundle_boat": "Sblocco immediato: The Trawler",
+      "bundle_claimed_fishermans_start": "Partenza del pescatore ha consegnato 400 dobloni, 2 Pass Card e 1 di ogni Booster.",
+      "bundle_claimed_sailors_voyage_pack": "Il Pacchetto di viaggio del marinaio ha consegnato 1.600 dobloni, 3 Pass Card e 2 di ogni Booster.",
+      "bundle_claimed_captains_fleet_chest": "Lo Scrigno della flotta del capitano ha consegnato 3.500 dobloni, 6 Pass Card e 4 di ogni Booster.",
+      "bundle_claimed_admirals_legend_owned": "{boat} era gia sbloccato, quindi il Bundle leggendario dell'ammiraglio ha consegnato {amount} dobloni, inclusa la compensazione bonus.",
+      "bundle_claimed_admirals_legend_new": "Il Bundle leggendario dell'ammiraglio ha consegnato {amount} dobloni, 12 Pass Card, 8 di ogni Booster e ha sbloccato {boat}.",
+      "legend_comp_applied": "Compensazione leggendaria applicata",
+      "legend_bundle_opened": "Bundle leggendario aperto",
+      "gold_shop_title": "Negozio di dobloni",
+      "gold_shop_subtitle": "Spendi i Dobloni d'Oro in booster, carburante, riparazioni e altro.",
+      "coin_shop_title": "Negozio di monete",
+      "coin_shop_subtitle": "Ottieni monete per carburante, riparazioni e per continuare la corsa attuale.",
+      "gold_unit_label": "Dobloni d'Oro",
+      "pass_cards_unit": "Pass Card",
+      "pass_shop_title": "Pass esauriti",
+      "pass_shop_subtitle": "Ottieni una Pass Card per tenere il pescato e continuare a pescare.",
+      "pass_shop_decline": "No grazie, mi arrendo",
+      "gold_pack_castaway_title": "Borsa del naufrago",
+      "gold_pack_castaway_subtitle": "Piccola riserva iniziale di dobloni.",
+      "gold_pack_sailor_title": "Sacco del marinaio",
+      "gold_pack_sailor_subtitle": "Riserva equilibrata con un piccolo bonus.",
+      "gold_pack_captain_title": "Scrigno del capitano",
+      "gold_pack_captain_subtitle": "La migliore ricarica intermedia per i giocatori attivi.",
+      "gold_pack_admiral_title": "Tesoro dell'ammiraglio",
+      "gold_pack_admiral_subtitle": "Grande riserva per avanzare seriamente nel garage.",
+      "gold_pack_poseidon_title": "Caveau di Poseidone",
+      "gold_pack_poseidon_subtitle": "Grande caveau di dobloni con valore piu alto.",
+      "gold_pack_legend_title": "Tesoro della leggenda",
+      "gold_pack_legend_subtitle": "Il miglior valore di dobloni sul lungo periodo.",
+      "pass_pack_sailor_title": "Pass del marinaio",
+      "pass_pack_sailor_subtitle": "Una continuazione di emergenza.",
+      "pass_pack_voyager_title": "Bundle del viaggiatore",
+      "pass_pack_voyager_subtitle": "Riserva utile per le corse piu lunghe.",
+      "pass_pack_captain_title": "Caveau del capitano",
+      "pass_pack_captain_subtitle": "Scorta pesante per i viaggi profondi.",
+      "bundle_title_fishermans_start": "Partenza del pescatore",
+      "bundle_title_sailors_voyage_pack": "Pacchetto di viaggio del marinaio",
+      "bundle_title_captains_fleet_chest": "Scrigno della flotta del capitano",
+      "bundle_title_admirals_legend_bundle": "Bundle leggendario dell'ammiraglio"
+    },
+    "continue_journey_title": "Continua il viaggio",
+    "watch_ad_continue": "Guarda annuncio",
+    "continue_offer_rod_broken": "Guarda un annuncio per ottenere 1 amo extra e continuare il viaggio.",
+    "continue_offer_storage_full": "Guarda un annuncio per rimuovere l’ultima cattura dalla stiva e continuare il viaggio.",
+    "ad_free_owned_badge": "SALVATAGGIO SENZA PUBBLICITÀ",
+    "ad_free_continue_title": "Scegli il tuo salvataggio premium",
+    "ad_free_continue_subtitle": "Possiedi la modalità senza pubblicità, quindi questa run ha ancora opzioni premium prima del ritorno del popup normale.",
+    "ad_free_full_refresh_title": "Ripristino completo della run",
+    "ad_free_full_refresh_desc": "Ripristina tutta la capacità degli ami e svuota completamente la stiva con un solo salvataggio premium.",
+    "ad_free_scenario_refresh_title_rod": "Ripristino completo degli ami",
+    "ad_free_scenario_refresh_title_storage": "Ripristino completo della stiva",
+    "ad_free_scenario_refresh_desc_rod": "Riempie tutti i tentativi di amo di questa run e ti rimanda subito in mare.",
+    "ad_free_scenario_refresh_desc_storage": "Svuota completamente la stiva così la barca può ripartire immediatamente.",
+    "ad_free_quick_save_title_rod": "Salvataggio istantaneo degli ami",
+    "ad_free_quick_save_title_storage": "Salvataggio istantaneo della stiva",
+    "ad_free_quick_save_desc_rod": "Ottieni subito la normale ricompensa di continuazione e ricevi 1 amo extra senza guardare un annuncio.",
+    "ad_free_quick_save_desc_storage": "Ottieni subito la normale ricompensa di continuazione e rimuovi solo l'ultima cattura senza guardare un annuncio.",
+    "ad_free_one_time": "1x RUN",
+    "ad_free_uses_left": "{count} RIMASTI",
+    "rescue_right_exhausted_title": "Rescue Limit Reached",
+    "rescue_right_exhausted_msg": "This run's rescue ad right is exhausted."
+  },
+  "garage": {
+    "current_stats": "Statistiche Attuali",
+    "storage": "Stiva",
+    "swing": "Oscillazione",
+    "depth": "Profondità",
+    "casts": "Lanci",
+    "coral": "Corallo",
+    "owned": "Posseduto",
+    "start_fishing": "INIZIA A PESCARE →",
+    "story_intro": "Quando {captain} porta {vehicle} fuori dal porto, perfino la marea sembra rallentare per osservare. Ogni uscita comincia come la prima riga di un racconto di mare.",
+    "story_hold": "Il ponte può reggere {storage} kg, e l'equipaggio conta su {casts} lanci sicuri prima che l'oceano chieda una breve pausa.",
+    "story_edge": "Con un'oscillazione di {swing}, un amo che scende al {depth}%, un ritorno a {returnSpeed} e una resistenza al corallo del {coral}%, {vehicle} attraversa i pericoli con eleganza. Al molo dicono che {captain} torni sempre con più di un semplice pescato.",
+    "story_close": "Chiudi",
+    "new_boat_badge": "NUOVA BARCA!"
+  },
+  "leaderboard": {
+    "loading": "Caricamento punteggi...",
+    "no_scores": "Nessun punteggio. Sii il primo!",
+    "island": "Isola"
+  },
+  "upgrades": {
+    "storage_capacity": "Capacità Stiva",
+    "swing_speed": "Velocità Oscillazione",
+    "cast_speed": "Velocità Lancio",
+    "return_speed": "Velocità Risalita",
+    "hook_depth": "Profondità Amo",
+    "cast_attempts": "Tentativi Lancio",
+    "coral_protection": "Protezione Corallo",
+    "kelp_duration": "Durata Alghe"
+  },
+  "vehicles": {
+    "t1": {
+      "name": "Il Dinghy",
+      "captain": "Bill Galleggiante",
+      "lore": "Quando Bill Galleggiante salì per la prima volta su Il Dinghy, quasi nessuno credette in lui. La barca era piccola e il mare sembrava infinito. Ma Bill sapeva che ogni grande avventura comincia su un ponte umile. La sua lenza conosce ancora soprattutto la superficie, e le profondità hanno ancora molte lezioni da insegnargli. A ogni lancio diventa più sicuro, e a ogni ritorno porta qualcosa in più al porto."
+    },
+    "t2": {
+      "name": "Lo Skiff Dipinto",
+      "captain": "Danny l'Audace",
+      "lore": "Danny ha dipinto da solo ogni colore acceso de Lo Skiff Dipinto, sopra tavole che hanno visto tempeste e graffi conquistati sotto il sole. Ora l'imbarcazione conosce il mare; la sua lenza entra in acqua con più sicurezza e osa spingersi un po' più a fondo. Per Danny, ogni uscita è migliore della precedente."
+    },
+    "t3": {
+      "name": "Lo Scafo in Fibra",
+      "captain": "Eddie l'Esperto",
+      "lore": "Eddie ha passato anni a remare su barche di legno prima di trovare Lo Scafo in Fibra. Leggero, resistente e mai in lotta con l'acqua. Ora pesca con due lenze, una che cerca il fondo e l'altra che aspetta l'occasione giusta. Non teme più di avvicinarsi alle barriere coralline; questo scafo sa resistere."
+    },
+    "t4": {
+      "name": "Il Cruiser a Motore",
+      "captain": "Capitan Ken",
+      "lore": "Capitan Ken resta saldo al timone mentre passa da un'isola all'altra. Il Cruiser a Motore non porta solo velocità, ma anche fiducia. Si spinge in acque più profonde e promette il ritorno anche controcorrente. Con due lanci robusti a disposizione, Ken rientra sempre mentre un'altra isola si profila già all'orizzonte."
+    },
+    "t5": {
+      "name": "Il Bolide dei Mari",
+      "captain": "Turbo Trev",
+      "lore": "A Trev non è mai piaciuto andare piano. Il Bolide dei Mari taglia non solo l'acqua, ma anche il tempo, e riduce la distanza tra le isole a un solo respiro. In tre lanci trova nel profondo ciò che cerca, e sulla via del ritorno persino le onde faticano a stargli dietro. Il corallo non lo graffia, la corrente non lo ferma, e Trev è spesso già lontano."
+    },
+    "t6": {
+      "name": "Il Peschereccio",
+      "captain": "Sam il Marinaio",
+      "lore": "Sam il Marinaio si alza presto, ma Il Peschereccio sembra sempre pronto prima di lui. Il suo ponte ampio ama i carichi pesanti, e il suo scafo robusto conosce il carattere delle onde. Parte con tre lanci, fa passare la lenza tra i coralli e perfino gli scheletri sembrano comportarsi onestamente al suo passaggio. In ogni porto si sa la stessa cosa: Sam non torna mai a mani vuote."
+    },
+    "t7": {
+      "name": "La Nave del Capitano",
+      "captain": "Capitan Theo",
+      "lore": "Capitan Theo scruta l'orizzonte con il suo cannocchiale e ha quattro lanci solidi per raggiungere ciò che vede. La Nave del Capitano scivola nelle acque profonde come un sovrano nel proprio regno; il suo amo tocca fondali che quasi nessuno ha visto, e il corallo si fa da parte al suo passaggio. Sul molo aspettano Theo perché porta storie dei segreti del mare, non solo del pescato."
+    },
+    "t8": {
+      "name": "La Nave da Ricerca",
+      "captain": "Professoressa Pippa",
+      "lore": "Pippa non legge le mappe, legge il mare stesso. La Nave da Ricerca è insieme laboratorio e plancia, e ci sono poche profondità che non conosca. Il suo radar arriva il doppio più lontano, e con quattro lanci a disposizione torna con molto più di quanto la superficie lasci intuire. Perfino il corallo sembra accorgersi del suo arrivo e spostarsi con delicatezza."
+    },
+    "t9": {
+      "name": "Il Corsaro",
+      "captain": "Cam il Nero",
+      "lore": "Cam il Nero vede con un solo occhio più di quanto molti capitani vedano con due. Il Corsaro naviga da solo; i relitti lo salutano e le maledizioni perdono coraggio vicino a lui. Con cinque lanci potenti si immerge dove nulla può restare nascosto a lungo, e nessuna scogliera osa fermarlo. Nei porti si sussurra che la rete di Cam il Nero non torni mai vuota, perché il mare gli deve ancora qualcosa."
+    },
+    "t10": {
+      "name": "La Leggenda",
+      "captain": "Il Pescatore Leggendario",
+      "lore": "Quando Il Pescatore Leggendario lascia il porto a bordo de La Leggenda, perfino la marea si ferma per un istante a guardare. Ogni viaggio comincia come la prima riga di un nuovo racconto di mare. Il suo ponte accoglie volentieri i carichi pesanti, e l'equipaggio si affida a cinque lanci sicuri prima che il ritmo dell'acqua cambi. Il suo amo raggiunge il fondale più profondo, il ritorno è più rapido del vento e il corallo si apre davanti a lui con rispetto. Sui moli si dice che Il Pescatore Leggendario e La Leggenda riportino sempre qualcosa di più del semplice pesce."
+    }
+  },
+  "regions": {
+    "r1": "Cala dell'Alba",
+    "r2": "Barriera del Crepuscolo",
+    "r3": "Atolli Sussurranti",
+    "r4": "Blu Abissale",
+    "r5": "Stretto della Tempesta",
+    "r6": "Profondità di Aurora",
+    "r7": "Luna Cremisi",
+    "r8": "Vortice del Caos",
+    "r9": "Santuario Dorato",
+    "r10": "Fine della Leggenda"
+  },
+  "levels": {
+    "1": "Corrente Inattesa",
+    "2": "Culla delle Alghe",
+    "3": "Mercato del Primo Raccolto",
+    "4": "Scoperta Zuccherata",
+    "5": "Prova del Vento",
+    "6": "Brivido del Forziere Dorato",
+    "7": "Discesa della Caduta Lunare",
+    "8": "Pressione degli Abissi",
+    "9": "Leggenda Dorata dell'Alba",
+    "10": "Grillo Arrugginito",
+    "11": "Richiamo della Lava",
+    "12": "Un Respiro Profondo",
+    "13": "Tempesta di Marea",
+    "14": "Dungeon di Corallo",
+    "15": "Sussurro delle Foglie",
+    "16": "Notte delle Ossa",
+    "17": "Risveglio del Vortice",
+    "18": "Ultimo Respiro dell'Oceano",
+    "19": "BOSS: Regina Crudele della Cala",
+    "20": "Shock di Corallo",
+    "21": "Trappola della Scogliera Gemella",
+    "22": "Inferno delle Correnti",
+    "23": "Rifugio Soleggiato",
+    "24": "Porta Cosmica",
+    "25": "Corridoio degli Scheletri",
+    "26": "Danza dei Vortici Gemelli",
+    "27": "Prova del Pescatore",
+    "28": "Riposo in Acque Calme",
+    "29": "BOSS: Risveglio del Corallo Dorato",
+    "30": "Primo Sguardo nell'Abisso",
+    "31": "Crollo della Stiva",
+    "32": "Trappola di Pioggia",
+    "33": "Breve Silenzio",
+    "34": "Richiamo del Re",
+    "35": "Profondità Nere",
+    "36": "Danza Notturna dei Funghi",
+    "37": "Notte del Cacciatore di Stelle",
+    "38": "Mossa Finale Inevitabile",
+    "39": "BOSS: Bestia dell'Abisso Blu",
+    "40": "Porte della Tempesta",
+    "41": "Tormento degli Scheletri Gemelli",
+    "42": "Punto di Rottura del Carico",
+    "43": "Rifugio nello Stretto",
+    "44": "Stagione dei Re Nascenti",
+    "45": "Passaggio nelle Acque Oscure",
+    "46": "Foresta di Funghi Tossici",
+    "47": "Diluvio Cosmico",
+    "48": "Prova della Tempesta",
+    "49": "BOSS: Signore delle Tempeste",
+    "50": "Lacrime dell'Aurora",
+    "51": "Caccia nel Buio",
+    "52": "Riposo Magico",
+    "53": "Incursione Reale",
+    "54": "Labirinto di Coralli",
+    "55": "Guerra delle Dimensioni",
+    "56": "Minaccia Silenziosa",
+    "57": "Tempesta di Luce",
+    "58": "Notte del Caos Reggente",
+    "59": "BOSS: Furia del Drago Aurora",
+    "60": "Verso la Fosforescenza Sanguinante",
+    "61": "Maledizione delle Acque Pesanti",
+    "62": "Maledizione della Corrente Lacerante",
+    "63": "Santuario Cremisi",
+    "64": "Maledizione del Punto Cieco",
+    "65": "Vendetta della Corrente Inversa",
+    "66": "Maledizione della Doppia Agonia",
+    "67": "Silenzio Insanguinato",
+    "68": "Prova della Privazione",
+    "69": "BOSS: Incubo della Luna Cremisi",
+    "70": "Porta Dimensionale",
+    "71": "Maledizione del Disastro a Catena",
+    "72": "Maledizione della Minaccia Invisibile",
+    "73": "Isola nel Caos",
+    "74": "Maledizione delle Sabbie del Tempo",
+    "75": "Maledizione del Mercato in Crollo",
+    "76": "Maledizione dell'Armata Scheletrica",
+    "77": "Ultimo Rifugio nel Maelstrom",
+    "78": "Ribellione Totale",
+    "79": "BOSS: Signore Oscuro del Caos",
+    "80": "Oscurità Dorata",
+    "81": "Flagello Gemello: Il Primo Sigillo",
+    "82": "Flagello Gemello: Il Secondo Risveglio",
+    "83": "Respiro del Campione",
+    "84": "Stretta Implacabile del Tempo",
+    "85": "Maledizione del Peso Invertito",
+    "86": "Vendetta dei Fuggitivi",
+    "87": "Calma Prima della Tana del Drago",
+    "88": "Giorno del Giudizio",
+    "89": "BOSS: Regno del Drago Dorato",
+    "90": "Alba del Viaggio Finale",
+    "91": "Maledizione della Bomba Ticchettante",
+    "92": "Peso della Materia Oscura",
+    "93": "Ultimo Respiro della Leggenda",
+    "94": "Primo Araldo dell'Apocalisse",
+    "95": "Discesa nell'Abisso",
+    "96": "Il Punto di Non Ritorno",
+    "97": "Silenzio Urlante",
+    "98": "Un Solo Proiettile",
+    "99": "BOSS: Cuore dell'Oceano",
+    "100": "BOSS FINALE: Signore delle Leggende"
+  },
+  "tutorial": {
+    "storage": "Controlla la Stiva! Se la barca diventa troppo pesante, affonda.",
+    "tnt": "Trascina la TNT per liberare l'area!",
+    "net": "Tocca per lanciare la rete!",
+    "harpoon": "Mira con l'arpione per i pesci veloci!",
+    "anchor": "Tocca il mare per gettare l'ancora!",
+    "garage_rod": "Una canna più forte cattura pesci più grandi!\nTocca qui per migliorarla.",
+    "garage_storage": "Finito lo spazio?\nTocca qui per ingrandire la stiva.",
+    "garage_next_boat": "Guadagnato abbastanza per una barca migliore!\nTocca la freccia.",
+    "garage_buy_boat": "È la {boat}!\nTocca per acquistarla e avere statistiche migliori.",
+    "anchor_intro": "Sopraffatto? Tocca l'Ancora per rallentare il tempo!",
+    "time_slowed": "TEMPO RALLENTATO!",
+    "time_restored": "TEMPO RIPRISTINATO!",
+    "l2_hook": "Questa è la resistenza dell'amo. Se colpisci troppi ostacoli duri, si romperà.",
+    "l2_final": "Tutto pronto, Capitano! Tocca ovunque per lanciare la lenza e pescare.",
+    "tnt_drag": "Tieni premuto e trascina sulle conchiglie per prenderle entrambe!",
+    "net_tap": "Tocca ovunque nel mare per prenderli tutti insieme.",
+    "harpoon_aim": "Tieni premuto, mira la traiettoria e rilascia per colpire.",
+    "anchor_tap": "Tocca il mare per calare l'ancora.",
+    "gift_title": "Regalo del tutorial!",
+    "gift_msg": "Ecco un Pass gratuito per mostrarti come funziona!",
+    "market_sell": "Ottima pesca! Tocca qui per vendere i pesci e guadagnare monete.",
+    "market_fuel": "Ti serve carburante per continuare. Tocca qui per fare il pieno.",
+    "market_pass": "Niente monete? Puoi usare un Pass per fare il pieno gratis!",
+    "market_continue": "Tutto pronto! Tocca qui per partire per la prossima avventura."
+  },
+  "region_intros": {
+    "r1": {
+      "title": "Cala dell'Alba",
+      "story": "Qui ogni marinaio respira per la prima volta. Sotto la sua superficie calma, dei relitti attendono i novizi. Quando l'alba illumina le acque basse, chi sogna di diventare leggenda prende il mare."
+    },
+    "r2": {
+      "title": "Barriera del Crepuscolo",
+      "story": "I coralli lucenti illuminano le acque scure. Benvenuto nella misteriosa Barriera del Crepuscolo. Sussurri di antichi abitanti echeggiano tra le maree. Equipaggiati e affronta le ombre del labirinto (Livelli 11-20)."
+    },
+    "r3": {
+      "title": "Atolli Sussurranti",
+      "story": "Magnifici ma spietati. Immensi labirinti di corallo nascondono tesori e creature affamate. Solo chi ha istinti acuti avanza."
+    },
+    "r4": {
+      "title": "Blu Abissale",
+      "story": "Qui la luce svanisce. Le onde lasciano il posto a vortici silenziosi e mortali. Solo chi sfida l'oscurità trova i segreti di questo inferno blu."
+    },
+    "r5": {
+      "title": "Stretto della Tempesta",
+      "story": "Il cielo è eternamente nero, il mare eternamente furioso. Onde giganti schiacciano le navi. Sopravvivere qui non è fortuna, ma una vittoria contro la natura."
+    },
+    "r6": {
+      "title": "Profondità di Aurora",
+      "story": "Un regno mistico, illuminato da luci come al cielo del Nord. Le correnti seguono antichi incantesimi. Guarda il bagliore, ti guida."
+    },
+    "r7": {
+      "title": "Luna Cremisi",
+      "story": "Un rosso sinistro bagna il paesaggio. Spiriti e bestie si aggirano qui. Solo chi è sopravvissuto a innumerevoli battaglie resiste alla corruzione (Livelli 61-70)."
+    },
+    "r8": {
+      "title": "Vortice del Caos",
+      "story": "Tempo e direzione affondano qui. Correnti senza fine trascinano le navi in una spirale. Quando le bussole impazziscono, devi dominare la tua stessa mente."
+    },
+    "r9": {
+      "title": "Santuario Dorato",
+      "story": "L'ultima prova per chi scrive la storia. Ogni miglio è un combattimento. Chi ci riesce non è più un marinaio, ma una leggenda."
+    },
+    "r10": {
+      "title": "Fine della Leggenda",
+      "story": "La terra trema, il cielo si spezza. Sei davanti all'ultima battaglia. Dei sono caduti qui. Le tue capacità devono essere perfette per la fine (Livelli 91-100)."
+    }
+  },
+  "entities": {
+    "bubble": {
+      "name": "Pesce Bolla",
+      "story": "Galleggiano come lanterne in superficie. I marinai dicono che segnano acque sicure. Formano costellazioni specchiate nel mare.",
+      "effect": "Nessun effetto speciale. Una cattura leggera e di basso valore."
+    },
+    "sakura": {
+      "name": "Pesce Sakura",
+      "story": "Fioriscono in primavera nelle acque basse. La loro scia porta a passaggi sicuri. Un portafortuna per ogni viaggio.",
+      "effect": "Nessun effetto speciale. Leggera, veloce e di solito nelle acque basse."
+    },
+    "zap": {
+      "name": "Pesce Zap",
+      "story": "Nati nei temporali, portano il tuono in sé. Un solo colpo può cambiare tutta la pesca del giorno.",
+      "effect": "Dà la scossa alla barca per 3s; gli altri pesci scappano più facilmente."
+    },
+    "candy": {
+      "name": "Pesce Candy",
+      "story": "Si radunano nelle correnti calde. Il loro gusto dovrebbe alleggerire il cuore e la stiva.",
+      "effect": "Fino a 3 accumuli. Ogni cattura riduce di 1 kg il peso di tutto ciò che è in stiva."
+    },
+    "moon": {
+      "name": "Pesce Luna",
+      "story": "Brillano nelle notti serene. Ascoltano maree che solo loro sentono. Custodiscono sentieri segreti.",
+      "effect": "Rallenta tutti gli altri pesci del 40% per 10s."
+    },
+    "lava": {
+      "name": "Pesce Lava",
+      "story": "Nuotano presso i soffioni bollenti. Sono come brace viva delle fosse più profonde.",
+      "effect": "Applica bruciatura: +1 kg al secondo per 5 s, oppure 3 s con Barca Lv. 3+."
+    },
+    "tide": {
+      "name": "Pesce Marea",
+      "story": "Sfrecciano come siluri al bordo delle tempeste. Un falso movimento e spariscono nella spuma.",
+      "effect": "Causa un breve tremolio del peso e ha il 20% di probabilità di far cadere un oggetto casuale dalla stiva."
+    },
+    "leaf": {
+      "name": "Pesce Foglia",
+      "story": "Leggeri come alghe, spariscono al pericolo. Garantiscono prosperità per tutto il viaggio.",
+      "effect": "Aumenta il valore dei pesci del 10% per cattura, fino a 3 accumuli (+30%)."
+    },
+    "crystal": {
+      "name": "Pesce Cristallo",
+      "story": "Crescono nelle grotte minerali. Il loro corpo rifrange la luce in colori strani. Bellezza e rischio insieme.",
+      "effect": "Valore fluttuante alla cattura: +50, 0 o -30 monete."
+    },
+    "galaxy": {
+      "name": "Pesce Galassia",
+      "story": "Nuotano tra correnti e stelle. Lasciano una nebbia viola. Chi li trova viene ricompensato.",
+      "effect": "30% di probabilità: +100 monete della run. 30% di probabilità: -10% al costo attuale del carburante. Altrimenti nessun bonus."
+    },
+    "mushroom": {
+      "name": "Pesce Fungo",
+      "story": "Fluttuano tra le spore scintillanti. La loro magia raddoppia il valore di un tesoro già posseduto.",
+      "effect": "Raddoppia il valore di un oggetto casuale già presente in stiva."
+    },
+    "king": {
+      "name": "Pesce Re",
+      "story": "Una leggenda vivente. Il mare tace quando passa. Catturarlo è come un'incoronazione.",
+      "effect": "Aumenta i guadagni di valore del 20% e manda nel panico i pesci più piccoli."
+    },
+    "coral": {
+      "name": "Barriera Corallina",
+      "story": "Custodi silenziosi del fondale. Gli ami tornano spesso rotti. Sono confini sacri.",
+      "effect": "Rompe un amo al contatto."
+    },
+    "sea_kelp": {
+      "name": "Alghe",
+      "story": "Come nastri morbidi, ma possono trattenere una lenza con forza. Lasciale perdere.",
+      "effect": "Impiglia la lenza, costringe al recupero, rompe un tentativo di amo normale e azzera la combo."
+    },
+    "sea_kelp_horizontal": {
+      "name": "Alghe Galleggianti",
+      "story": "Si nascondono nel fango. Possono tirare la lenza di lato senza preavviso.",
+      "effect": "Impiglia la lenza, costringe al recupero, rompe un tentativo di amo normale e azzera la combo."
+    },
+    "sea_rock": {
+      "name": "Roccia Marina",
+      "story": "Vecchie ossa della costa. Fanno rimbalzare la lenza immediatamente.",
+      "effect": "Colpisce duramente la lenza, costringe al recupero, rompe un tentativo di amo normale e azzera la combo."
+    },
+    "sea_rock_large": {
+      "name": "Roccia Grande",
+      "story": "Mura sott'acqua. Dividono le correnti e fermano ogni lancio.",
+      "effect": "Agisce come un brutale muro di roccia: costringe al recupero, rompe un tentativo di amo normale e azzera la combo."
+    },
+    "gold_doubloon": {
+      "name": "Dublone d'Oro",
+      "story": "Fluttuano come stelle cadute dai relitti. Attraggono i cupidi nel pericolo.",
+      "effect": "Cattura pesante con valore che scala col livello. Il suo valore sale da 25 a 240."
+    },
+    "whirlpool": {
+      "name": "Vortice",
+      "story": "Ferite nell'oceano. Sopravvivi e il mare conoscerà il tuo nome.",
+      "effect": "Intrappola l'amo per 3 giri, poi può scagliarlo fuori, forzare il recupero con -3 s o liberarlo."
+    },
+    "sunken_boat": {
+      "name": "Relitto",
+      "story": "Tombe di antichi viaggi. Ogni relitto è un avvertimento della storia.",
+      "effect": "Aggiunge un relitto pesante e poi tira un bonus: pesci piccoli, monete bonus, Tide/Candy, Moon/Lava o un esito negativo da -10 monete."
+    },
+    "shark_skeleton": {
+      "name": "Scheletro di Squalo",
+      "story": "Reliquie decomposte delle profondità. Pescare ossa porta solo rimpianto.",
+      "effect": "Fa perdere 10 monete al contatto, manda i pesci nel panico e rompe un amo normale."
+    },
+    "env_bubbles": {
+      "name": "Bolle",
+      "story": "Salgono dai soffioni. Danno all'equipaggiamento una strana spinta idrostatica.",
+      "effect": "Aumenta la velocità dell'amo per 5 s e rimuove fino a 2 kg dal peso attualmente in stiva."
+    },
+    "anchor": {
+      "name": "Ancora Arrugginita",
+      "story": "Le ancore arrugginite restano mezze sepolte sul fondale, dove navi dimenticate cercavano un tempo di resistere. Non sono la stessa cosa del booster Anchor. Laggiù sono solo peso morto che impiglia la lenza e ruba secondi preziosi alla corsa.",
+      "effect": "Blocca la lenza per 2 s e toglie 2 s al timer al contatto."
+    },
+    "shell": {
+      "name": "Conchiglia",
+      "story": "Si nascondono nella sabbia. Ognuna racconta una storia diversa delle maree.",
+      "effect": "Dà subito +20 monete della run e ha anche il 25% di probabilità di concedere Bubble o Sakura Fish."
+    }
+  },
+  "curses": {
+    "none": {
+      "title": "Nessuna Maledizione",
+      "story": "Il mare è calmo. Una buona giornata per pescare."
+    },
+    "heavy_waters": {
+      "title": "Acque Pesanti",
+      "story": "L'acqua diventa densa come melassa. Tutto è più pesante, la stiva si riempie prima."
+    },
+    "fast_current": {
+      "title": "Corrente Rapida",
+      "story": "I pesci sfrecciano. Solo reazioni rapide portano al successo qui."
+    },
+    "blind_spot": {
+      "title": "Angolo Cieco",
+      "story": "La nebbia fredda inghiotte la vista. Fidati dei tuoi istinti più che degli occhi."
+    },
+    "reverse_current": {
+      "title": "Corrente Inversa",
+      "story": "La corrente gira. I pesci fuggono verso il largo. Un labirinto di porte."
+    },
+    "double_damage": {
+      "title": "Doppio Danno",
+      "story": "Ogni errore fa male il doppio. La precisione è la tua unica protezione."
+    },
+    "economic_crisis": {
+      "title": "Crisi Economica",
+      "story": "I mercati si seccano. Solo chi fa massa guadagna ancora qui."
+    },
+    "countdown": {
+      "title": "Conto alla Rovescia",
+      "story": "La stiva si restringe ogni 10 secondi. Sbrigati prima che tutto sparisca."
+    },
+    "skeleton_army": {
+      "title": "Armata Scheletrica",
+      "story": "Ossa salgono e rodono la tua pesca. Tieni le distanze!"
+    },
+    "fish_escape": {
+      "title": "Fuga di Pesci",
+      "story": "I pesci sono timidi e scivolano via all'ultimo momento. La pazienza è la chiave."
+    },
+    "time_bomb": {
+      "title": "Bomba a Orologeria",
+      "story": "Il tuo carico sparisce ogni 8 secondi. Pesca in fretta prima che sia tardi."
+    },
+    "dark_matter": {
+      "title": "Materia Oscura",
+      "story": "Il mare è in ombra. Ogni lancio comporta il rischio di un arresto brusco."
+    },
+    "chain_reaction": {
+      "title": "Reazione a Catena",
+      "story": "Un pesce ne tira altri con sé. Scegli il tuo bersaglio con saggezza."
+    },
+    "invisible_fish": {
+      "title": "Pesci Invisibili",
+      "story": "Senti i guizzi, ma non li vedi. Un test di ritmo e nervi."
+    },
+    "reverse_market": {
+      "title": "Mercato Inverso",
+      "story": "I prezzi salgono, i guadagni calano. Solo i coraggiosi fanno Dubloni qui."
+    },
+    "random_loop": {
+      "title": "Loop Casuale",
+      "story": "L'amo oscilla in modo imprevedibile. La flessibilità batte l'abitudine qui."
+    },
+    "reverse_weight": {
+      "title": "Peso Inverso",
+      "story": "La bilancia mente. Fidati della tua memoria, non dell'indicatore."
+    },
+    "random_curse": {
+      "title": "Maledizione Casuale",
+      "story": "Ogni 15 secondi il pericolo cambia. Adattati più in fretta della marea."
+    },
+    "combo_1": {
+      "title": "Combo I: Pesante & Rapido",
+      "story": "Acque dense e pesci veloci. Forza e tempo richiesti."
+    },
+    "combo_2": {
+      "title": "Combo II: Crisi & Pericolo",
+      "story": "Meno guadagno, più danno. Solo marinai prudenti riescono qui."
+    },
+    "combo_3": {
+      "title": "Combo III: Il Trio",
+      "story": "Pesci pesanti, rapidi e senza valore. Sopravvivi e diventa leggenda."
+    },
+    "final_1": {
+      "title": "Finale I: Fantasmi & Ossa",
+      "story": "Prede invisibili e scheletri. Ogni lancio è una scommessa."
+    },
+    "final_2": {
+      "title": "Finale II: Corsa contro il Tempo",
+      "story": "Il tempo vola, la stiva si restringe, i pesci sfrecciano. Fidati dell'istinto."
+    },
+    "final_3": {
+      "title": "Finale III: L'ultimo Resistente",
+      "story": "Il mercato è contro di te, i pesci fuggono. Mostra la tua perseveranza."
+    },
+    "one_chance": {
+      "title": "Una Chance",
+      "story": "Un solo lancio decide tutto. Scegli il tuo momento con saggezza."
+    },
+    "card": {
+      "label": "Livello Maledetto",
+      "start": "Inizia Livello"
+    }
+  },
+  "achievements": {
+    "ui": {
+      "title": "Obiettivi",
+      "summary": "{unlocked} / {total} completati",
+      "secret_locked_hint": "Sblocca questo obiettivo per vedere i dettagli.",
+      "unlocked": "Sbloccato",
+      "in_progress": "In corso",
+      "progress": "Progresso",
+      "status": "Stato",
+      "status_unlocked": "Obiettivo sbloccato",
+      "status_locked": "Non ancora sbloccato",
+      "unlocked_on": "Sbloccato il"
+    },
+    "categories": {
+      "fish": "Pesci",
+      "boat": "Barche",
+      "upgrade": "Migliorie",
+      "level": "Livelli",
+      "combo": "Combo",
+      "booster": "Booster",
+      "curse": "Maledizioni",
+      "score": "Punteggio",
+      "secret": "Segreto"
+    },
+    "items": {
+      "first_catch": {
+        "title": "Prima cattura",
+        "description": "Cattura il tuo primo pesce."
+      },
+      "bubble_5": {
+        "title": "Cacciatore di Bubble Fish",
+        "description": "Cattura 5 Bubble Fish."
+      },
+      "bubble_50": {
+        "title": "Tempesta di Bubble Fish",
+        "description": "Cattura 50 Bubble Fish."
+      },
+      "sakura_5": {
+        "title": "Fiore di ciliegio",
+        "description": "Cattura 5 Sakura Fish."
+      },
+      "sakura_50": {
+        "title": "Pioggia di Sakura Fish",
+        "description": "Cattura 50 Sakura Fish."
+      },
+      "zap_1": {
+        "title": "Scioccato",
+        "description": "Cattura il tuo primo Zap Fish."
+      },
+      "zap_10": {
+        "title": "Cacciatore di tempeste",
+        "description": "Cattura 10 Zap Fish."
+      },
+      "lava_1": {
+        "title": "Tocco di lava",
+        "description": "Cattura il tuo primo Lava Fish."
+      },
+      "lava_10": {
+        "title": "Pescatore vulcanico",
+        "description": "Cattura 10 Lava Fish."
+      },
+      "moon_1": {
+        "title": "Al chiaro di luna",
+        "description": "Cattura il tuo primo Moon Fish."
+      },
+      "moon_10": {
+        "title": "Pescatore lunare",
+        "description": "Cattura 10 Moon Fish."
+      },
+      "candy_10": {
+        "title": "Pesca dolce",
+        "description": "Cattura 10 Candy Fish."
+      },
+      "crystal_1": {
+        "title": "Chiarezza cristallina",
+        "description": "Cattura il tuo primo Crystal Fish."
+      },
+      "crystal_10": {
+        "title": "Collezionista di cristalli",
+        "description": "Cattura 10 Crystal Fish."
+      },
+      "leaf_10": {
+        "title": "Sussurro di foglia",
+        "description": "Cattura 10 Leaf Fish."
+      },
+      "tide_1": {
+        "title": "Momento di marea",
+        "description": "Cattura il tuo primo Tide Fish."
+      },
+      "tide_10": {
+        "title": "Maestro delle maree",
+        "description": "Cattura 10 Tide Fish."
+      },
+      "mushroom_1": {
+        "title": "Tocco velenoso",
+        "description": "Cattura il tuo primo Mushroom Fish."
+      },
+      "mushroom_5": {
+        "title": "Foresta di funghi",
+        "description": "Cattura 5 Mushroom Fish."
+      },
+      "galaxy_1": {
+        "title": "Porta galattica",
+        "description": "Cattura il tuo primo Galaxy Fish."
+      },
+      "galaxy_5": {
+        "title": "Raccoglitore di stelle",
+        "description": "Cattura 5 Galaxy Fish."
+      },
+      "king_1": {
+        "title": "Arriva il re",
+        "description": "Cattura il tuo primo King Fish."
+      },
+      "king_5": {
+        "title": "Cacciatore di King Fish",
+        "description": "Cattura 5 King Fish."
+      },
+      "king_10": {
+        "title": "Pescatore incoronato",
+        "description": "Cattura 10 King Fish."
+      },
+      "doubloon_10": {
+        "title": "Oro perduto",
+        "description": "Cattura 10 dobloni d'oro."
+      },
+      "shell_10": {
+        "title": "Voce del mare",
+        "description": "Cattura 10 conchiglie."
+      },
+      "catch_100": {
+        "title": "Club dei cento",
+        "description": "Cattura 100 pesci in totale."
+      },
+      "catch_500": {
+        "title": "Maestro delle reti",
+        "description": "Cattura 500 pesci in totale."
+      },
+      "catch_1000": {
+        "title": "Maestro del mare",
+        "description": "Cattura 1.000 pesci in totale."
+      },
+      "all_types": {
+        "title": "Collezione completa",
+        "description": "Cattura ogni tipo di pesce almeno una volta."
+      },
+      "boat_t1": {
+        "title": "Salpa",
+        "description": "Fai il tuo primo viaggio con The Dinghy."
+      },
+      "boat_t2": {
+        "title": "Vela dipinta",
+        "description": "Acquista The Painted Skiff."
+      },
+      "boat_t3": {
+        "title": "Potenza della vetroresina",
+        "description": "Acquista The Fiberglass."
+      },
+      "boat_t4": {
+        "title": "Ruggito del motore",
+        "description": "Acquista The Motor Cruiser."
+      },
+      "boat_t5": {
+        "title": "Come il vento",
+        "description": "Acquista The Speedster."
+      },
+      "boat_t6": {
+        "title": "Peschereccio",
+        "description": "Acquista The Trawler."
+      },
+      "boat_t7": {
+        "title": "Nave del capitano",
+        "description": "Acquista The Captain's Vessel."
+      },
+      "boat_t8": {
+        "title": "Ricercatore",
+        "description": "Acquista The Research Vessel."
+      },
+      "boat_t9": {
+        "title": "Percorso del corsaro",
+        "description": "Acquista The Corsair."
+      },
+      "boat_t10": {
+        "title": "Capitano leggendario",
+        "description": "Acquista The Legend."
+      },
+      "first_upgrade": {
+        "title": "Prima mossa",
+        "description": "Acquista un potenziamento qualsiasi."
+      },
+      "rod_max_any": {
+        "title": "Canna d'acciaio",
+        "description": "Potenzia al massimo la canna su qualsiasi barca."
+      },
+      "storage_max_any": {
+        "title": "Stiva capiente",
+        "description": "Potenzia al massimo lo stivaggio su qualsiasi barca."
+      },
+      "both_max_any": {
+        "title": "Completamente equipaggiato",
+        "description": "Potenzia al massimo sia la canna che lo stivaggio sulla stessa barca."
+      },
+      "legend_full": {
+        "title": "Nave perfetta",
+        "description": "Completa ogni potenziamento su The Legend."
+      },
+      "level_5": {
+        "title": "Fuori da Dawnbreak",
+        "description": "Completa i primi 5 livelli."
+      },
+      "level_10": {
+        "title": "Benvenuti a Twilight Reef",
+        "description": "Finisci Dawnbreak Cove (1-10)."
+      },
+      "level_20": {
+        "title": "Oltre gli atolli",
+        "description": "Finisci Twilight Reef (11-20)."
+      },
+      "level_30": {
+        "title": "Porta dell'abisso",
+        "description": "Finisci The Whispering Atolls (21-30)."
+      },
+      "level_40": {
+        "title": "Tempesta superata",
+        "description": "Finisci The Abyssal Blue (31-40)."
+      },
+      "level_50": {
+        "title": "A metà strada",
+        "description": "Finisci Tempest Strait (41-50)."
+      },
+      "level_60": {
+        "title": "Sotto l'aurora",
+        "description": "Finisci Aurora Depths (51-60)."
+      },
+      "level_70": {
+        "title": "Sotto la Crimson Moon",
+        "description": "Finisci Crimson Moon (61-70)."
+      },
+      "level_80": {
+        "title": "Sopravvissuto al Chaos Vortex",
+        "description": "Finisci Chaos Vortex (71-80)."
+      },
+      "level_90": {
+        "title": "Sentiero del Paragone",
+        "description": "Completa The Paragon's Run (81-90)."
+      },
+      "level_100": {
+        "title": "Legend's End",
+        "description": "Completa ogni regione. Ora la leggenda sei tu."
+      },
+      "no_death_10": {
+        "title": "Canna indistruttibile",
+        "description": "Completa i primi 10 livelli senza rompere la canna."
+      },
+      "combo_2": {
+        "title": "2 di fila!",
+        "description": "Crea una catena combo di 2 colpi."
+      },
+      "combo_5": {
+        "title": "In fiamme!",
+        "description": "Crea una catena combo di 5 colpi."
+      },
+      "combo_7": {
+        "title": "Inarrestabile!",
+        "description": "Crea una catena combo di 7 colpi."
+      },
+      "combo_10": {
+        "title": "Modalità Poseidone",
+        "description": "Crea una catena combo di 10 colpi."
+      },
+      "combo_10_once": {
+        "title": "Un solo respiro",
+        "description": "Raggiungi una catena combo di 10 colpi in una singola sessione."
+      },
+      "use_harpoon": {
+        "title": "Fiocina lanciata",
+        "description": "Usa la fiocina per la prima volta."
+      },
+      "use_net": {
+        "title": "Getta la rete",
+        "description": "Usa la rete per la prima volta."
+      },
+      "use_tnt": {
+        "title": "Ora del boom",
+        "description": "Usa la dinamite per la prima volta."
+      },
+      "use_anchor": {
+        "title": "Getta l'ancora",
+        "description": "Usa il potenziatore ancora per la prima volta."
+      },
+      "all_boosters": {
+        "title": "Arsenale completo",
+        "description": "Usa ogni tipo di potenziatore almeno una volta."
+      },
+      "harpoon_multi": {
+        "title": "Spiedino",
+        "description": "Cattura 3 o più pesci con un solo colpo di fiocina."
+      },
+      "tnt_5_once": {
+        "title": "Esplosivo",
+        "description": "Distruggi 5 o più pesci con un solo uso di dinamite."
+      },
+      "first_curse": {
+        "title": "Prima maledizione",
+        "description": "Completa il tuo primo livello maledetto."
+      },
+      "curse_heavy_waters": {
+        "title": "Acque pesanti",
+        "description": "Completa la maledizione Acque pesanti."
+      },
+      "curse_fast_current": {
+        "title": "Corrente rapida",
+        "description": "Completa la maledizione Corrente rapida."
+      },
+      "curse_blind_spot": {
+        "title": "Punto cieco",
+        "description": "Completa la maledizione Punto cieco."
+      },
+      "curse_reverse_current": {
+        "title": "Corrente inversa",
+        "description": "Completa la maledizione Corrente inversa."
+      },
+      "curse_double_damage": {
+        "title": "Doppio dolore",
+        "description": "Completa la maledizione Doppio danno."
+      },
+      "curse_economic_crisis": {
+        "title": "Crisi economica",
+        "description": "Completa la maledizione Crisi economica."
+      },
+      "curse_countdown": {
+        "title": "Conto alla rovescia",
+        "description": "Completa la maledizione Conto alla rovescia."
+      },
+      "curse_skeleton_army": {
+        "title": "Esercito di scheletri",
+        "description": "Completa la maledizione Esercito di scheletri."
+      },
+      "curse_fish_escape": {
+        "title": "Pesci in fuga",
+        "description": "Completa la maledizione Fuga dei pesci."
+      },
+      "curse_time_bomb": {
+        "title": "Bomba a orologeria",
+        "description": "Completa la maledizione Bomba a orologeria."
+      },
+      "curse_dark_matter": {
+        "title": "Materia oscura",
+        "description": "Completa la maledizione Materia oscura."
+      },
+      "curse_chain_reaction": {
+        "title": "Reazione a catena",
+        "description": "Completa la maledizione Reazione a catena."
+      },
+      "curse_invisible_fish": {
+        "title": "Pesci invisibili",
+        "description": "Completa la maledizione Pesci invisibili."
+      },
+      "curse_reverse_market": {
+        "title": "Mercato inverso",
+        "description": "Completa la maledizione Mercato inverso."
+      },
+      "curse_random_loop": {
+        "title": "Loop casuale",
+        "description": "Completa la maledizione Loop casuale."
+      },
+      "curse_reverse_weight": {
+        "title": "Peso inverso",
+        "description": "Completa la maledizione Peso inverso."
+      },
+      "curse_random_curse": {
+        "title": "Gioco d'azzardo",
+        "description": "Completa la maledizione Maledizione casuale."
+      },
+      "curse_combo_1": {
+        "title": "Doppio problema",
+        "description": "Completa Combo 1 (Acque pesanti + Corrente rapida)."
+      },
+      "curse_combo_2": {
+        "title": "Disastro economico",
+        "description": "Completa Combo 2 (Crisi economica + Doppio danno)."
+      },
+      "curse_combo_3": {
+        "title": "Triplo problema",
+        "description": "Completa Combo 3 (Acque pesanti + Corrente rapida + Crisi economica)."
+      },
+      "curse_final_1": {
+        "title": "Contre l'incubo",
+        "description": "Completa Finale 1 (Pesci invisibili + Esercito di scheletri + Doppio danno)."
+      },
+      "curse_final_2": {
+        "title": "Momento del collasso",
+        "description": "Completa Finale 2 (Conto alla rovescia + Reazione a catena + Corrente rapida)."
+      },
+      "curse_final_3": {
+        "title": "Crollo del mercato",
+        "description": "Completa Finale 3 (Mercato inverso + Fuga dei pesci)."
+      },
+      "curse_one_chance": {
+        "title": "Un'unica possibilità",
+        "description": "Completa la maledizione Un'unica possibilità."
+      },
+      "all_curses": {
+        "title": "Spezza-maledizioni",
+        "description": "Completa tutte le 24 maledizioni almeno una volta."
+      },
+      "score_1000": {
+        "title": "Punteggio da principiante",
+        "description": "Ottieni 1.000 punti."
+      },
+      "score_10000": {
+        "title": "Grande pescatore",
+        "description": "Ottieni 10.000 punti."
+      },
+      "score_50000": {
+        "title": "Punteggio leggendario",
+        "description": "Ottieni 50.000 punti."
+      },
+      "coins_1000": {
+        "title": "Sacco di soldi",
+        "description": "Accumula 1.000 monete permanenti."
+      },
+      "coins_10000": {
+        "title": "Stanza del tesoro",
+        "description": "Accumula 10.000 monete permanenti."
+      },
+      "personal_best": {
+        "title": "Record infranto",
+        "description": "Salva il tuo primo record personale."
+      },
+      "sink_once": {
+        "title": "Capitano affondato",
+        "description": "Affonda la barca in una sessione."
+      },
+      "rod_break_5": {
+        "title": "Nemesi della canna",
+        "description": "Rompi la canna 5 volte."
+      },
+      "play_midnight": {
+        "title": "Cacciatore notturno",
+        "description": "Gioca tra mezzanotte e le 05:00."
+      },
+      "full_storage": {
+        "title": "Stivato al massimo",
+        "description": "Riempi completamente lo stivaggio."
+      },
+      "catch_during_curse": {
+        "title": "Re sotto la maledizione",
+        "description": "Cattura un King Fish mentre una maledizione è attiva."
+      },
+      "whirlpool_escape": {
+        "title": "Fuga dal vortice",
+        "description": "Cattura un pesce con successo mentre un vortice è attivo."
+      },
+      "skeleton_curse_king": {
+        "title": "Re tra le ossa",
+        "description": "Cattura un King Fish mentre la maledizione dell'esercito di scheletri è attiva."
+      },
+      "anchor_full_storage": {
+        "title": "Ultimo respiro",
+        "description": "Usa il potenziatore ancora mentre lo stivaggio è pieno."
+      }
+    }
+  }
+}

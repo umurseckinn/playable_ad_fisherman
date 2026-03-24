@@ -1,0 +1,438 @@
+{
+"first_catch": {
+"title": "Первый улов",
+"description": "Поймайте свою первую рыбу."
+},
+"bubble_5": {
+"title": "Охотник на Bubble Fish",
+"description": "Поймайте 5 Bubble Fish."
+},
+"bubble_50": {
+"title": "Шторм Bubble Fish",
+"description": "Поймайте 50 Bubble Fish."
+},
+"sakura_5": {
+"title": "Вишневый цвет",
+"description": "Поймайте 5 Sakura Fish."
+},
+"sakura_50": {
+"title": "Дождь Sakura Fish",
+"description": "Поймайте 50 Sakura Fish."
+},
+"zap_1": {
+"title": "Шок",
+"description": "Поймайте свою первую Zap Fish."
+},
+"zap_10": {
+"title": "Охотник за штормом",
+"description": "Поймайте 10 Zap Fish."
+},
+"lava_1": {
+"title": "Прикосновение лавы",
+"description": "Поймайте свою первую Lava Fish."
+},
+"lava_10": {
+"title": "Вулканический рыболов",
+"description": "Поймайте 10 Lava Fish."
+},
+"moon_1": {
+"title": "Лунный свет",
+"description": "Поймайте свою первую Moon Fish."
+},
+"moon_10": {
+"title": "Лунный рыбак",
+"description": "Поймайте 10 Moon Fish."
+},
+"candy_10": {
+"title": "Сладкая рыбалка",
+"description": "Поймайте 10 Candy Fish."
+},
+"crystal_1": {
+"title": "Кристальная чистота",
+"description": "Поймайте свою первую Crystal Fish."
+},
+"crystal_10": {
+"title": "Коллекционер кристаллов",
+"description": "Поймайте 10 Crystal Fish."
+},
+"leaf_10": {
+"title": "Шепот листьев",
+"description": "Поймайте 10 Leaf Fish."
+},
+"tide_1": {
+"title": "Приливный момент",
+"description": "Поймайте свою первую Tide Fish."
+},
+"tide_10": {
+"title": "Мастер приливов",
+"description": "Поймайте 10 Tide Fish."
+},
+"mushroom_1": {
+"title": "Ядовитое касание",
+"description": "Поймайте свою первую Mushroom Fish."
+},
+"mushroom_5": {
+"title": "Грибной лес",
+"description": "Поймайте 5 Mushroom Fish."
+},
+"galaxy_1": {
+"title": "Врата галактики",
+"description": "Поймайте свою первую Galaxy Fish."
+},
+"galaxy_5": {
+"title": "Собиратель звезд",
+"description": "Поймайте 5 Galaxy Fish."
+},
+"king_1": {
+"title": "Король прибыл",
+"description": "Поймайте свою первую King Fish."
+},
+"king_5": {
+"title": "Охотник на King Fish",
+"description": "Поймайте 5 King Fish."
+},
+"king_10": {
+"title": "Коронованный рыбак",
+"description": "Поймайте 10 King Fish."
+},
+"doubloon_10": {
+"title": "Потерянное золото",
+"description": "Поймайте 10 золотых дублонов."
+},
+"shell_10": {
+"title": "Голос моря",
+"description": "Поймайте 10 ракушек."
+},
+"catch_100": {
+"title": "Клуб сотни",
+"description": "Поймайте 100 рыб всего."
+},
+"catch_500": {
+"title": "Мастер сетей",
+"description": "Поймайте 500 рыб всего."
+},
+"catch_1000": {
+"title": "Хозяин морей",
+"description": "Поймайте 1 000 рыб всего."
+},
+"all_types": {
+"title": "Полная коллекция",
+"description": "Поймайте рыбу каждого типа хотя бы один раз."
+},
+"boat_t1": {
+"title": "Отплытие",
+"description": "Отправьтесь в свое первое плавание на The Dinghy."
+},
+"boat_t2": {
+"title": "Крашеный парус",
+"description": "Купите The Painted Skiff."
+},
+"boat_t3": {
+"title": "Мощь стекловолокна",
+"description": "Купите The Fiberglass."
+},
+"boat_t4": {
+"title": "Рев мотора",
+"description": "Купите The Motor Cruiser."
+},
+"boat_t5": {
+"title": "Подобно ветру",
+"description": "Купите The Speedster."
+},
+"boat_t6": {
+"title": "Рыболовное судно",
+"description": "Купите The Trawler."
+},
+"boat_t7": {
+"title": "Корабль капитана",
+"description": "Купите The Captain's Vessel."
+},
+"boat_t8": {
+"title": "Исследователь",
+"description": "Купите The Research Vessel."
+},
+"boat_t9": {
+"title": "Путь корсара",
+"description": "Купите The Corsair."
+},
+"boat_t10": {
+"title": "Легендарный капитан",
+"description": "Купите The Legend."
+},
+"first_upgrade": {
+"title": "Первый ход",
+"description": "Купите любое улучшение."
+},
+"rod_max_any": {
+"title": "Стальное удилище",
+"description": "Улучшите удилище до максимума на любой лодке."
+},
+"storage_max_any": {
+"title": "Большой трюм",
+"description": "Улучшите хранилище до максимума на любой лодке."
+},
+"both_max_any": {
+"title": "Полная экипировка",
+"description": "Улучшите и удилище, и хранилище до максимума на одной лодке."
+},
+"legend_full": {
+"title": "Идеальный корабль",
+"description": "Выполните все улучшения на The Legend."
+},
+"level_5": {
+"title": "Прочь из Dawnbreak",
+"description": "Пройдите первые 5 уровней."
+},
+"level_10": {
+"title": "Добро пожаловать в Twilight Reef",
+"description": "Завершите Dawnbreak Cove (1-10)."
+},
+"level_20": {
+"title": "Мимо атоллов",
+"description": "Завершите Twilight Reef (11-20)."
+},
+"level_30": {
+"title": "Врата бездны",
+"description": "Завершите Whispering Atolls (21-30)."
+},
+"level_40": {
+"title": "Шторм позади",
+"description": "Завершите Abyssal Blue (31-40)."
+},
+"level_50": {
+"title": "Полпути пройдено",
+"description": "Завершите Tempest Strait (41-50)."
+},
+"level_60": {
+"title": "Под полярным сиянием",
+"description": "Завершите Aurora Depths (51-60)."
+},
+"level_70": {
+"title": "Под Crimson Moon",
+"description": "Завершите Crimson Moon (61-70)."
+},
+"level_80": {
+"title": "Выживший в Chaos Vortex",
+"description": "Завершите Chaos Vortex (71-80)."
+},
+"level_90": {
+"title": "Путь Парагона",
+"description": "Завершите Забег Парагона (81-90)."
+},
+"level_100": {
+"title": "Legend's End",
+"description": "Завершите все регионы. Теперь вы — легенда."
+},
+"no_death_10": {
+"title": "Нерушимое удилище",
+"description": "Пройдите первые 10 уровней, не сломав удилище."
+},
+"combo_2": {
+"title": "2 подряд!",
+"description": "Соберите комбо-цепочку из 2 ударов."
+},
+"combo_5": {
+"title": "В огне!",
+"description": "Соберите комбо-цепочку из 5 ударов."
+},
+"combo_7": {
+"title": "Неудержимый!",
+"description": "Соберите комбо-цепочку из 7 ударов."
+},
+"combo_10": {
+"title": "Режим Посейдона",
+"description": "Соберите комбо-цепочку из 10 ударов."
+},
+"combo_10_once": {
+"title": "На одном дыхании",
+"description": "Достигните комбо-цепочки из 10 ударов за один заезд."
+},
+"use_harpoon": {
+"title": "Гарпун выпущен",
+"description": "Используйте гарпун в первый раз."
+},
+"use_net": {
+"title": "Забросить сеть",
+"description": "Используйте сеть в первый раз."
+},
+"use_tnt": {
+"title": "Время бума",
+"description": "Используйте тротил в первый раз."
+},
+"use_anchor": {
+"title": "Бросить якорь",
+"description": "Используйте якорный бустер в первый раз."
+},
+"all_boosters": {
+"title": "Полный арсенал",
+"description": "Используйте каждый тип бустера хотя бы один раз."
+},
+"harpoon_multi": {
+"title": "Шампур",
+"description": "Поймайте 3 или более рыбы одним выстрелом гарпуна."
+},
+"tnt_5_once": {
+"title": "Взрывоопасно",
+"description": "Уничтожьте 5 или более рыб одним использованием тротила."
+},
+"first_curse": {
+"title": "Первое проклятие",
+"description": "Пройдите свой первый уровень с проклятием."
+},
+"curse_heavy_waters": {
+"title": "Тяжелые воды",
+"description": "Пройдите проклятие Тяжелые воды."
+},
+"curse_fast_current": {
+"title": "Быстрое течение",
+"description": "Пройдите проклятие Быстрое течение."
+},
+"curse_blind_spot": {
+"title": "Слепая зона",
+"description": "Пройдите проклятие Слепая зона."
+},
+"curse_reverse_current": {
+"title": "Обратное течение",
+"description": "Пройдите проклятие Обратное течение."
+},
+"curse_double_damage": {
+"title": "Двойная боль",
+"description": "Пройдите проклятие Двойной урон."
+},
+"curse_economic_crisis": {
+"title": "Экономический кризис",
+"description": "Пройдите проклятие Экономический кризис."
+},
+"curse_countdown": {
+"title": "Обратный отсчет",
+"description": "Пройдите проклятие Обратный отсчет."
+},
+"curse_skeleton_army": {
+"title": "Армия скелетов",
+"description": "Пройдите проклятие Армия скелетов."
+},
+"curse_fish_escape": {
+"title": "Убегающая рыба",
+"description": "Пройдите проклятие Побег рыбы."
+},
+"curse_time_bomb": {
+"title": "Бомба с часовым механизмом",
+"description": "Пройдите проклятие Бомба замедленного действия."
+},
+"curse_dark_matter": {
+"title": "Темная материя",
+"description": "Пройдите проклятие Темная материя."
+},
+"curse_chain_reaction": {
+"title": "Цепная реакция",
+"description": "Пройдите проклятие Цепная реакция."
+},
+"curse_invisible_fish": {
+"title": "Невидимая рыба",
+"description": "Пройдите проклятие Невидимая рыба."
+},
+"curse_reverse_market": {
+"title": "Обратный рынок",
+"description": "Пройдите проклятие Обратный рынок."
+},
+"curse_random_loop": {
+"title": "Случайная петля",
+"description": "Пройдите проклятие Случайная петля."
+},
+"curse_reverse_weight": {
+"title": "Обратный вес",
+"description": "Пройдите проклятие Обратный вес."
+},
+"curse_random_curse": {
+"title": "Игра на удачу",
+"description": "Пройдите проклятие Случайное проклятие."
+},
+"curse_combo_1": {
+"title": "Двойные неприятности",
+"description": "Пройдите Комбо 1 (Тяжелые воды + Быстрое течение)."
+},
+"curse_combo_2": {
+"title": "Экономическая катастрофа",
+"description": "Пройдите Комбо 2 (Экономический кризис + Двойной урон)."
+},
+"curse_combo_3": {
+"title": "Тройные неприятности",
+"description": "Пройдите Комбо 3 (Тяжелые воды + Быстрое течение + Экономический кризис)."
+},
+"curse_final_1": {
+"title": "Против кошмара",
+"description": "Пройдите Финал 1 (Невидимая рыба + Армия скелетов + Двойной урон)."
+},
+"curse_final_2": {
+"title": "Момент краха",
+"description": "Пройдите Финал 2 (Обратный отсчет + Цепная реакция + Быстрое течение)."
+},
+"curse_final_3": {
+"title": "Рыночный крах",
+"description": "Пройдите Финал 3 (Обратный рынок + Побег рыбы)."
+},
+"curse_one_chance": {
+"title": "Один шанс",
+"description": "Пройдите проклятие Один шанс."
+},
+"all_curses": {
+"title": "Разрушитель проклятий",
+"description": "Пройдите все 24 проклятия хотя бы один раз."
+},
+"score_1000": {
+"title": "Счет новичка",
+"description": "Заработайте 1 000 очков."
+},
+"score_10000": {
+"title": "Великий рыбак",
+"description": "Заработайте 10 000 очков."
+},
+"score_50000": {
+"title": "Легендарный счет",
+"description": "Заработайте 50 000 очков."
+},
+"coins_1000": {
+"title": "Денежный мешок",
+"description": "Накопите 1 000 постоянных монет."
+},
+"coins_10000": {
+"title": "Сокровищница",
+"description": "Накопите 10 000 постоянных монет."
+},
+"personal_best": {
+"title": "Рекорд побит",
+"description": "Сохраните свой первый личный рекорд."
+},
+"sink_once": {
+"title": "Потонувший капитан",
+"description": "Потопите лодку во время заезда."
+},
+"rod_break_5": {
+"title": "Бич удилищ",
+"description": "Сломайте удилище 5 раз."
+},
+"play_midnight": {
+"title": "Ночной охотник",
+"description": "Играйте в период с полуночи до 05:00."
+},
+"full_storage": {
+"title": "Забито до отказа",
+"description": "Заполните хранилище полностью."
+},
+"catch_during_curse": {
+"title": "Король под проклятием",
+"description": "Поймайте King Fish, пока активно проклятие."
+},
+"whirlpool_escape": {
+"title": "Побег из водоворота",
+"description": "Успешно поймайте рыбу, пока активен водоворот."
+},
+"skeleton_curse_king": {
+"title": "Король среди костей",
+"description": "Поймайте King Fish, пока активно проклятие Армия скелетов."
+},
+"anchor_full_storage": {
+"title": "Последний вздох",
+"description": "Используйте якорный бустер, когда хранилище заполнено."
+}
+}

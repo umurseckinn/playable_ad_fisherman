@@ -1,0 +1,64 @@
+{
+  "boats": [
+    {
+      "id": "t1",
+      "name": "Dingy",
+      "captain": "Bobber Bill",
+      "lore": "Bobber Bill, Dingy'ye ilk adımını attığında kimse ona inanmamıştı. Tekne küçüktü, sular engin. Ama Bill biliyordu: her büyük macera, mütevazı bir güverteyle başlar. Oltası suyun yüzeyini henüz tanıyor, derinliklere ulaşmak için hâlâ öğrenecekleri var. Her atışta biraz daha ustalaşır, her dönüşte limana biraz daha dolu gelir."
+    },
+    {
+      "id": "t2",
+      "name": "Boyalı Sandal",
+      "captain": "Cesur Danny",
+      "lore": "Danny, teknesinin renkli boyasını kendisi sürmüştür — fırtına görmüş her tahtayı, güneşe karşı kazanılmış her çiziği. Boyalı Sandal artık denizi tanıyor; oltası suya daha güvenli giriyor, derinliklere biraz daha cesurca uzanıyor. Danny için her sefer, ilk seferden daha iyidir."
+    },
+    {
+      "id": "t3",
+      "name": "Fiberglas",
+      "captain": "Uzman Eddie",
+      "lore": "Eddie yıllarca tahta teknelerde kürek çekti; sonra Fiberglas'ı buldu. Hafif, dayanıklı, suyla kavgaya girmeyen bir gövde. İki oltayla suya iner artık — biri derinliği arar, diğeri fırsatı kollar. Mercan kayalıklarına yaklaşmaktan artık çekinmez; tekne bilir, direnir."
+    },
+    {
+      "id": "t4",
+      "name": "Motorlu Kruvazör",
+      "captain": "Kaptan Ken",
+      "lore": "Kaptan Ken bir adadan diğerine geçerken dümen başında ayakta durur. Motorlu Kruvazör sadece hız değil, güven taşır — derin sulara dalar, akıntıya karşı dönüşü garantiler. İki sağlam atış hakkıyla avlanır; her seferden geri döndüğünde ufukta bir sonraki ada zaten görünmektedir."
+    },
+    {
+      "id": "t5",
+      "name": "Hız Teknesi",
+      "captain": "Turbo Trev",
+      "lore": "Trev hiçbir zaman yavaş olmayı sevmedi. Hız Teknesi, suyu değil zamanı keser — adalar arasındaki mesafe onun için birer nefes. Üç atışta vurduğunu derin sularda bulur, geri dönerken dalga bile yetişemez. Mercan kayalıkları çizmez, akıntı durduramaz; Trev zaten çoktan gitmiştir."
+    },
+    {
+      "id": "t6",
+      "name": "Trol Teknesi",
+      "captain": "Sam Amca",
+      "lore": "Sam Amca sabahları erkenden kalkar, ama Trol Teknesi ondan da erken hazırdır. Geniş güvertesi yükü sever, güçlü gövdesi dalgayı tanır. Üç atışla suya girer; oltası mercan arasında dolaşır, iskeletler bile ona dürüstçe davranır. Her limanda Sam Amca'yı bekleyenler bilir: o, denizden boş dönmez."
+    },
+    {
+      "id": "t7",
+      "name": "Kaptanın Gemisi",
+      "captain": "Kaptan Theo",
+      "lore": "Kaptan Theo'nun dürbünü ufku tarıyor; gördüğünü bulmak için dört sağlam atışı var. Kaptanın Gemisi derin sularda hükümdar gibi yüzer — oltası neredeyse hiç görmediğimiz diplere uzanır, mercan ona yol açar. Limanda herkes onun dönüşünü bekler; Theo, balıktan değil, denizin sırlarından söz eder."
+    },
+    {
+      "id": "t8",
+      "name": "Araştırma Gemisi",
+      "captain": "Profesör Pippa",
+      "lore": "Pippa haritaları değil, denizin kendisini okur. Araştırma Gemisi'nin güvertesi hem laboratuvar hem de köprüdür — derin sularda hiç gitmediği yer yoktur. Radar sinyalleri iki kat uzağı gösterir; dört atış hakkıyla çıktığında yüzeyden çok daha fazlasını getirir. Mercan, Pippa'nın teknesinin geçtiğini hisseder ve kenara çekilir."
+    },
+    {
+      "id": "t9",
+      "name": "Korsan Gemisi",
+      "captain": "Kara Cam",
+      "lore": "Kara Cam'ın tek gözü her şeyi görür. Korsan Gemisi sularda yalnız yüzer; batıklar onu selamlar, lanetler ondan kaçar. Beş güçlü atışla suya dalar — hiçbir derinlik ondan saklanamaz, hiçbir kayalık onu durduramaz. Limanlarda fısıldanır: Kara Cam'ın ağı boş çıkmaz, çünkü deniz ona borçludur."
+    },
+    {
+      "id": "t10",
+      "name": "Efsane",
+      "captain": "Efsanevi Balıkçı",
+      "lore": "Efsanevi Balıkçı, Efsane ile limandan ayrıldığında gelgit bile bir an durup bakar. Her sefer, denizin yeni bir masalının ilk cümlesi gibi başlar. Güvertesi ağır yükü sever; mürettebat, suyun ritmi değişmeden önce beş sağlam atışın güvenine yaslanır. Oltası en derin diplere uzanır, dönüşü rüzgardan hızlıdır, mercan önünde saygıyla ayrılır. Rıhtımda herkes, Efsanevi Balıkçı ile Efsane'nin her dönüşte balıktan fazlasını getirdiğini konuşur."
+    }
+  ]
+}

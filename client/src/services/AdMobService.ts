@@ -1,0 +1,448 @@
+import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
+import {
+  AdMob,
+  AdmobConsentStatus,
+  InterstitialAdPluginEvents,
+  RewardAdPluginEvents,
+  type AdMobRewardItem,
+  type AdOptions,
+  type RewardAdOptions,
+} from "@capacitor-community/admob";
+import { isPremiumActive } from "@/game/storage";
+
+const ANDROID_INTERSTITIAL_TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712";
+const IOS_INTERSTITIAL_TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/4411468910";
+const ANDROID_REWARDED_TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917";
+const IOS_REWARDED_TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/1712485313";
+
+export type InterstitialAdShowResult =
+  | "shown"
+  | "dismissed"
+  | "unavailable"
+  | "error";
+
+export type RewardedAdShowResult =
+  | "rewarded"
+  | "dismissed"
+  | "unavailable"
+  | "error";
+
+class AdMobService {
+  private sdkInitialized = false;
+  private sdkInitializationPromise: Promise<void> | null = null;
+  private initialized = false;
+  private initializationPromise: Promise<void> | null = null;
+  private iosTrackingPromptPromise: Promise<void> | null = null;
+  private iosTrackingPermissionRequested = false;
+  private warnedAboutInterstitialTestFallback = false;
+  private warnedAboutRewardedTestFallback = false;
+
+  private getPlatform() {
+    return Capacitor.getPlatform();
+  }
+
+  private isSupportedNativePlatform() {
+    const platform = this.getPlatform();
+    return platform === "android" || platform === "ios";
+  }
+
+  private shouldSuppressInterstitialAds() {
+    return isPremiumActive();
+  }
+
+  private getInterstitialAdUnitId() {
+    if (!this.isSupportedNativePlatform()) {
+      return null;
+    }
+
+    if (this.shouldSuppressInterstitialAds()) {
+      return null;
+    }
+
+    const platform = this.getPlatform();
+    const configuredUnitId =
+      platform === "ios"
+        ? import.meta.env.VITE_ADMOB_IOS_INTERSTITIAL
+        : import.meta.env.VITE_ADMOB_ANDROID_INTERSTITIAL;
+
+    if (typeof configuredUnitId === "string" && configuredUnitId.trim().length > 0) {
+      return configuredUnitId.trim();
+    }
+
+    if (!this.warnedAboutInterstitialTestFallback) {
+      console.warn(
+        `AdMob interstitial unit id is missing for ${platform}. Falling back to the platform test interstitial ad unit id.`,
+      );
+      this.warnedAboutInterstitialTestFallback = true;
+    }
+
+    return platform === "ios"
+      ? IOS_INTERSTITIAL_TEST_AD_UNIT_ID
+      : ANDROID_INTERSTITIAL_TEST_AD_UNIT_ID;
+  }
+
+  private getRewardedAdUnitId() {
+    if (!this.isSupportedNativePlatform()) {
+      return null;
+    }
+
+    const platform = this.getPlatform();
+    const configuredUnitId =
+      platform === "ios"
+        ? import.meta.env.VITE_ADMOB_IOS_REWARDED
+        : import.meta.env.VITE_ADMOB_ANDROID_REWARDED;
+
+    if (typeof configuredUnitId === "string" && configuredUnitId.trim().length > 0) {
+      return configuredUnitId.trim();
+    }
+
+    if (!this.warnedAboutRewardedTestFallback) {
+      console.warn(
+        `AdMob rewarded unit id is missing for ${platform}. Falling back to the platform test rewarded ad unit id.`,
+      );
+      this.warnedAboutRewardedTestFallback = true;
+    }
+
+    return platform === "ios"
+      ? IOS_REWARDED_TEST_AD_UNIT_ID
+      : ANDROID_REWARDED_TEST_AD_UNIT_ID;
+  }
+
+  public canShowInterstitialAds() {
+    return this.isSupportedNativePlatform() && Boolean(this.getInterstitialAdUnitId());
+  }
+
+  public canShowRewardedAds() {
+    return this.isSupportedNativePlatform() && Boolean(this.getRewardedAdUnitId());
+  }
+
+  private hasAnyAdsConfigured() {
+    return this.canShowInterstitialAds() || this.canShowRewardedAds();
+  }
+
+  private async ensureSdkInitialized(): Promise<void> {
+    if (!this.isSupportedNativePlatform()) {
+      return;
+    }
+
+    if (this.sdkInitialized) {
+      return;
+    }
+
+    if (this.sdkInitializationPromise) {
+      return this.sdkInitializationPromise;
+    }
+
+    this.sdkInitializationPromise = AdMob.initialize({
+      initializeForTesting: import.meta.env.DEV,
+    })
+      .then(() => {
+        this.sdkInitialized = true;
+      })
+      .finally(() => {
+        this.sdkInitializationPromise = null;
+      });
+
+    return this.sdkInitializationPromise;
+  }
+
+  public async initialize(): Promise<void> {
+    if (!this.hasAnyAdsConfigured()) {
+      return;
+    }
+
+    if (this.initialized) {
+      return;
+    }
+
+    if (this.initializationPromise) {
+      return this.initializationPromise;
+    }
+
+    this.initializationPromise = this.initializeInternal()
+      .then(() => {
+        this.initialized = true;
+      })
+      .finally(() => {
+        this.initializationPromise = null;
+      });
+
+    return this.initializationPromise;
+  }
+
+  private async initializeInternal() {
+    await this.ensureSdkInitialized();
+
+    if (this.getPlatform() === "ios") {
+      await this.initializeIosPrivacyFlow();
+      return;
+    }
+
+    await this.initializeConsentFlow();
+  }
+
+  private async initializeIosPrivacyFlow(): Promise<boolean> {
+    try {
+      const trackingInfo = await AdMob.trackingAuthorizationStatus();
+
+      if (trackingInfo.status === "notDetermined") {
+        await AdMob.requestTrackingAuthorization();
+      }
+
+      const authorizationStatus = await AdMob.trackingAuthorizationStatus();
+      const consentInfo = await AdMob.requestConsentInfo();
+      if (
+        authorizationStatus.status === "authorized" &&
+        consentInfo.isConsentFormAvailable &&
+        consentInfo.status === AdmobConsentStatus.REQUIRED
+      ) {
+        await AdMob.showConsentForm();
+      }
+
+      return authorizationStatus.status !== "notDetermined";
+    } catch (error) {
+      console.warn("AdMob iOS privacy flow could not be completed.", error);
+      return false;
+    }
+  }
+
+  public async requestTrackingPermissionIfNeeded(): Promise<void> {
+    if (this.getPlatform() !== "ios") {
+      return;
+    }
+
+    if (!this.hasAnyAdsConfigured()) {
+      return;
+    }
+
+    if (this.iosTrackingPermissionRequested) {
+      return;
+    }
+
+    if (this.iosTrackingPromptPromise) {
+      return this.iosTrackingPromptPromise;
+    }
+
+    this.iosTrackingPromptPromise = (async () => {
+      await this.ensureSdkInitialized();
+      this.iosTrackingPermissionRequested = await this.initializeIosPrivacyFlow();
+    })().finally(() => {
+      this.iosTrackingPromptPromise = null;
+    });
+
+    return this.iosTrackingPromptPromise;
+  }
+
+  private async initializeConsentFlow() {
+    try {
+      const consentInfo = await AdMob.requestConsentInfo();
+      if (
+        consentInfo.isConsentFormAvailable &&
+        consentInfo.status === AdmobConsentStatus.REQUIRED
+      ) {
+        await AdMob.showConsentForm();
+      }
+    } catch (error) {
+      console.warn("AdMob consent flow could not be completed.", error);
+    }
+  }
+
+  public async preloadInterstitialAd(): Promise<boolean> {
+    const adId = this.getInterstitialAdUnitId();
+    if (!this.canShowInterstitialAds() || !adId) {
+      return false;
+    }
+
+    await this.initialize();
+
+    try {
+      await AdMob.prepareInterstitial({
+        adId,
+        isTesting: import.meta.env.DEV,
+      });
+      return true;
+    } catch (error) {
+      console.warn("Failed to preload interstitial AdMob ad.", error);
+      return false;
+    }
+  }
+
+  public async preloadRewardedAd(): Promise<boolean> {
+    const adId = this.getRewardedAdUnitId();
+    if (!this.canShowRewardedAds() || !adId) {
+      return false;
+    }
+
+    await this.initialize();
+
+    try {
+      await AdMob.prepareRewardVideoAd({
+        adId,
+        isTesting: import.meta.env.DEV,
+      });
+      return true;
+    } catch (error) {
+      console.warn("Failed to preload rewarded AdMob ad.", error);
+      return false;
+    }
+  }
+
+  public async showInterstitialAd(): Promise<InterstitialAdShowResult> {
+    const adId = this.getInterstitialAdUnitId();
+    if (!this.canShowInterstitialAds() || !adId) {
+      return "unavailable";
+    }
+
+    await this.initialize();
+
+    const listenerHandles: PluginListenerHandle[] = [];
+    let settled = false;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    let adWasShown = false;
+
+    const cleanup = async () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+
+      await Promise.all(
+        listenerHandles.map((handle) =>
+          handle.remove().catch(() => undefined),
+        ),
+      );
+    };
+
+    return new Promise<InterstitialAdShowResult>(async (resolve) => {
+      const settle = async (result: InterstitialAdShowResult) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        await cleanup();
+        resolve(result);
+      };
+
+      try {
+        listenerHandles.push(
+          await AdMob.addListener(InterstitialAdPluginEvents.Showed, () => {
+            adWasShown = true;
+          }),
+          await AdMob.addListener(InterstitialAdPluginEvents.Dismissed, () => {
+            void settle(adWasShown ? "shown" : "dismissed");
+          }),
+          await AdMob.addListener(InterstitialAdPluginEvents.FailedToLoad, (error) => {
+            console.error("Interstitial AdMob ad failed to load.", error);
+            void settle("error");
+          }),
+          await AdMob.addListener(InterstitialAdPluginEvents.FailedToShow, (error) => {
+            console.error("Interstitial AdMob ad failed to show.", error);
+            void settle("error");
+          }),
+        );
+
+        timeoutId = setTimeout(() => {
+          void settle(adWasShown ? "shown" : "error");
+        }, 45000);
+
+        const options: AdOptions = {
+          adId,
+          isTesting: import.meta.env.DEV,
+        };
+
+        await AdMob.prepareInterstitial(options);
+        await AdMob.showInterstitial();
+      } catch (error) {
+        console.error("Interstitial AdMob flow crashed.", error);
+        await settle("error");
+      } finally {
+        void this.preloadInterstitialAd();
+      }
+    });
+  }
+
+  public async showRewardedAd(): Promise<RewardedAdShowResult> {
+    const adId = this.getRewardedAdUnitId();
+    if (!this.canShowRewardedAds() || !adId) {
+      return "unavailable";
+    }
+
+    await this.initialize();
+
+    const listenerHandles: PluginListenerHandle[] = [];
+    let rewardEarned = false;
+    let settled = false;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    const cleanup = async () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+
+      await Promise.all(
+        listenerHandles.map((handle) =>
+          handle.remove().catch(() => undefined),
+        ),
+      );
+    };
+
+    return new Promise<RewardedAdShowResult>(async (resolve) => {
+      const settle = async (result: RewardedAdShowResult) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        await cleanup();
+        resolve(result);
+      };
+
+      try {
+        listenerHandles.push(
+          await AdMob.addListener(
+            RewardAdPluginEvents.Rewarded,
+            (_rewardItem: AdMobRewardItem) => {
+              rewardEarned = true;
+            },
+          ),
+          await AdMob.addListener(RewardAdPluginEvents.Dismissed, () => {
+            void settle(rewardEarned ? "rewarded" : "dismissed");
+          }),
+          await AdMob.addListener(RewardAdPluginEvents.FailedToLoad, (error) => {
+            console.error("Rewarded AdMob ad failed to load.", error);
+            void settle("error");
+          }),
+          await AdMob.addListener(RewardAdPluginEvents.FailedToShow, (error) => {
+            console.error("Rewarded AdMob ad failed to show.", error);
+            void settle("error");
+          }),
+        );
+
+        timeoutId = setTimeout(() => {
+          void settle(rewardEarned ? "rewarded" : "error");
+        }, 60000);
+
+        const options: RewardAdOptions = {
+          adId,
+          isTesting: import.meta.env.DEV,
+        };
+
+        await AdMob.prepareRewardVideoAd(options);
+        await AdMob.showRewardVideoAd()
+          .then(() => {
+            rewardEarned = true;
+          })
+          .catch((error) => {
+            console.warn("Rewarded AdMob ad was interrupted before reward.", error);
+          });
+      } catch (error) {
+        console.error("Rewarded AdMob flow crashed.", error);
+        await settle("error");
+      } finally {
+        void this.preloadRewardedAd();
+      }
+    });
+  }
+}
+
+export const adMobService = new AdMobService();

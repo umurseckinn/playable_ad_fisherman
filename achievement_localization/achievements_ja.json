@@ -1,0 +1,438 @@
+{
+"first_catch": {
+"title": "初めての釣果",
+"description": "初めて魚を釣る。"
+},
+"bubble_5": {
+"title": "Bubble Fish ハンター",
+"description": "Bubble Fish を5匹釣る。"
+},
+"bubble_50": {
+"title": "Bubble Fish の嵐",
+"description": "Bubble Fish を50匹釣る。"
+},
+"sakura_5": {
+"title": "桜の花",
+"description": "Sakura Fish を5匹釣る。"
+},
+"sakura_50": {
+"title": "Sakura Fish の雨",
+"description": "Sakura Fish を50匹釣る。"
+},
+"zap_1": {
+"title": "感電",
+"description": "初めて Zap Fish を釣る。"
+},
+"zap_10": {
+"title": "嵐のハンター",
+"description": "Zap Fish を10匹釣る。"
+},
+"lava_1": {
+"title": "ラバ・タッチ",
+"description": "初めて Lava Fish を釣る。"
+},
+"lava_10": {
+"title": "火山の釣り師",
+"description": "Lava Fish を10匹釣る。"
+},
+"moon_1": {
+"title": "月光",
+"description": "初めて Moon Fish を釣る。"
+},
+"moon_10": {
+"title": "月の漁師",
+"description": "Moon Fish を10匹釣る。"
+},
+"candy_10": {
+"title": "甘い釣り",
+"description": "Candy Fish を10匹釣る。"
+},
+"crystal_1": {
+"title": "クリスタルの透明度",
+"description": "初めて Crystal Fish を釣る。"
+},
+"crystal_10": {
+"title": "クリスタル・コレクター",
+"description": "Crystal Fish を10匹釣る。"
+},
+"leaf_10": {
+"title": "葉の囁き",
+"description": "Leaf Fish を10匹釣る。"
+},
+"tide_1": {
+"title": "潮の瞬間",
+"description": "初めて Tide Fish を釣る。"
+},
+"tide_10": {
+"title": "タイド・マスター",
+"description": "Tide Fish を10匹釣る。"
+},
+"mushroom_1": {
+"title": "毒の感触",
+"description": "初めて Mushroom Fish を釣る。"
+},
+"mushroom_5": {
+"title": "キノコの森",
+"description": "Mushroom Fish を5匹釣る。"
+},
+"galaxy_1": {
+"title": "銀河の門",
+"description": "初めて Galaxy Fish を釣る。"
+},
+"galaxy_5": {
+"title": "星集め",
+"description": "Galaxy Fish を5匹釣る。"
+},
+"king_1": {
+"title": "王者降臨",
+"description": "初めて King Fish を釣る。"
+},
+"king_5": {
+"title": "King Fish ハンター",
+"description": "King Fish を5匹釣る。"
+},
+"king_10": {
+"title": "王冠を戴く漁師",
+"description": "King Fish を10匹釣る。"
+},
+"doubloon_10": {
+"title": "失われた金貨",
+"description": "金のダブロン貨を10枚釣る。"
+},
+"shell_10": {
+"title": "海の声",
+"description": "貝殻を10個釣る。"
+},
+"catch_100": {
+"title": "100匹クラブ",
+"description": "合計で100匹の魚を釣る。"
+},
+"catch_500": {
+"title": "網の達人",
+"description": "合計で500匹の魚を釣る。"
+},
+"catch_1000": {
+"title": "海の支配者",
+"description": "合計で1,000匹の魚を釣る。"
+},
+"all_types": {
+"title": "フルコレクション",
+"description": "すべての種類の魚を少なくとも1回ずつ釣る。"
+},
+"boat_t1": {
+"title": "出航",
+"description": "The Dinghy で初めての航海に出る。"
+},
+"boat_t2": {
+"title": "彩られた帆",
+"description": "The Painted Skiff を購入する。"
+},
+"boat_t3": {
+"title": "ファイバーグラスの力",
+"description": "The Fiberglass を購入する。"
+},
+"boat_t4": {
+"title": "エンジンの咆哮",
+"description": "The Motor Cruiser を購入する。"
+},
+"boat_t5": {
+"title": "風のように",
+"description": "The Speedster を購入する。"
+},
+"boat_t6": {
+"title": "漁船",
+"description": "The Trawler を購入する。"
+},
+"boat_t7": {
+"title": "船長の船",
+"description": "The Captain's Vessel を購入する。"
+},
+"boat_t8": {
+"title": "研究者",
+"description": "The Research Vessel を購入する。"
+},
+"boat_t9": {
+"title": "コルセアの道",
+"description": "The Corsair を購入する。"
+},
+"boat_t10": {
+"title": "伝説の船長",
+"description": "The Legend を購入する。"
+},
+"first_upgrade": {
+"title": "最初の一手",
+"description": "アップグレードをどれか1つ購入する。"
+},
+"rod_max_any": {
+"title": "鋼の竿",
+"description": "いずれかのボートで竿を最大まで強化する。"
+},
+"storage_max_any": {
+"title": "巨大な船倉",
+"description": "いずれかのボートでストレージを最大まで強化する。"
+},
+"both_max_any": {
+"title": "フル装備",
+"description": "同じボートで竿とストレージの両方を最大まで強化する。"
+},
+"legend_full": {
+"title": "完璧な船",
+"description": "The Legend のすべてのアップグレードを完了する。"
+},
+"level_5": {
+"title": "Dawnbreak を抜けて",
+"description": "最初の5レベルをクリアする。"
+},
+"level_10": {
+"title": "Twilight Reef へようこそ",
+"description": "Dawnbreak Cove をクリアする (1-10)。"
+},
+"level_20": {
+"title": "アトールを越えて",
+"description": "Twilight Reef をクリアする (11-20)。"
+},
+"level_30": {
+"title": "奈落の門",
+"description": "Whispering Atolls をクリアする (21-30)。"
+},
+"level_40": {
+"title": "嵐を抜けて",
+"description": "Abyssal Blue をクリアする (31-40)。"
+},
+"level_50": {
+"title": "折り返し地点",
+"description": "Tempest Strait をクリアする (41-50)。"
+},
+"level_60": {
+"title": "オーロラの下で",
+"description": "Aurora Depths をクリアする (51-60)。"
+},
+"level_70": {
+"title": "Crimson Moon の下で",
+"description": "Crimson Moon をクリアする (61-70)。"
+},
+"level_80": {
+"title": "Chaos Vortex を生き延びて",
+"description": "Chaos Vortex をクリアする (71-80)。"
+},
+"level_90": {
+"title": "パラゴンの足跡",
+"description": "パラゴンの疾走をクリアする (81-90)。"
+},
+"level_100": {
+"title": "Legend's End",
+"description": "すべての地域を完了する。君こそが伝説だ。"
+},
+"no_death_10": {
+"title": "折れない竿",
+"description": "竿を折らずに最初の10レベルをクリアする。"
+},
+"combo_2": {
+"title": "2連続！",
+"description": "2ヒットコンボを繋げる。"
+},
+"combo_5": {
+"title": "絶好調！",
+"description": "5ヒットコンボを繋げる。"
+},
+"combo_7": {
+"title": "止まらない！",
+"description": "7ヒットコンボを繋げる。"
+},
+"combo_10": {
+"title": "ポセイドン・モード",
+"description": "10ヒットコンボを繋げる。"
+},
+"combo_10_once": {
+"title": "一息に",
+"description": "1回の航海で10ヒットコンボを達成する。"
+},
+"use_harpoon": {
+"title": "銛発射",
+"description": "初めて銛を使用する。"
+},
+"use_net": {
+"title": "網を投げる",
+"description": "初めて網を使用する。"
+},
+"use_tnt": {
+"title": "爆破の時間",
+"description": "初めて TNT を使用する。"
+},
+"use_anchor": {
+"title": "錨を下ろす",
+"description": "初めてアンカーブースターを使用する。"
+},
+"all_boosters": {
+"title": "フル装備の兵器庫",
+"description": "すべての種類のブースターを少なくとも1回ずつ使用する。"
+},
+"harpoon_multi": {
+"title": "串刺し",
+"description": "1発の銛で3匹以上の魚を釣る。"
+},
+"tnt_5_once": {
+"title": "爆発的",
+"description": "1回の TNT 使用で5匹以上の魚を爆破する。"
+},
+"first_curse": {
+"title": "初めての呪い",
+"description": "初めて呪われたレベルをクリアする。"
+},
+"curse_heavy_waters": {
+"title": "重い水",
+"description": "呪い「重い水」をクリアする。"
+},
+"curse_fast_current": {
+"title": "急流",
+"description": "呪い「急流」をクリアする。"
+},
+"curse_blind_spot": {
+"title": "死角",
+"description": "呪い「死角」をクリアする。"
+},
+"curse_reverse_current": {
+"title": "逆流",
+"description": "呪い「逆流」をクリアする。"
+},
+"curse_double_damage": {
+"title": "ダブルダメージ",
+"description": "呪い「ダブルダメージ」をクリアする。"
+},
+"curse_economic_crisis": {
+"title": "経済危機",
+"description": "呪い「経済危機」をクリアする。"
+},
+"curse_countdown": {
+"title": "カウントダウン",
+"description": "呪い「カウントダウン」をクリアする。"
+},
+"curse_skeleton_army": {
+"title": "スケルトン軍団",
+"description": "呪い「スケルトン軍団」をクリアする。"
+},
+"curse_fish_escape": {
+"title": "逃走する魚",
+"description": "呪い「魚の逃走」をクリアする。"
+},
+"curse_time_bomb": {
+"title": "タイムボム",
+"description": "呪い「タイムボム」をクリアする。"
+},
+"curse_dark_matter": {
+"title": "ダークマター",
+"description": "呪い「ダークマター」をクリアする。"
+},
+"curse_chain_reaction": {
+"title": "連鎖反応",
+"description": "呪い「連鎖反応」をクリアする。"
+},
+"curse_invisible_fish": {
+"title": "透明な魚",
+"description": "呪い「透明な魚」をクリアする。"
+},
+"curse_reverse_market": {
+"title": "逆転市場",
+"description": "呪い「逆転市場」をクリアする。"
+},
+"curse_random_loop": {
+"title": "ランダムループ",
+"description": "呪い「ランダムループ」をクリアする。"
+},
+"curse_reverse_weight": {
+"title": "重量逆転",
+"description": "呪い「重量逆転」をクリアする。"
+},
+"curse_random_curse": {
+"title": "運試し",
+"description": "呪い「ランダム呪い」をクリアする。"
+},
+"curse_combo_1": {
+"title": "ダブル・トラブル",
+"description": "コンボ1（重い水 + 急流）をクリアする。"
+},
+"curse_combo_2": {
+"title": "経済的災難",
+"description": "コンボ2（経済危機 + ダブルダメージ）をクリアする。"
+},
+"curse_combo_3": {
+"title": "トリプル・トラブル",
+"description": "コンボ3（重い水 + 急流 + 経済危機）をクリアする。"
+},
+"curse_final_1": {
+"title": "悪夢に抗って",
+"description": "ファイナル1（透明な魚 + スケルトン軍団 + ダブルダメージ）をクリアする。"
+},
+"curse_final_2": {
+"title": "崩壊の瞬間",
+"description": "ファイナル2（カウントダウン + 連鎖反応 + 急流）をクリアする。"
+},
+"curse_final_3": {
+"title": "市場暴落",
+"description": "ファイナル3（逆転市場 + 魚の逃走）をクリアする。"
+},
+"curse_one_chance": {
+"title": "ワンチャンス",
+"description": "呪い「ワンチャンス」をクリアする。"
+},
+"all_curses": {
+"title": "呪い破り",
+"description": "全24種類の呪いを少なくとも1回ずつクリアする。"
+},
+"score_1000": {
+"title": "ルーキー・スコア",
+"description": "スコアを1,000獲得する。"
+},
+"score_10000": {
+"title": "ビッグ・フィッシャー",
+"description": "スコアを10,000獲得する。"
+},
+"score_50000": {
+"title": "伝説のスコア",
+"description": "スコアを50,000獲得する。"
+},
+"coins_1000": {
+"title": "金持ち",
+"description": "永続コインを合計1,000枚貯める。"
+},
+"coins_10000": {
+"title": "宝物庫",
+"description": "永続コインを合計10,000枚貯める。"
+},
+"personal_best": {
+"title": "記録更新",
+"description": "初めてパーソナルベストを保存する。"
+},
+"sink_once": {
+"title": "沈没した船長",
+"description": "航海中にボートを沈没させる。"
+},
+"rod_break_5": {
+"title": "竿の天敵",
+"description": "竿を5回折る。"
+},
+"play_midnight": {
+"title": "ナイトハンター",
+"description": "深夜0時から午前5時の間にプレイする。"
+},
+"full_storage": {
+"title": "満載",
+"description": "ストレージを完全に満杯にする。"
+},
+"catch_during_curse": {
+"title": "呪いの中の王",
+"description": "呪いが有効な間に King Fish を釣る。"
+},
+"whirlpool_escape": {
+"title": "渦潮からの脱出",
+"description": "渦潮が発生している間に魚を釣り上げる。"
+},
+"skeleton_curse_king": {
+"title": "骨の中の王",
+"description": "スケルトン軍団の呪いが有効な間に King Fish を釣る。"
+},
+"anchor_full_storage": {
+"title": "最後の一息",
+"description": "ストレージが満杯の時にアンカーブースターを使用する。"
+}
+}

@@ -1,0 +1,438 @@
+{
+"first_catch": {
+"title": "首次捕获",
+"description": "捕获你的第一条鱼。"
+},
+"bubble_5": {
+"title": "Bubble Fish 猎人",
+"description": "捕获 5 条 Bubble Fish。"
+},
+"bubble_50": {
+"title": "Bubble Fish 风暴",
+"description": "捕获 50 条 Bubble Fish。"
+},
+"sakura_5": {
+"title": "樱花",
+"description": "捕获 5 条 Sakura Fish。"
+},
+"sakura_50": {
+"title": "樱花雨",
+"description": "捕获 50 条 Sakura Fish。"
+},
+"zap_1": {
+"title": "触电",
+"description": "捕获你的第一条 Zap Fish。"
+},
+"zap_10": {
+"title": "风暴猎人",
+"description": "捕获 10 条 Zap Fish。"
+},
+"lava_1": {
+"title": "岩浆之触",
+"description": "捕获你的第一条 Lava Fish。"
+},
+"lava_10": {
+"title": "火山钓手",
+"description": "捕获 10 条 Lava Fish。"
+},
+"moon_1": {
+"title": "月光照射",
+"description": "捕获你的第一条 Moon Fish。"
+},
+"moon_10": {
+"title": "月光渔夫",
+"description": "捕获 10 条 Moon Fish。"
+},
+"candy_10": {
+"title": "甜蜜垂钓",
+"description": "捕获 10 条 Candy Fish。"
+},
+"crystal_1": {
+"title": "水晶般清晰",
+"description": "捕获你的第一条 Crystal Fish。"
+},
+"crystal_10": {
+"title": "水晶收藏家",
+"description": "捕获 10 条 Crystal Fish。"
+},
+"leaf_10": {
+"title": "树叶细语",
+"description": "捕获 10 条 Leaf Fish。"
+},
+"tide_1": {
+"title": "潮汐时刻",
+"description": "捕获你的第一条 Tide Fish。"
+},
+"tide_10": {
+"title": "潮汐大师",
+"description": "捕获 10 条 Tide Fish。"
+},
+"mushroom_1": {
+"title": "有毒触碰",
+"description": "捕获你的第一条 Mushroom Fish。"
+},
+"mushroom_5": {
+"title": "蘑菇森林",
+"description": "捕获 5 条 Mushroom Fish。"
+},
+"galaxy_1": {
+"title": "银河之门",
+"description": "捕获你的第一条 Galaxy Fish。"
+},
+"galaxy_5": {
+"title": "星辰收集者",
+"description": "捕获 5 条 Galaxy Fish。"
+},
+"king_1": {
+"title": "王者降临",
+"description": "捕获你的第一条 King Fish。"
+},
+"king_5": {
+"title": "King Fish 猎人",
+"description": "捕获 5 条 King Fish。"
+},
+"king_10": {
+"title": "加冕渔夫",
+"description": "捕获 10 条 King Fish。"
+},
+"doubloon_10": {
+"title": "遗失的金币",
+"description": "捕获 10 枚金币。"
+},
+"shell_10": {
+"title": "大海之声",
+"description": "捕获 10 个贝壳。"
+},
+"catch_100": {
+"title": "百鱼俱乐部",
+"description": "总共捕获 100 条鱼。"
+},
+"catch_500": {
+"title": "渔网大师",
+"description": "总共捕获 500 条鱼。"
+},
+"catch_1000": {
+"title": "海洋大师",
+"description": "总共捕获 1,000 条鱼。"
+},
+"all_types": {
+"title": "全套收藏",
+"description": "捕获每种类型的鱼至少一次。"
+},
+"boat_t1": {
+"title": "扬帆起航",
+"description": "驾驶 The Dinghy 进行你的第一次航行。"
+},
+"boat_t2": {
+"title": "彩绘船帆",
+"description": "购买 The Painted Skiff。"
+},
+"boat_t3": {
+"title": "玻璃纤维动力",
+"description": "购买 The Fiberglass。"
+},
+"boat_t4": {
+"title": "引擎轰鸣",
+"description": "购买 The Motor Cruiser。"
+},
+"boat_t5": {
+"title": "如风疾行",
+"description": "购买 The Speedster。"
+},
+"boat_t6": {
+"title": "捕鱼船",
+"description": "购买 The Trawler。"
+},
+"boat_t7": {
+"title": "船长之船",
+"description": "购买 The Captain's Vessel。"
+},
+"boat_t8": {
+"title": "研究员",
+"description": "购买 The Research Vessel。"
+},
+"boat_t9": {
+"title": "海盗之路",
+"description": "购买 The Corsair。"
+},
+"boat_t10": {
+"title": "传奇船长",
+"description": "购买 The Legend。"
+},
+"first_upgrade": {
+"title": "第一步",
+"description": "购买任何升级。"
+},
+"rod_max_any": {
+"title": "钢铁鱼竿",
+"description": "将任意船只的鱼竿升至满级。"
+},
+"storage_max_any": {
+"title": "大容量货舱",
+"description": "将任意船只的储物空间升至满级。"
+},
+"both_max_any": {
+"title": "装备齐全",
+"description": "将同一艘船的鱼竿和储物空间都升至满级。"
+},
+"legend_full": {
+"title": "完美的船",
+"description": "完成 The Legend 的每一项升级。"
+},
+"level_5": {
+"title": "走出黎明",
+"description": "完成前 5 关。"
+},
+"level_10": {
+"title": "欢迎来到 Twilight Reef",
+"description": "完成 Dawnbreak Cove (1-10)。"
+},
+"level_20": {
+"title": "穿过环礁",
+"description": "完成 Twilight Reef (11-20)。"
+},
+"level_30": {
+"title": "深渊之门",
+"description": "完成 Whispering Atolls (21-30)。"
+},
+"level_40": {
+"title": "风暴过后",
+"description": "完成 Abyssal Blue (31-40)。"
+},
+"level_50": {
+"title": "进度过半",
+"description": "完成 Tempest Strait (41-50)。"
+},
+"level_60": {
+"title": "极光之下",
+"description": "完成 Aurora Depths (51-60)。"
+},
+"level_70": {
+"title": "在 Crimson Moon 下",
+"description": "完成 Crimson Moon (61-70)。"
+},
+"level_80": {
+"title": "在 Chaos Vortex 中幸存",
+"description": "完成 Chaos Vortex (71-80)。"
+},
+"level_90": {
+"title": "典范的足迹",
+"description": "完成典范征程 (81-90)。"
+},
+"level_100": {
+"title": "Legend's End",
+"description": "完成所有区域。现在你就是传奇。"
+},
+"no_death_10": {
+"title": "不折之竿",
+"description": "在不弄断鱼竿的情况下完成前 10 关。"
+},
+"combo_2": {
+"title": "2 连击！",
+"description": "达成 2 连击。"
+},
+"combo_5": {
+"title": "手感火热！",
+"description": "达成 5 连击。"
+},
+"combo_7": {
+"title": "无人能挡！",
+"description": "达成 7 连击。"
+},
+"combo_10": {
+"title": "波塞冬模式",
+"description": "达成 10 连击。"
+},
+"combo_10_once": {
+"title": "一气呵成",
+"description": "在单次航行中达成 10 连击。"
+},
+"use_harpoon": {
+"title": "鱼叉发射",
+"description": "第一次使用鱼叉。"
+},
+"use_net": {
+"title": "撒网",
+"description": "第一次使用渔网。"
+},
+"use_tnt": {
+"title": "爆炸时间",
+"description": "第一次使用 TNT。"
+},
+"use_anchor": {
+"title": "抛锚",
+"description": "第一次使用锚点加速器。"
+},
+"all_boosters": {
+"title": "全副武装",
+"description": "使用过每种类型的加速器至少一次。"
+},
+"harpoon_multi": {
+"title": "串烧",
+"description": "单次鱼叉射击捕获 3 条或更多鱼。"
+},
+"tnt_5_once": {
+"title": "爆炸专家",
+"description": "使用一次 TNT 炸掉 5 条或更多鱼。"
+},
+"first_curse": {
+"title": "第一道诅咒",
+"description": "完成你的第一个诅咒关卡。"
+},
+"curse_heavy_waters": {
+"title": "重水",
+"description": "完成 重水 诅咒。"
+},
+"curse_fast_current": {
+"title": "急流",
+"description": "完成 急流 诅咒。"
+},
+"curse_blind_spot": {
+"title": "盲点",
+"description": "完成 盲点 诅咒。"
+},
+"curse_reverse_current": {
+"title": "逆流",
+"description": "完成 逆流 诅咒。"
+},
+"curse_double_damage": {
+"title": "双倍痛苦",
+"description": "完成 双倍伤害 诅咒。"
+},
+"curse_economic_crisis": {
+"title": "经济危机",
+"description": "完成 经济危机 诅咒。"
+},
+"curse_countdown": {
+"title": "倒计时",
+"description": "完成 倒计时 诅咒。"
+},
+"curse_skeleton_army": {
+"title": "骷髅大军",
+"description": "完成 骷髅大军 诅咒。"
+},
+"curse_fish_escape": {
+"title": "逃跑的鱼",
+"description": "完成 鱼类逃逸 诅咒。"
+},
+"curse_time_bomb": {
+"title": "定时炸弹",
+"description": "完成 定时炸弹 诅咒。"
+},
+"curse_dark_matter": {
+"title": "暗物质",
+"description": "完成 暗物质 诅咒。"
+},
+"curse_chain_reaction": {
+"title": "链式反应",
+"description": "完成 链式反应 诅咒。"
+},
+"curse_invisible_fish": {
+"title": "隐形鱼",
+"description": "完成 隐形鱼 诅咒。"
+},
+"curse_reverse_market": {
+"title": "市场反转",
+"description": "完成 市场反转 诅咒。"
+},
+"curse_random_loop": {
+"title": "随机循环",
+"description": "完成 随机循环 诅咒。"
+},
+"curse_reverse_weight": {
+"title": "重量反转",
+"description": "完成 重量反转 诅咒。"
+},
+"curse_random_curse": {
+"title": "运气的游戏",
+"description": "完成 随机诅咒 诅咒。"
+},
+"curse_combo_1": {
+"title": "双重麻烦",
+"description": "完成组合 1 (重水 + 急流)。"
+},
+"curse_combo_2": {
+"title": "经济灾难",
+"description": "完成组合 2 (经济危机 + 双倍伤害)。"
+},
+"curse_combo_3": {
+"title": "三重麻烦",
+"description": "完成组合 3 (重水 + 急流 + 经济危机)。"
+},
+"curse_final_1": {
+"title": "对抗噩梦",
+"description": "完成最终 1 (隐形鱼 + 骷髅大军 + 双倍伤害)。"
+},
+"curse_final_2": {
+"title": "崩溃时刻",
+"description": "完成最终 2 (倒计时 + 链式反应 + 急流)。"
+},
+"curse_final_3": {
+"title": "市场崩盘",
+"description": "完成最终 3 (市场反转 + 鱼类逃逸)。"
+},
+"curse_one_chance": {
+"title": "一次机会",
+"description": "完成 唯一机会 诅咒。"
+},
+"all_curses": {
+"title": "诅咒破解者",
+"description": "完成所有 24 种诅咒至少一次。"
+},
+"score_1000": {
+"title": "菜鸟分数",
+"description": "获得 1,000 分。"
+},
+"score_10000": {
+"title": "大渔夫",
+"description": "获得 10,000 分。"
+},
+"score_50000": {
+"title": "传奇分数",
+"description": "获得 50,000 分。"
+},
+"coins_1000": {
+"title": "大财主",
+"description": "累积 1,000 枚永久金币。"
+},
+"coins_10000": {
+"title": "金库",
+"description": "累积 10,000 枚永久金币。"
+},
+"personal_best": {
+"title": "纪录被打破",
+"description": "保存你的第一个个人最高纪录。"
+},
+"sink_once": {
+"title": "沉船船长",
+"description": "在一次航行中导致船只沉没。"
+},
+"rod_break_5": {
+"title": "鱼竿克星",
+"description": "弄断鱼竿 5 次。"
+},
+"play_midnight": {
+"title": "夜间猎人",
+"description": "在午夜至 05:00 之间游玩。"
+},
+"full_storage": {
+"title": "塞得满满当当",
+"description": "彻底填满储物空间。"
+},
+"catch_during_curse": {
+"title": "诅咒下的王者",
+"description": "在诅咒激活期间捕获一条 King Fish。"
+},
+"whirlpool_escape": {
+"title": "逃离漩涡",
+"description": "在漩涡激活期间成功捕获一条鱼。"
+},
+"skeleton_curse_king": {
+"title": "骨堆中的王者",
+"description": "在 骷髅大军 诅咒激活期间捕获一条 King Fish。"
+},
+"anchor_full_storage": {
+"title": "最后一口气",
+"description": "在储物空间已满时使用锚点加速器。"
+}
+}
