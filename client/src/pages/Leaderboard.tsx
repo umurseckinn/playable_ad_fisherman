@@ -8,11 +8,11 @@ export default function Leaderboard() {
   const { data: scores, isLoading } = useHighScores();
 
   return (
-    <div className="min-h-screen bg-sky-50 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-[32px] shadow-2xl overflow-hidden border-4 border-white">
+    <div className="flex min-h-screen items-center justify-center bg-sky-50 p-4 md:p-6">
+      <div className="flex w-full max-w-md flex-col overflow-hidden rounded-[32px] border-4 border-white bg-white shadow-2xl md:max-w-[960px] md:min-h-[calc(100dvh-48px)] md:rounded-[40px]">
         
         {/* Header */}
-        <div className="bg-primary p-8 text-white relative overflow-hidden">
+        <div className="relative overflow-hidden bg-primary p-8 text-white md:p-10">
           <div className="absolute top-0 right-0 opacity-10 transform translate-x-10 -translate-y-10">
             <Trophy className="w-48 h-48" />
           </div>
@@ -29,7 +29,7 @@ export default function Leaderboard() {
         </div>
 
         {/* List */}
-        <div className="p-4 max-h-[60vh] overflow-y-auto">
+        <div className="max-h-[60vh] overflow-y-auto p-4 md:max-h-none md:flex-1 md:p-6">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-12 gap-4">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>

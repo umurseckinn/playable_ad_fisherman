@@ -115,8 +115,8 @@ const LevelNode = React.memo(({
       onClick={handleClick}
       id={`level-node-${level}`}
       className={`
-        relative rounded-[20px] flex items-center justify-center text-3xl font-display font-black transition-[transform,opacity] duration-300 will-change-transform
-        ${isBossRow ? 'col-span-3 h-20' : 'aspect-square h-20'}
+        relative flex items-center justify-center rounded-[20px] text-3xl font-display font-black transition-[transform,opacity] duration-300 will-change-transform md:rounded-[24px] md:text-4xl
+        ${isBossRow ? 'col-span-3 h-20 md:h-28' : 'aspect-square h-20 md:h-28'}
         ${!isSelectable 
           ? "opacity-60 grayscale-[0.4] cursor-default border-2 border-white/5 shadow-inner" 
           : isSelected
@@ -248,7 +248,7 @@ export default function LevelSelect() {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4 pt-safe pb-safe overflow-hidden font-sans bg-slate-950">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 p-4 pt-safe pb-safe font-sans md:p-6">
       {/* 1. Global Dark Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-slate-900 to-black z-0" />
       
@@ -271,7 +271,7 @@ export default function LevelSelect() {
       </div>
 
       {/* 2. Glassmorphism Container - Optimized backdrop-blur for mobile */}
-      <div className="relative w-full max-w-md h-[90vh] bg-white/10 backdrop-blur-md rounded-[40px] shadow-[inset_0_0_20px_rgba(255,255,255,0.2)] border-4 border-white/30 flex flex-col overflow-hidden animate-in fade-in duration-500">
+      <div className="relative flex h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-[40px] border-4 border-white/30 bg-white/10 shadow-[inset_0_0_20px_rgba(255,255,255,0.2)] backdrop-blur-md animate-in fade-in duration-500 md:h-[calc(100dvh-36px)] md:max-w-[980px] md:rounded-[46px]">
         
         {/* Regional Background Image - Now contained inside the Phone */}
         <div 
@@ -284,7 +284,7 @@ export default function LevelSelect() {
         </div>
         
         {/* Header */}
-        <div className="p-6 pb-2 flex justify-between items-center relative z-10">
+        <div className="relative z-10 flex items-center justify-between p-6 pb-2 md:px-8 md:pb-3 md:pt-8">
           <Link href="/garage">
             <button className="p-3 rounded-2xl bg-white/20 text-white hover:bg-white/30 transition-all border-2 border-white/20 active:scale-90 shadow-lg">
               <ArrowLeft className="w-6 h-6 stroke-[3px]" />
@@ -310,9 +310,9 @@ export default function LevelSelect() {
 
         <div 
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto px-6 py-4 custom-scrollbar relative z-10 flex flex-col items-center justify-center"
+          className="custom-scrollbar relative z-10 flex flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-4 md:px-8 md:py-6"
         >
-          <div className="grid grid-cols-3 gap-2 w-full max-w-xs mx-auto">
+          <div className="mx-auto grid w-full max-w-xs grid-cols-3 gap-2 md:max-w-[760px] md:gap-4">
             {levels.map((level, index) => {
               const gameLevelNum = level - 1;
               const isBossLevel = gameLevelNum % 10 === 0;
@@ -339,7 +339,7 @@ export default function LevelSelect() {
         </div>
 
         {/* 4. Dynamic Info Panel & Juicy Start Button */}
-        <div className="px-6 py-4 bg-black/20 backdrop-blur-md border-t-2 border-white/10 relative z-20">
+        <div className="relative z-20 border-t-2 border-white/10 bg-black/20 px-6 py-4 backdrop-blur-md md:px-8 md:py-6">
           <div className="flex items-center justify-between mb-2 animate-in slide-in-from-bottom-4 duration-500">
             <button 
               onClick={prevStage}
@@ -353,7 +353,7 @@ export default function LevelSelect() {
               <div className="text-white font-display font-black text-sm tracking-tight leading-none mb-0.5 uppercase">
                 {(selectedLevel - 1) % 10 === 0 && (selectedLevel - 1) !== 0 ? "BOSS" : `${t('common.level', 'Level')} ${selectedLevel - 1}`}
               </div>
-              <div className="text-cyan-200 text-xs font-bold opacity-90 italic truncate max-w-[150px]">
+              <div className="max-w-[150px] truncate text-xs font-bold italic text-cyan-200 opacity-90 md:max-w-[320px] md:text-sm">
                 "{LEVEL_NAMES[selectedLevel] || "Unknown Waters"}"
               </div>
             </div>

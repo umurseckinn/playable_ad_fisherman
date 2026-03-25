@@ -703,7 +703,7 @@ export default function Home() {
 
   return (
     <div
-      className="min-h-screen bg-sky-100 flex flex-col items-center justify-center p-4 pt-safe-32 pb-safe-8 relative overflow-x-hidden overflow-y-auto font-sans"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden overflow-y-auto bg-sky-100 p-4 pt-safe-32 pb-safe-8 font-sans md:justify-start md:px-6 md:pb-10 md:pt-safe-32"
       onClickCapture={(event) => {
         const target = event.target as HTMLElement | null;
         if (target?.closest('button, a, [data-click-sfx="true"]')) {
@@ -723,7 +723,7 @@ export default function Home() {
       <div className="absolute bottom-[-10%] left-[-10%] w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-50" />
 
       {/* Main Card */}
-      <div className="max-w-sm w-full bg-white/80 backdrop-blur-md rounded-3xl shadow-2xl px-6 py-4 border-4 border-white relative z-10 flex flex-col items-center text-center">
+      <div className="relative z-10 flex w-full max-w-sm flex-col items-center rounded-3xl border-4 border-white bg-white/80 px-6 py-4 text-center shadow-2xl backdrop-blur-md md:max-w-[980px] md:min-h-[calc(100dvh-72px)] md:rounded-[40px] md:px-10 md:py-8">
         <button
           onClick={() => setShowPremiumStore(true)}
           aria-label={t("common.store", "Store")}
@@ -754,11 +754,11 @@ export default function Home() {
         </div>
         
         {/* Logo / Icon Area */}
-        <div className="flex items-center justify-center -mt-2 -mb-4 transform -rotate-6 hover:rotate-0 transition-transform duration-500 z-0">
+        <div className="z-0 -mb-4 -mt-2 flex -rotate-6 items-center justify-center transition-transform duration-500 hover:rotate-0 md:-mb-2 md:mt-4">
           <img
             src="/assets/home-logo-emblem.png"
             alt="Logo"
-            className="w-[288px] h-auto md:w-[384px] object-contain drop-shadow-md scale-105"
+            className="h-auto w-[288px] scale-105 object-contain drop-shadow-md md:w-[420px]"
           />
         </div>
 
@@ -771,8 +771,8 @@ export default function Home() {
           </AutoShrinkText>
         </h1>
 
-        <div className="mt-2 w-full">
-          <div className="flex gap-4 overflow-x-auto pb-2 snap-x hide-scrollbar">
+        <div className="mt-2 w-full md:mt-4">
+          <div className="hide-scrollbar flex gap-4 overflow-x-auto pb-2 snap-x md:gap-5 md:pb-3">
             {/* Fish & Environment Cards */}
             {[
               { id: 'bubble', color: '#E8F4FD', img: '/assets/fish/bubble_fish.png', w: 96, h: 72 },
@@ -825,7 +825,7 @@ export default function Home() {
         </div>
 
         {/* Global Shop Section */}
-        <div className="w-full mt-2 bg-slate-50 border-2 border-slate-100 rounded-2xl p-2">
+        <div className="mt-2 w-full rounded-2xl border-2 border-slate-100 bg-slate-50 p-2 md:mt-4 md:rounded-[28px] md:p-4">
           <div className="flex gap-0 justify-between overflow-x-auto overflow-y-hidden pb-1 hide-scrollbar">
             {[
               { id: 'harpoon', img: '/assets/boosters/harpoon.png', color: 'text-yellow-600', count: globalBoosters.harpoon, label: t('common.harpoon', 'Harpoon') },
@@ -846,7 +846,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="w-full space-y-3 mt-4">
+        <div className="mt-4 w-full space-y-3 md:mt-auto md:pt-6">
           <Link href={!tutorialDone ? "/game" : "/garage"}>
             <button className={`w-full group relative overflow-hidden ${!tutorialDone ? 'bg-amber-500 shadow-amber-500/25' : 'bg-primary shadow-blue-500/25'} text-white p-4 rounded-2xl font-bold text-xl shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98]`}>
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
@@ -862,14 +862,14 @@ export default function Home() {
       {/* Modals */}
       {showWelcomeModal && (
         <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-sm bg-white rounded-[32px] shadow-2xl p-8 relative border-4 border-slate-100">
+          <div className="relative w-full max-w-sm rounded-[32px] border-4 border-slate-100 bg-white p-8 shadow-2xl md:max-w-[760px]">
             <div className="text-center mb-6">
               <div className="text-2xl font-bold text-slate-800 font-display">
                 Select Your Language / Dilinizi Seçin
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-3 md:grid-cols-4">
               {LANGUAGE_OPTIONS.map((lang) => (
                 <button
                   key={lang.code}
@@ -891,7 +891,7 @@ export default function Home() {
 
       {isTrackingOnboarding && (
         <div className="fixed inset-0 z-[540] flex items-center justify-center bg-slate-950/88 backdrop-blur-md p-4">
-          <div className="w-full max-w-sm rounded-[32px] border-4 border-sky-100 bg-white p-8 text-center shadow-2xl">
+          <div className="w-full max-w-sm rounded-[32px] border-4 border-sky-100 bg-white p-8 text-center shadow-2xl md:max-w-[560px]">
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[28px] bg-sky-100 text-sky-600">
               <Loader2 className="h-10 w-10 animate-spin" />
             </div>
@@ -921,7 +921,7 @@ export default function Home() {
 
       {showSettings && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-sm bg-white rounded-[32px] shadow-2xl p-8 relative border-4 border-slate-100">
+          <div className="relative w-full max-w-sm rounded-[32px] border-4 border-slate-100 bg-white p-8 shadow-2xl md:max-w-[760px] md:p-10">
             <button 
               onClick={() => {
                 setShowSettings(false);
@@ -1191,7 +1191,7 @@ export default function Home() {
 
       {showLevelPicker && (
         <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-white rounded-[28px] shadow-2xl border-4 border-slate-100 p-6 relative">
+          <div className="relative w-full max-w-md rounded-[28px] border-4 border-slate-100 bg-white p-6 shadow-2xl md:max-w-[840px] md:p-8">
             <button
               onClick={() => setShowLevelPicker(false)}
               className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors"
@@ -1204,7 +1204,7 @@ export default function Home() {
                 {isAdminMode ? t('ui.admin_mode_msg', "Admin mode selection") : t('ui.unlocked_up_to', `Unlocked up to L{level}`, { level: userUnlockedLevel })}
               </div>
             </div>
-            <div className="grid grid-cols-5 gap-2 max-h-[420px] overflow-y-auto pr-1 hide-scrollbar">
+            <div className="hide-scrollbar grid max-h-[420px] grid-cols-5 gap-2 overflow-y-auto pr-1 md:max-h-[560px] md:grid-cols-8 md:gap-3">
               {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
                 const internalLevel = num;
                 const isSelected = isAdminMode

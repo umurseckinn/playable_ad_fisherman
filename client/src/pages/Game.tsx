@@ -1398,12 +1398,19 @@ export default function Game() {
   };
 
   return (
-    <div className="relative w-full h-screen bg-slate-900 flex items-center justify-center overflow-hidden"
+    <div
+      className="relative flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-slate-900"
       style={{
         paddingTop: 'env(safe-area-inset-top)',
-        paddingBottom: 'env(safe-area-inset-bottom)'
-      }}>
-      <div ref={playAreaRef} className="relative w-full h-full max-w-[450px] max-h-[800px] bg-sky-100 shadow-2xl overflow-hidden md:rounded-[32px] md:border-8 md:border-slate-800">
+        paddingRight: 'env(safe-area-inset-right)',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        paddingLeft: 'env(safe-area-inset-left)',
+      }}
+    >
+      <div
+        ref={playAreaRef}
+        className="relative h-full w-full max-w-[450px] max-h-[800px] overflow-hidden bg-sky-100 shadow-2xl md:max-h-none md:max-w-none md:shadow-none"
+      >
         {/* Playable Area */}
         {gameState === "playing" && (
           <>

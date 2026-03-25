@@ -163,14 +163,14 @@ export default function Achievements() {
           display: none;
         }
         `}</style>
-        <div className="relative mx-auto flex h-full w-full max-w-md items-center justify-center">
+        <div className="relative mx-auto flex h-full w-full max-w-md items-center justify-center md:max-w-[980px]">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="achievements-title"
-            className="relative z-[1] flex w-full max-w-md flex-col overflow-hidden rounded-[28px] border border-[rgba(245,200,66,0.45)] shadow-[0_28px_70px_rgba(0,0,0,0.45)]"
+            className="relative z-[1] flex w-full max-w-md flex-col overflow-hidden rounded-[28px] border border-[rgba(245,200,66,0.45)] shadow-[0_28px_70px_rgba(0,0,0,0.45)] md:max-w-[980px] md:rounded-[34px]"
             style={{
-              height: "min(520px, calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px))",
+              height: "min(860px, calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px))",
               backgroundImage: "url('/assets/achievement_background.png')",
               backgroundSize: "cover",
               backgroundPosition: "center",
@@ -216,7 +216,7 @@ export default function Achievements() {
                 </div>
               </div>
 
-              <div className="achievements-scrollbar-hide mt-3 flex gap-2 overflow-x-auto pb-1">
+              <div className="achievements-scrollbar-hide mt-3 flex gap-2 overflow-x-auto pb-1 md:gap-3">
                 {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((category) => (
                   <button
                     key={category}
@@ -240,7 +240,7 @@ export default function Achievements() {
             {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((category) => (
               <div
                 key={category}
-                className={`space-y-2 ${activeCategory === category ? "block" : "hidden"}`}
+                className={`${activeCategory === category ? "grid gap-3 md:grid-cols-2" : "hidden"}`}
                 aria-hidden={activeCategory !== category}
               >
                 {achievementsByCategory[category].map((achievement) => {
@@ -346,7 +346,7 @@ export default function Achievements() {
             paddingLeft: "max(16px, calc(env(safe-area-inset-left, 0px) + 16px))",
           }}
         >
-          <div className="mx-auto flex min-h-full w-full max-w-md items-start justify-center">
+          <div className="mx-auto flex min-h-full w-full max-w-md items-start justify-center md:max-w-[760px]">
             <div
               role="dialog"
               aria-modal="true"
