@@ -10,10 +10,8 @@ const K = {
   maxLevelReached: 'fj_maxLevelReached',
   personalBest: 'fj_personalBest',
   activeVehicle: 'fj_activeVehicle',
-  selectedStartLevel: 'fj_selectedStartLevel',
   userSelectedStartLevel: 'fj_userSelectedStartLevel',
   userUnlockedLevel: 'fj_userUnlockedLevel',
-  adminMode: 'fj_adminMode',
   passCards: 'fj_passCards',
   adFree: 'fj_adFree',
   legacyPremiumExpiry: 'fj_premiumExpiry',
@@ -37,7 +35,6 @@ const K = {
 };
 
 const TUTORIAL_CAUGHT_KEY = 'fj_tutorial_caught';
-const ADMIN_DISCOVERY_CAUGHT_KEY = 'fj_admin_discovery_caught';
 const STREAK_KEY = 'fj_dailyStreak';
 const LEGACY_PROFILE_KEYS = [
   'global_boosters',
@@ -159,25 +156,6 @@ export function hasTutorialCaught(type: FishClass): boolean {
   return Boolean(map[type]);
 }
 
-export function markAdminDiscoveryCatch(type: FishClass) {
-  const raw = localStorage.getItem(ADMIN_DISCOVERY_CAUGHT_KEY);
-  const map = raw ? JSON.parse(raw) : {};
-  if (!map[type]) {
-    map[type] = true;
-    localStorage.setItem(ADMIN_DISCOVERY_CAUGHT_KEY, JSON.stringify(map));
-  }
-}
-
-export function hasAdminDiscoveryCatch(type: FishClass): boolean {
-  const raw = localStorage.getItem(ADMIN_DISCOVERY_CAUGHT_KEY);
-  const map = raw ? JSON.parse(raw) : {};
-  return Boolean(map[type]);
-}
-
-export function clearAdminDiscoveryCaught() {
-  localStorage.removeItem(ADMIN_DISCOVERY_CAUGHT_KEY);
-}
-
 // ── Permanent Coins ──────────────────────────────────────────────────────────
 
 export function getPermanentCoins(): number {
@@ -211,18 +189,11 @@ export function getMaxLevelReached(): number {
   return getNum(K.maxLevelReached, 1);
 }
 
-/** 
+/**
  * Updates the maximum level passed by the user.
  * Level 1 is Tutorial. Levels 2-100 are game levels 1-99.
- * Only updates persistent storage if NOT in admin mode.
  */
 export function updateMaxLevelReached(level: number) {
-  // If we are in admin mode, do NOT update the user's permanent progress
-  if (getAdminMode()) {
-    console.log(`[AdminMode] Level ${level} passed, but user progress not updated.`);
-    return;
-  }
-
   const currentMax = getMaxLevelReached();
   if (level > currentMax) {
     setNum(K.maxLevelReached, level);
@@ -256,18 +227,6 @@ export function setActiveVehicleId(id: string) {
   localStorage.setItem(K.activeVehicle, id);
 }
 
-// ── Selected Start Level ──────────────────────────────────────────────────────
-
-export function getSelectedStartLevel(): number {
-  const raw = getNum(K.selectedStartLevel, 1);
-  return Math.min(100, Math.max(1, raw));
-}
-
-export function setSelectedStartLevel(level: number) {
-  const clamped = Math.min(100, Math.max(1, Math.floor(level)));
-  setNum(K.selectedStartLevel, clamped);
-}
-
 export function getUserSelectedStartLevel(): number {
   const raw = getNum(K.userSelectedStartLevel, 1);
   return Math.min(100, Math.max(1, raw));
@@ -286,18 +245,6 @@ export function getUserUnlockedLevel(): number {
 export function updateUserUnlockedLevel(level: number) {
   const clamped = Math.min(100, Math.max(1, Math.floor(level)));
   setNum(K.userUnlockedLevel, Math.max(getUserUnlockedLevel(), clamped));
-}
-
-export function getAdminMode(): boolean {
-  return getBool(K.adminMode);
-}
-
-export function setAdminMode(value: boolean) {
-  const wasAdminMode = getAdminMode();
-  setBool(K.adminMode, value);
-  if (value && !wasAdminMode) {
-    clearAdminDiscoveryCaught();
-  }
 }
 
 // ── Pass Cards ───────────────────────────────────────────────────────────────
@@ -408,9 +355,6 @@ export function setLevel2TutorialCompleted(value: boolean) {
 }
 
 export function getStartLevelForMode(): number {
-  if (getAdminMode()) {
-    return getSelectedStartLevel();
-  }
   const unlocked = getUserUnlockedLevel();
   const selected = getUserSelectedStartLevel();
   const tutorialDone = isTutorialCompleted();
@@ -501,10 +445,8 @@ export function resetProfile(vehicleIds: string[]) {
   localStorage.removeItem(K.maxLevelReached);
   localStorage.removeItem(K.personalBest);
   localStorage.removeItem(K.activeVehicle);
-  localStorage.removeItem(K.selectedStartLevel);
   localStorage.removeItem(K.userSelectedStartLevel);
   localStorage.removeItem(K.userUnlockedLevel);
-  localStorage.removeItem(K.adminMode);
   localStorage.removeItem(K.passCards);
   localStorage.removeItem(K.adFree);
   localStorage.removeItem(K.legacyPremiumExpiry);
@@ -525,7 +467,6 @@ export function resetProfile(vehicleIds: string[]) {
   localStorage.removeItem(K.storageTutorial);
   localStorage.removeItem(K.boatTutorial);
   localStorage.removeItem(TUTORIAL_CAUGHT_KEY);   // 'fj_tutorial_caught'
-  localStorage.removeItem(ADMIN_DISCOVERY_CAUGHT_KEY);
   localStorage.removeItem('fj_achievements');
   localStorage.removeItem('fj_completed_curses');
   localStorage.removeItem('fj_caught_types');

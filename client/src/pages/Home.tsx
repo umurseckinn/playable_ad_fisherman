@@ -1,4 +1,4 @@
-import { Play, RotateCcw, X, Lock, Settings, Globe, Anchor, Music, Volume2, Trophy, Loader2 } from "lucide-react";
+import { Play, RotateCcw, X, Settings, Globe, Music, Volume2, Trophy, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import { InfoCard } from "../components/InfoCard";
@@ -6,7 +6,7 @@ import { FishClass } from "../game/types";
 import { Link, useLocation } from "wouter";
 import { BoosterPurchaseModal, BoosterType, PurchasePackage } from "../components/BoosterPurchaseModal";
 import { PremiumStoreModal, type PremiumBoosterOffer, type PremiumBundleId, type PremiumStorePurchaseResult } from "../components/PremiumStoreModal";
-import { resetProfile, getSelectedStartLevel, setSelectedStartLevel, getAdminMode, setAdminMode, getUserSelectedStartLevel, setUserSelectedStartLevel, getUserUnlockedLevel, isTutorialCompleted, getPassCards, addPassCards, getPermanentCoins, setPermanentCoins, buyVehicle, isVehicleOwned, isPremiumActive, setRevenueCatPremiumExpiryAt, getPersonalBest, hasAcceptedInitialLegalConsent, setAcceptedInitialLegalConsent } from "../game/storage";
+import { resetProfile, getPassCards, addPassCards, getPermanentCoins, setPermanentCoins, buyVehicle, isVehicleOwned, isPremiumActive, setRevenueCatPremiumExpiryAt, getPersonalBest, hasAcceptedInitialLegalConsent, setAcceptedInitialLegalConsent, isTutorialCompleted } from "../game/storage";
 import { VEHICLES } from "../game/vehicles";
 import { preloadStageBackgrounds } from "../game/levelNames";
 import { useTranslation, type Language } from "../lib/i18n";
@@ -86,11 +86,6 @@ export default function Home() {
   const [permanentDoubloons, setPermanentDoubloonsState] = useState(() => getPermanentCoins());
   const [premiumActive, setPremiumActiveState] = useState(() => isPremiumActive());
   const [globalBoosters, setGlobalBoosters] = useState<GlobalBoostersState>(() => readGlobalBoosters());
-  const [showLevelPicker, setShowLevelPicker] = useState(false);
-  const [isAdminMode, setIsAdminMode] = useState(() => getAdminMode());
-  const [adminSelectedStartLevel, setAdminSelectedStartLevelState] = useState(() => getSelectedStartLevel());
-  const [userSelectedStartLevel, setUserSelectedStartLevelState] = useState(() => getUserSelectedStartLevel());
-  const [userUnlockedLevel] = useState(() => getUserUnlockedLevel());
   const [showSettings, setShowSettings] = useState(false);
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
@@ -106,7 +101,6 @@ export default function Home() {
   const languageDropdownRef = useRef<HTMLDivElement | null>(null);
   const { t, currentLanguage, changeLanguage } = useTranslation();
   const tutorialDone = isTutorialCompleted();
-  const effectiveUserStartLevel = Math.min(userSelectedStartLevel, userUnlockedLevel);
   const trawlerName = VEHICLES.find((vehicle) => vehicle.id === "t6")?.name ?? "The Trawler";
   const platform = Capacitor.getPlatform();
   const isNativePlatform = platform === "ios" || platform === "android";
@@ -172,13 +166,6 @@ export default function Home() {
   }, [notifyEconomyChange]);
 
   useEffect(() => {
-    // Check for showPicker query param
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('showPicker') === 'true') {
-      setShowLevelPicker(true);
-      window.history.replaceState({}, '', '/');
-    }
-
     const handleStorage = () => {
       syncEconomyState();
       setDailyRewardClaimedToday(dailyRewardManager.isClaimedToday());
@@ -1040,46 +1027,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Admin Mode Toggle */}
-              <div className="flex items-center justify-between rounded-2xl border-2 border-slate-100 bg-slate-50/50 px-4 py-3 text-sm font-bold text-slate-600">
-                <span className="flex items-center gap-2 italic uppercase">
-                  <Lock className="w-4 h-4 opacity-50" />
-                  {t('ui.admin_mode', 'Admin Mode')}
-                </span>
-                <button
-                  onClick={() => {
-                    const next = !isAdminMode;
-                    setAdminMode(next);
-                    setIsAdminMode(next);
-                  }}
-                  className={`relative h-8 w-24 rounded-full transition-colors ${isAdminMode ? "bg-yellow-400" : "bg-slate-200"}`}
-                >
-                  <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow-sm transition-all ${isAdminMode ? "left-[3.25rem]" : "left-1"}`} />
-                  <span className="absolute inset-0 flex items-center justify-between px-2 text-[10px] font-black text-slate-800">
-                    <span className={isAdminMode ? "opacity-100" : "opacity-30"}>ADM</span>
-                    <span className={!isAdminMode ? "opacity-100" : "opacity-30"}>USR</span>
-                  </span>
-                </button>
-              </div>
-
-              {/* Levels Selector */}
-              <button
-                onClick={() => {
-                  setShowLevelPicker(true);
-                }}
-                className="w-full flex items-center justify-between rounded-2xl border-2 border-slate-100 bg-slate-50/50 px-4 py-4 text-sm font-bold text-slate-600 hover:bg-white hover:border-primary/20 transition-all"
-              >
-                <span className="flex items-center gap-2 italic uppercase">
-                  <Anchor className="w-4 h-4 opacity-50" />
-                  {t('ui.select_level', 'Select Level')}
-                </span>
-                <span className="text-primary font-black bg-blue-50 px-3 py-1 rounded-lg">
-                  {isAdminMode
-                    ? (adminSelectedStartLevel === 1 ? t('ui.tutorial', "Tutorial") : `${t('common.level', 'Level')} ${adminSelectedStartLevel - 1}`)
-                    : (tutorialDone ? `${t('common.level', 'Level')} ${effectiveUserStartLevel - 1}` : t('ui.tutorial', 'Tutorial'))}
-                </span>
-              </button>
-
               {/* Reset Progress Button */}
               <div className="pt-4 border-t border-slate-100">
                 <button
@@ -1175,72 +1122,6 @@ export default function Home() {
         />
       )}
 
-      {showLevelPicker && (
-        <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-white rounded-[28px] shadow-2xl border-4 border-slate-100 p-6 relative">
-            <button
-              onClick={() => setShowLevelPicker(false)}
-              className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <div className="text-center mb-4">
-              <div className="text-xl font-bold text-slate-800">{t('ui.levels_title', 'LEVELS')}</div>
-              <div className="text-xs text-slate-500 mt-1">
-                {isAdminMode ? t('ui.admin_mode_msg', "Admin mode selection") : t('ui.unlocked_up_to', `Unlocked up to L{level}`, { level: userUnlockedLevel })}
-              </div>
-            </div>
-            <div className="grid grid-cols-5 gap-2 max-h-[420px] overflow-y-auto pr-1 hide-scrollbar">
-              {Array.from({ length: 100 }, (_, i) => i + 1).map(num => {
-                const internalLevel = num;
-                const isSelected = isAdminMode
-                  ? internalLevel === adminSelectedStartLevel
-                  : internalLevel === effectiveUserStartLevel;
-                const isLocked = !isAdminMode && internalLevel > userUnlockedLevel;
-                const isTutorial = internalLevel === 1;
-
-                if (!isAdminMode && isTutorial && tutorialDone) return null;
-
-                return (
-                  <button
-                    key={num}
-                    onClick={() => {
-                      if (isLocked) return;
-                      if (isAdminMode) {
-                        setAdminSelectedStartLevelState(internalLevel);
-                        setSelectedStartLevel(internalLevel);
-                      } else {
-                        setUserSelectedStartLevelState(internalLevel);
-                        setUserSelectedStartLevel(internalLevel);
-                      }
-                      setShowLevelPicker(false);
-                    }}
-                    className={`
-                      h-12 rounded-xl flex items-center justify-center font-bold text-sm transition-all relative
-                      ${isLocked ? 'bg-slate-50 text-slate-300 cursor-not-allowed' :
-                        isSelected ? 'bg-primary text-white shadow-lg shadow-blue-200 scale-105 z-10' :
-                        'bg-slate-100 text-slate-600 hover:bg-slate-200'}
-                    `}
-                  >
-                    {isLocked && <Lock className="w-3 h-3 absolute top-1 right-1 opacity-40" />}
-                    {isTutorial ? "Tut" : num - 1}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Admin Mode Switch (Hidden toggle) */}
-      <div 
-        className="fixed bottom-4 left-4 w-8 h-8 opacity-0 hover:opacity-10 cursor-pointer z-50"
-        onClick={() => {
-          const next = !isAdminMode;
-          setIsAdminMode(next);
-          setAdminMode(next);
-        }}
-      />
     </div>
   );
 }

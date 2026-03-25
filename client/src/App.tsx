@@ -16,20 +16,13 @@ import { AudioManager } from "@/managers/AudioManager";
 import { adMobService } from "@/services/AdMobService";
 import { t } from "@/lib/i18n";
 
-import { getAdminMode } from "./game/storage";
-
 function GarageWrapper() {
   const [, setLocation] = useLocation();
-  const isAdminMode = getAdminMode();
 
   return (
     <Garage
       onStartFishing={(vehicleId) => {
-        if (isAdminMode) {
-          setLocation(`/game?vehicle=${vehicleId}`);
-        } else {
-          setLocation(`/levels?vehicle=${vehicleId}`);
-        }
+        setLocation(`/levels?vehicle=${vehicleId}`);
       }}
     />
   );

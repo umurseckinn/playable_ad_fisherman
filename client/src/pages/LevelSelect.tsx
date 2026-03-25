@@ -4,7 +4,7 @@ import { Home as HomeIcon, ArrowLeft, Play, Lock, Crown, Star, Gift, Anchor, Inf
 import { LEVEL_CONFIG } from "@/game/GameEngine";
 import { LEVEL_NAMES, STAGE_BACKGROUNDS, preloadStageBackgrounds } from "@/game/levelNames";
 import { BACKGROUND_THEMES, type BackgroundTheme } from "@/game/DynamicBackgroundManager";
-import { getAdminMode, getSelectedStartLevel, getUserSelectedStartLevel, getUserUnlockedLevel, setSelectedStartLevel, setUserSelectedStartLevel, isTutorialCompleted, getStartLevelForMode, getMaxLevelReached } from "@/game/storage";
+import { setUserSelectedStartLevel, getMaxLevelReached } from "@/game/storage";
 
 import { RegionIntroCard } from "@/components/RegionIntroCard";
 import { t } from "@/lib/i18n";
@@ -164,7 +164,6 @@ const LevelNode = React.memo(({
 
 export default function LevelSelect() {
   const [, setLocation] = useLocation();
-  const isAdminMode = getAdminMode();
   
   const maxInternalLevelReached = getMaxLevelReached(); 
   const maxGameLevelPassed = Math.max(0, maxInternalLevelReached - 1);
@@ -172,7 +171,7 @@ export default function LevelSelect() {
   const highestSelectableGameLevel = lastCheckpointPassed + 1;
   const highestSelectableInternalId = highestSelectableGameLevel + 1;
 
-  const initialLevel = isAdminMode ? getStartLevelForMode() : highestSelectableInternalId;
+  const initialLevel = highestSelectableInternalId;
   const [selectedLevel, setSelectedLevel] = useState(initialLevel);
   const [currentStage, setCurrentStage] = useState(() => Math.floor((selectedLevel - 2) / 10));
   const [showRegionIntro, setShowRegionIntro] = useState(false);
@@ -227,11 +226,7 @@ export default function LevelSelect() {
   const selectedLevelStyle = useMemo(() => getLevelNodeStyle(selectedLevel), [selectedLevel]);
 
   const startLevel = () => {
-    if (isAdminMode) {
-      setSelectedStartLevel(selectedLevel);
-    } else {
-      setUserSelectedStartLevel(selectedLevel);
-    }
+    setUserSelectedStartLevel(selectedLevel);
     setLocation("/game");
   };
 
@@ -296,7 +291,7 @@ export default function LevelSelect() {
               <AutoShrinkText maxFontSize={24}>{t('ui.island_select', 'Island Select')}</AutoShrinkText>
             </h2>
             <div className="text-cyan-100 text-[11px] font-bold tracking-widest uppercase opacity-90 text-center w-full truncate px-1">
-              {isAdminMode ? t('ui.explorer_mode', "🗺️ EXPLORER MODE") : t(`regions.r${currentStage + 1}`, STAGE_NAMES[currentStage])}
+              {t(`regions.r${currentStage + 1}`, STAGE_NAMES[currentStage])}
             </div>
           </div>
 
@@ -323,13 +318,13 @@ export default function LevelSelect() {
                   level={level}
                   gameLevelNum={gameLevelNum}
                   isSelected={selectedLevel === level}
-                  isSelectable={isAdminMode || gameLevelNum <= highestSelectableGameLevel}
-                  isPassed={!isAdminMode && gameLevelNum <= maxGameLevelPassed}
+                  isSelectable={gameLevelNum <= highestSelectableGameLevel}
+                  isPassed={gameLevelNum <= maxGameLevelPassed}
                   isCheckpoint={gameLevelNum % 5 === 0}
                   isBoss={isBossLevel}
                   isBossRow={isBossRow}
                   onClick={() => {
-                    const isSelectable = isAdminMode || gameLevelNum <= highestSelectableGameLevel;
+                    const isSelectable = gameLevelNum <= highestSelectableGameLevel;
                     if (isSelectable) setSelectedLevel(level);
                   }}
                 />
