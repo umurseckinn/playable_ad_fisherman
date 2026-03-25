@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, Clock, Fuel, Anchor, Pause, Home as HomeIcon, Play, Bomb, X, Music, Volume2 } from "lucide-react";
@@ -13,16 +13,13 @@ import {
   submitPersonalBest,
   type RunScoreBreakdown,
   getStartLevelForMode,
-  getAdminMode,
   updateUserUnlockedLevel,
   getPermanentCoins,
   setPermanentCoins,
   isTutorialCompleted,
   setTutorialCompleted,
   hasTutorialCaught,
-  hasAdminDiscoveryCatch,
   markTutorialCatch,
-  markAdminDiscoveryCatch,
   spendPermanentCoins,
   getPassCards,
   usePassCard,
@@ -77,6 +74,51 @@ import {
 } from "@/services/RevenueCatCatalog";
 
 const MARKET_REWARDED_AD_LIMIT = 10;
+const TABLET_MIN_SCREEN_SIDE = 768;
+const MAX_TABLET_RENDER_DPR = 2;
+
+type GameRenderMetrics = {
+  canvasWidth: number;
+  canvasHeight: number;
+  scaleX: number;
+  scaleY: number;
+};
+
+const DEFAULT_GAME_RENDER_METRICS: GameRenderMetrics = {
+  canvasWidth: CANVAS_WIDTH,
+  canvasHeight: CANVAS_HEIGHT,
+  scaleX: 1,
+  scaleY: 1,
+};
+
+function isTabletSizedScreen() {
+  if (typeof window === "undefined") return false;
+  const screenWidth = window.screen?.width ?? window.innerWidth;
+  const screenHeight = window.screen?.height ?? window.innerHeight;
+  return Math.min(screenWidth, screenHeight) >= TABLET_MIN_SCREEN_SIDE;
+}
+
+function getTabletRenderMetrics(container: HTMLElement | null): GameRenderMetrics {
+  if (!container || typeof window === "undefined") {
+    return DEFAULT_GAME_RENDER_METRICS;
+  }
+
+  const rect = container.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) {
+    return DEFAULT_GAME_RENDER_METRICS;
+  }
+
+  const dpr = Math.min(window.devicePixelRatio || 1, MAX_TABLET_RENDER_DPR);
+  const canvasWidth = Math.max(CANVAS_WIDTH, Math.round(rect.width * dpr));
+  const canvasHeight = Math.max(CANVAS_HEIGHT, Math.round(rect.height * dpr));
+
+  return {
+    canvasWidth,
+    canvasHeight,
+    scaleX: canvasWidth / CANVAS_WIDTH,
+    scaleY: canvasHeight / CANVAS_HEIGHT,
+  };
+}
 
 export default function Game() {
   const [, setLocation] = useLocation();
@@ -221,6 +263,8 @@ export default function Game() {
   const itemRewardAnimation = useItemRewardAnimation();
   const platform = Capacitor.getPlatform();
   const isNativePlatform = platform === "ios" || platform === "android";
+  const [isNativeTablet, setIsNativeTablet] = useState(false);
+  const [renderMetrics, setRenderMetrics] = useState<GameRenderMetrics>(DEFAULT_GAME_RENDER_METRICS);
   const revenueCatPriceCatalog = useRevenueCatPriceCatalog();
   const passCardPriceLabels = {
     sailor: getRevenueCatPriceLabel(revenueCatPriceCatalog, "sailors_pass", "$1.99"),
@@ -271,6 +315,48 @@ export default function Game() {
     setPremiumActive(isPremiumActive());
     setRunRights(readRunRights());
   }, [readRunRights]);
+
+  useEffect(() => {
+    if (!isNativePlatform) {
+      setIsNativeTablet(false);
+      setRenderMetrics(DEFAULT_GAME_RENDER_METRICS);
+      return;
+    }
+
+    const updateTabletLayout = () => {
+      const nextIsTablet = isTabletSizedScreen();
+      setIsNativeTablet(nextIsTablet);
+      setRenderMetrics(nextIsTablet ? getTabletRenderMetrics(playAreaRef.current) : DEFAULT_GAME_RENDER_METRICS);
+    };
+
+    updateTabletLayout();
+
+    const resizeObserver = typeof ResizeObserver !== "undefined" && playAreaRef.current
+      ? new ResizeObserver(() => updateTabletLayout())
+      : null;
+
+    if (resizeObserver && playAreaRef.current) {
+      resizeObserver.observe(playAreaRef.current);
+    }
+
+    window.addEventListener("resize", updateTabletLayout);
+
+    return () => {
+      window.removeEventListener("resize", updateTabletLayout);
+      resizeObserver?.disconnect();
+    };
+  }, [isNativePlatform]);
+
+  useLayoutEffect(() => {
+    const ctx = canvasRef.current?.getContext("2d");
+    const bgCtx = bgCanvasRef.current?.getContext("2d");
+    if (!ctx || !bgCtx) return;
+
+    ctx.setTransform(renderMetrics.scaleX, 0, 0, renderMetrics.scaleY, 0, 0);
+    bgCtx.setTransform(renderMetrics.scaleX, 0, 0, renderMetrics.scaleY, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    bgCtx.imageSmoothingEnabled = true;
+  }, [renderMetrics]);
 
   useEffect(() => {
     if (!isPaused) return;
@@ -361,13 +447,10 @@ export default function Game() {
         const kingBonus = runStats.current.kingFishCount * 500;
         const totalFinalScore = baseScore + depthBonus + kingBonus;
 
-        // Personal best and record logic only for non-admin mode
         let isNewRecord = false;
-        if (!getAdminMode()) {
-          isNewRecord = submitPersonalBest(totalFinalScore);
-          if (isNewRecord) {
-            AchievementManager.getInstance().unlock('personal_best');
-          }
+        isNewRecord = submitPersonalBest(totalFinalScore);
+        if (isNewRecord) {
+          AchievementManager.getInstance().unlock('personal_best');
         }
 
         setScoreBreakdown({
@@ -417,9 +500,7 @@ export default function Game() {
     if (initialLevel <= 1 && levelToCommit >= 10 && !runHadHookBreakBeforeLevel10Ref.current) {
       am.unlock('no_death_10');
     }
-    if (!getAdminMode()) {
-      updateUserUnlockedLevel(levelToCommit + 1); // Persist next-level unlocks only after the player leaves the market.
-    }
+    updateUserUnlockedLevel(levelToCommit + 1); // Persist next-level unlocks only after the player leaves the market.
     pendingCompletedLevelRef.current = null;
   }, [initialLevel]);
 
@@ -662,9 +743,7 @@ export default function Game() {
       },
       onLevelComplete: (level) => {
         pendingCompletedLevelRef.current = level; // Hold completion rewards until the player actually starts the next leg.
-        if (!getAdminMode()) {
-          runStats.current.maxLevel = Math.max(runStats.current.maxLevel, level);
-        }
+        runStats.current.maxLevel = Math.max(runStats.current.maxLevel, level);
         const state = engineRef.current?.getState();
         if (state) {
           setTimeLeft(Math.ceil(state.timeRemaining));
@@ -721,28 +800,16 @@ export default function Game() {
         confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
       },
       onFishCaught: (fish, meta: CatchMeta) => {
-        const isAdminModeActive = getAdminMode();
         const isTutorialLevel = currentLevel <= 1;
         const discoverySourceAllowed =
           meta.source === 'normal' || meta.source === 'anchor' || meta.source === 'harpoon';
-        const hasAlreadyCaught = isAdminModeActive
-          ? hasAdminDiscoveryCatch(fish.type)
-          : hasTutorialCaught(fish.type);
-        const markCaught = (type: FishClass) => {
-          if (isAdminModeActive) {
-            markAdminDiscoveryCatch(type);
-          } else {
-            markTutorialCatch(type);
-          }
-        };
+        const hasAlreadyCaught = hasTutorialCaught(fish.type);
         const showDiscoveryFlow = (targetFish: { type: FishClass; name: string }) => {
-          const targetAlreadyCaught = isAdminModeActive
-            ? hasAdminDiscoveryCatch(targetFish.type)
-            : hasTutorialCaught(targetFish.type);
+          const targetAlreadyCaught = hasTutorialCaught(targetFish.type);
 
           if (targetFish.type === 'env_bubbles') {
             if (!isTutorialLevel && discoverySourceAllowed && !targetAlreadyCaught) {
-              markCaught(targetFish.type);
+              markTutorialCatch(targetFish.type);
               setDiscoveryFish('bubbles');
               if (engineRef.current) {
                 engineRef.current.pause();
@@ -754,7 +821,7 @@ export default function Game() {
 
           if (isRewardItemType(targetFish.type)) {
             if (!isTutorialLevel && discoverySourceAllowed && !targetAlreadyCaught) {
-              markCaught(targetFish.type);
+              markTutorialCatch(targetFish.type);
               itemRewardAnimation.enqueue({
                 id: targetFish.type,
                 name: targetFish.name,
@@ -775,7 +842,7 @@ export default function Game() {
             isFishDiscoveryType(targetFish.type) &&
             !targetAlreadyCaught
           ) {
-            markCaught(targetFish.type);
+            markTutorialCatch(targetFish.type);
             setDiscoveryFish(targetFish.type);
             if (engineRef.current) {
               engineRef.current.pause();
@@ -784,7 +851,7 @@ export default function Game() {
             return;
           }
 
-          if (!isTutorialLevel && !isAdminModeActive && discoverySourceAllowed && !hasTutorialCaught(targetFish.type)) {
+          if (!isTutorialLevel && discoverySourceAllowed && !hasTutorialCaught(targetFish.type)) {
             markTutorialCatch(targetFish.type);
             setDiscoveryCard(targetFish.type);
             if (engineRef.current) {
@@ -796,8 +863,7 @@ export default function Game() {
         const isFirstTimeDiscoveryCandidate =
           !isTutorialLevel &&
           discoverySourceAllowed &&
-          !hasAlreadyCaught &&
-          (isRewardItemType(fish.type) || isFishDiscoveryType(fish.type) || !isAdminModeActive);
+          !hasAlreadyCaught;
 
         if (fish.type === 'king') {
           runStats.current.kingFishCount++;
@@ -1400,7 +1466,14 @@ export default function Game() {
         paddingTop: 'env(safe-area-inset-top)',
         paddingBottom: 'env(safe-area-inset-bottom)'
       }}>
-      <div ref={playAreaRef} className="relative w-full h-full max-w-[450px] max-h-[800px] bg-sky-100 shadow-2xl overflow-hidden md:rounded-[32px] md:border-8 md:border-slate-800">
+      <div
+        ref={playAreaRef}
+        className={`relative bg-sky-100 shadow-2xl overflow-hidden ${
+          isNativeTablet
+            ? "w-full h-full max-w-none max-h-none"
+            : "w-full h-full max-w-[450px] max-h-[800px] md:rounded-[32px] md:border-8 md:border-slate-800"
+        }`}
+      >
         {/* Playable Area */}
         {gameState === "playing" && (
           <>
@@ -1472,11 +1545,17 @@ export default function Game() {
                 </div>
               )}
             </div>
-            <canvas ref={bgCanvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} className="absolute inset-0 w-full h-full block" style={{ zIndex: 0 }} />
+            <canvas
+              ref={bgCanvasRef}
+              width={renderMetrics.canvasWidth}
+              height={renderMetrics.canvasHeight}
+              className="absolute inset-0 w-full h-full block"
+              style={{ zIndex: 0 }}
+            />
             <canvas
               ref={canvasRef}
-              width={CANVAS_WIDTH}
-              height={CANVAS_HEIGHT}
+              width={renderMetrics.canvasWidth}
+              height={renderMetrics.canvasHeight}
               onPointerDown={(e) => {
                 setIsPointerDown(true);
                 setTntDragged(false);
