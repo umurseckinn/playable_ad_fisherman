@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "TAG {day}",
       "title": "Tägliche Login-Belohnung",
+      "voyage_gifts_title": "Reisegeschenke des Abenteurers",
       "close_aria": "Tagesbelohnung schließen",
       "locked_badge": "Gesperrt",
       "preview_label": "Belohnungsvorschau",

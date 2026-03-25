@@ -14,6 +14,7 @@ export type ClaimResult = "claimed" | "already_claimed" | "not_available";
 
 const BOOSTERS_STORAGE_KEY = "global_boosters";
 const PREMIUM_EXPIRY_KEY = "fj_premiumExpiry";
+const SESSION_DISMISS_KEY = "fj_dailyRewardDismissedDate";
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 function parseLocalDateString(value: string): Date | null {
@@ -60,10 +61,35 @@ export class DailyRewardManager {
     return getStreakData().lastClaimDate === this.todayStr();
   }
 
+  dismissForSession() {
+    try {
+      sessionStorage.setItem(SESSION_DISMISS_KEY, this.todayStr());
+    } catch {
+      // Best effort only.
+    }
+  }
+
+  private isDismissedForSession(): boolean {
+    try {
+      return sessionStorage.getItem(SESSION_DISMISS_KEY) === this.todayStr();
+    } catch {
+      return false;
+    }
+  }
+
+  private clearSessionDismiss() {
+    try {
+      sessionStorage.removeItem(SESSION_DISMISS_KEY);
+    } catch {
+      // Best effort only.
+    }
+  }
+
   shouldShowModal(): boolean {
     const data = getStreakData();
     if (data.completed || data.currentDay >= 30) return false;
-    return data.lastClaimDate !== this.todayStr();
+    if (data.lastClaimDate === this.todayStr()) return false;
+    return !this.isDismissedForSession();
   }
 
   checkAndUpdateStreak(): void {
@@ -118,6 +144,7 @@ export class DailyRewardManager {
       completed: nextDay === 30,
     });
 
+    this.clearSessionDismiss();
     this.dispatchEconomyUpdate();
     return "claimed";
   }

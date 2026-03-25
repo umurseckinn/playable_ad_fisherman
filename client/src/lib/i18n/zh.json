@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "第 {day} 天",
       "title": "每日登录奖励",
+      "voyage_gifts_title": "冒险者旅途赠礼",
       "close_aria": "关闭每日奖励",
       "locked_badge": "已锁定",
       "preview_label": "奖励预览",

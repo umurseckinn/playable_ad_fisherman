@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "GIORNO {day}",
       "title": "Ricompensa accesso giornaliero",
+      "voyage_gifts_title": "Doni di viaggio dell'avventuriero",
       "close_aria": "Chiudi ricompensa giornaliera",
       "locked_badge": "Bloccato",
       "preview_label": "Anteprima ricompensa",

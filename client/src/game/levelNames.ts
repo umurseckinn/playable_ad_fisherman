@@ -119,7 +119,7 @@ export const STAGE_BACKGROUNDS = [
 const stageBackgroundUrls = STAGE_BACKGROUNDS.map((name) => `/assets/episodes/${name}`);
 let stageBackgroundPreloadStarted = false;
 
-export const preloadStageBackgrounds = () => {
+export const preloadStageBackgrounds = (options?: { eager?: boolean }) => {
   if (stageBackgroundPreloadStarted) return;
   if (typeof window === 'undefined') return;
   stageBackgroundPreloadStarted = true;
@@ -130,6 +130,10 @@ export const preloadStageBackgrounds = () => {
       img.src = url;
     });
   };
+  if (options?.eager) {
+    run();
+    return;
+  }
   const idle = (window as any).requestIdleCallback as undefined | ((cb: () => void, opts?: { timeout: number }) => void);
   if (idle) {
     idle(run, { timeout: 1500 });

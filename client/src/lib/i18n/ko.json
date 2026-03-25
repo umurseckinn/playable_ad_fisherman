@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "{day}일차",
       "title": "일일 로그인 보상",
+      "voyage_gifts_title": "모험가의 여정 선물",
       "close_aria": "일일 보상 닫기",
       "locked_badge": "잠김",
       "preview_label": "보상 미리보기",

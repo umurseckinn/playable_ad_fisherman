@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "DAY {day}",
       "title": "Daily Login Reward",
+      "voyage_gifts_title": "Adventurer's Journey Gifts",
       "close_aria": "Close daily reward",
       "locked_badge": "Locked",
       "preview_label": "Preview Reward",

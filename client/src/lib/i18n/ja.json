@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "{day}日目",
       "title": "デイリーログイン報酬",
+      "voyage_gifts_title": "冒険者の旅の贈り物",
       "close_aria": "デイリー報酬を閉じる",
       "locked_badge": "ロック中",
       "preview_label": "報酬プレビュー",

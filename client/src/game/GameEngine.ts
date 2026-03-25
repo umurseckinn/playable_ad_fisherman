@@ -4377,6 +4377,9 @@ export class GameEngine {
     const { drawX, drawY, displayWidth, displayHeight, spriteKey } = this.getBoatRenderMetrics();
     const sprite = this.spriteManager.getImage(spriteKey);
     if (!sprite || !sprite.complete || sprite.naturalWidth === 0) {
+      if (!this.assetsLoaded) {
+        return;
+      }
       this.drawBoatFallback();
       return;
     }

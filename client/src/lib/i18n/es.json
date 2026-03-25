@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "DÍA {day}",
       "title": "Recompensa diaria de inicio",
+      "voyage_gifts_title": "Regalos del viaje del aventurero",
       "close_aria": "Cerrar recompensa diaria",
       "locked_badge": "Bloqueado",
       "preview_label": "Vista previa",

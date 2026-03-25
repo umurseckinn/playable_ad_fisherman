@@ -569,6 +569,8 @@ export default function Garage({ onStartFishing }: GarageProps) {
 
 function BobbingSprite({ vehicleFile, vehicleName }: { vehicleFile: string; vehicleName: string }) {
   const imgRef = useRef<HTMLImageElement>(null);
+  const imageSrc = `/assets/fisherman_and_boat/${vehicleFile}`;
+  const [isImageReady, setIsImageReady] = useState(false);
 
   useEffect(() => {
     let frame: number;
@@ -584,15 +586,51 @@ function BobbingSprite({ vehicleFile, vehicleName }: { vehicleFile: string; vehi
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    setIsImageReady(false);
+
+    const probe = new Image();
+    probe.decoding = "async";
+    if ("fetchPriority" in probe) {
+      (probe as HTMLImageElement & { fetchPriority?: "high" }).fetchPriority = "high";
+    }
+
+    const markReady = () => {
+      if (!cancelled) {
+        setIsImageReady(true);
+      }
+    };
+
+    probe.onload = markReady;
+    probe.onerror = markReady;
+    probe.src = imageSrc;
+
+    if (probe.complete) {
+      markReady();
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [imageSrc]);
+
   return (
-    <img
-      ref={imgRef}
-      src={`/assets/fisherman_and_boat/${vehicleFile}`}
-      alt={vehicleName}
-      className="max-h-[140px] max-w-[280px] object-contain"
-      style={{ imageRendering: 'auto' }}
-      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-    />
+    <div className="flex min-h-[140px] min-w-[280px] items-center justify-center">
+      <img
+        ref={imgRef}
+        src={imageSrc}
+        alt={vehicleName}
+        loading="eager"
+        className={`max-h-[140px] max-w-[280px] object-contain transition-opacity duration-200 ${isImageReady ? "opacity-100" : "opacity-0"}`}
+        style={{ imageRendering: 'auto' }}
+        onLoad={() => setIsImageReady(true)}
+        onError={(e) => {
+          setIsImageReady(true);
+          (e.target as HTMLImageElement).style.display = 'none';
+        }}
+      />
+    </div>
   );
 }
 

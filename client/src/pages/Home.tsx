@@ -15,6 +15,7 @@ import { PassCardPurchaseModal } from "../components/PassCardPurchaseModal";
 import { DailyRewardModal } from "../components/DailyRewardModal";
 import { LegalConsentModal } from "../components/LegalConsentModal";
 import { toast } from "../hooks/use-toast";
+import { restartAppToFirstLaunch } from "../lib/appRestart";
 import { getRevenueCatPriceLabel, useRevenueCatPriceCatalog } from "../hooks/useRevenueCatPriceCatalog";
 import { AudioManager } from "../managers/AudioManager";
 import { DailyRewardManager } from "../managers/DailyRewardManager";
@@ -244,16 +245,11 @@ export default function Home() {
   }, [hasCompletedInitialOnboarding]);
 
   useEffect(() => {
-    if (!hasCompletedInitialOnboarding || showWelcomeModal || dailyRewardClaimedToday) return;
-
-    const timer = window.setTimeout(() => {
-      if (dailyRewardManager.shouldShowModal()) {
-        setShowDailyReward(true);
-      }
-    }, 800);
-
-    return () => window.clearTimeout(timer);
-  }, [currentLanguage, dailyRewardClaimedToday, dailyRewardManager, hasCompletedInitialOnboarding, showWelcomeModal]);
+    if (!hasCompletedInitialOnboarding || showWelcomeModal || dailyRewardClaimedToday || showDailyReward) return;
+    if (dailyRewardManager.shouldShowModal()) {
+      setShowDailyReward(true);
+    }
+  }, [currentLanguage, dailyRewardClaimedToday, dailyRewardManager, hasCompletedInitialOnboarding, showDailyReward, showWelcomeModal]);
 
   const syncPremiumFromRevenueCat = useCallback(async () => {
     if (!isNativePlatform) return;
@@ -1112,7 +1108,7 @@ export default function Home() {
                   onClick={() => {
                     if (confirm(t('ui.reset_confirm', 'Are you sure? This will reset all your progress!'))) {
                       resetProfile(VEHICLES.map(v => v.id));
-                      window.location.reload();
+                      restartAppToFirstLaunch("/");
                     }
                   }}
                   className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-2xl bg-red-50 text-red-500 font-bold hover:bg-red-100 transition-colors"
@@ -1143,7 +1139,10 @@ export default function Home() {
             }
             return result;
           }}
-          onClose={() => setShowDailyReward(false)}
+          onClose={() => {
+            dailyRewardManager.dismissForSession();
+            setShowDailyReward(false);
+          }}
           currentDay={dailyRewardManager.getStreakDay()}
           currentReward={dailyRewardManager.getCurrentReward()}
           allRewards={dailyRewardManager.getAllRewards()}

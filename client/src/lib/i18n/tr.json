@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "GÜN {day}",
       "title": "Günlük Giriş Ödülü",
+      "voyage_gifts_title": "Maceracı'nın Yolculuk Hediyeleri",
       "close_aria": "Günlük ödülü kapat",
       "locked_badge": "Kilitli",
       "preview_label": "Ödül Önizlemesi",

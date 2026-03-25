@@ -286,6 +286,7 @@
     "daily_rewards": {
       "day": "JOUR {day}",
       "title": "Récompense de connexion quotidienne",
+      "voyage_gifts_title": "Cadeaux de voyage de l'aventurier",
       "close_aria": "Fermer la récompense quotidienne",
       "locked_badge": "Verrouillé",
       "preview_label": "Aperçu de la récompense",

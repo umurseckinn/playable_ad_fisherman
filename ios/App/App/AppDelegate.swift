@@ -1,13 +1,17 @@
 import UIKit
 import Capacitor
+import QuartzCore
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
+    private var splashOverlayView: UIView?
+    private var launchStartTime = CACurrentMediaTime()
+    private var hasShownExtendedNativeSplash = false
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        launchStartTime = CACurrentMediaTime()
         return true
     }
 
@@ -26,7 +30,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ application: UIApplication) {
-        // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+        guard !hasShownExtendedNativeSplash else {
+            return
+        }
+
+        hasShownExtendedNativeSplash = true
+        showExtendedNativeSplashIfNeeded()
     }
 
     func applicationWillTerminate(_ application: UIApplication) {
@@ -44,6 +53,46 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Feel free to add additional processing here, but if you want the App API to support
         // tracking app url opens, make sure to keep this call
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
+    }
+
+    private func showExtendedNativeSplashIfNeeded() {
+        let keyWindow = self.window ?? UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .first(where: { $0.isKeyWindow })
+
+        guard let window = keyWindow,
+              let launchViewController = UIStoryboard(name: "LaunchScreen", bundle: nil).instantiateInitialViewController()
+        else {
+            return
+        }
+
+        let overlayView = launchViewController.view!
+        overlayView.frame = window.bounds
+        overlayView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        window.addSubview(overlayView)
+        window.bringSubviewToFront(overlayView)
+        splashOverlayView = overlayView
+
+        let elapsed = CACurrentMediaTime() - launchStartTime
+        let remainingDuration = max(0, 3.5 - elapsed)
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + remainingDuration) { [weak self] in
+            self?.dismissExtendedNativeSplash()
+        }
+    }
+
+    private func dismissExtendedNativeSplash() {
+        guard let splashOverlayView = splashOverlayView else {
+            return
+        }
+
+        UIView.animate(withDuration: 0.25, delay: 0, options: [.curveEaseOut], animations: {
+            splashOverlayView.alpha = 0
+        }, completion: { [weak self] _ in
+            splashOverlayView.removeFromSuperview()
+            self?.splashOverlayView = nil
+        })
     }
 
 }
