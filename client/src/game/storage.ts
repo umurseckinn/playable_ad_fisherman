@@ -23,6 +23,7 @@ const K = {
   runStorageSaves: 'fj_runStorageSaves',
   runRodSaves: 'fj_runRodSaves',
   runAdSaves: 'fj_runAdSaves',
+  initialLegalConsentAccepted: 'fj_initialLegalConsentAccepted',
   tutorialCompleted: 'fj_tutorialCompleted',
   level2TutorialCompleted: 'fj_level2TutorialCompleted',
   rodTutorial: 'fj_rodTutorial',
@@ -97,6 +98,14 @@ export function getStreakData(): StreakData {
   } catch {
     return DEFAULT_STREAK_DATA;
   }
+}
+
+export function hasAcceptedInitialLegalConsent(): boolean {
+  return getBool(K.initialLegalConsentAccepted);
+}
+
+export function setAcceptedInitialLegalConsent(value: boolean) {
+  setBool(K.initialLegalConsentAccepted, value);
 }
 
 export function saveStreakData(data: StreakData) {
@@ -463,6 +472,7 @@ export function resetProfile(vehicleIds: string[]) {
   localStorage.removeItem(K.runStorageSaves);
   localStorage.removeItem(K.runRodSaves);
   localStorage.removeItem(K.runAdSaves);
+  localStorage.removeItem(K.initialLegalConsentAccepted);
   localStorage.removeItem(K.tutorialCompleted);
   localStorage.removeItem(K.level2TutorialCompleted);
 

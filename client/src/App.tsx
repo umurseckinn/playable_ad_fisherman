@@ -116,67 +116,6 @@ function App() {
     });
   }, []);
 
-  useEffect(() => {
-    let disposed = false;
-    let timerId: number | null = null;
-
-    const requestTrackingPermission = () => {
-      if (disposed) {
-        return;
-      }
-
-      void adMobService.requestTrackingPermissionIfNeeded().catch((error) => {
-        console.error("AdMob tracking permission prompt failed.", error);
-      });
-    };
-
-    const scheduleTrackingPermissionRequest = () => {
-      if (timerId !== null) {
-        window.clearTimeout(timerId);
-      }
-
-      timerId = window.setTimeout(() => {
-        requestTrackingPermission();
-      }, 600);
-    };
-
-    const handleInitialInteraction = () => {
-      document.removeEventListener("touchstart", handleInitialInteraction);
-      document.removeEventListener("click", handleInitialInteraction);
-      scheduleTrackingPermissionRequest();
-    };
-
-    const handleForeground = () => {
-      if (document.visibilityState !== "visible") {
-        return;
-      }
-
-      scheduleTrackingPermissionRequest();
-    };
-
-    document.addEventListener("touchstart", handleInitialInteraction, { once: true, passive: true });
-    document.addEventListener("click", handleInitialInteraction, { once: true });
-    document.addEventListener("visibilitychange", handleForeground);
-    window.addEventListener("focus", handleForeground);
-    window.addEventListener("pageshow", handleForeground);
-    document.addEventListener("resume", handleForeground as EventListener);
-
-    scheduleTrackingPermissionRequest();
-
-    return () => {
-      disposed = true;
-      if (timerId !== null) {
-        window.clearTimeout(timerId);
-      }
-      document.removeEventListener("touchstart", handleInitialInteraction);
-      document.removeEventListener("click", handleInitialInteraction);
-      document.removeEventListener("visibilitychange", handleForeground);
-      window.removeEventListener("focus", handleForeground);
-      window.removeEventListener("pageshow", handleForeground);
-      document.removeEventListener("resume", handleForeground as EventListener);
-    };
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       <Toaster />

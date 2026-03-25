@@ -1,4 +1,4 @@
-import { Play, RotateCcw, X, Lock, Settings, Globe, Anchor, Music, Volume2, Trophy } from "lucide-react";
+import { Play, RotateCcw, X, Lock, Settings, Globe, Anchor, Music, Volume2, Trophy, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import { InfoCard } from "../components/InfoCard";
@@ -6,13 +6,14 @@ import { FishClass } from "../game/types";
 import { Link, useLocation } from "wouter";
 import { BoosterPurchaseModal, BoosterType, PurchasePackage } from "../components/BoosterPurchaseModal";
 import { PremiumStoreModal, type PremiumBoosterOffer, type PremiumBundleId, type PremiumStorePurchaseResult } from "../components/PremiumStoreModal";
-import { resetProfile, getSelectedStartLevel, setSelectedStartLevel, getAdminMode, setAdminMode, getUserSelectedStartLevel, setUserSelectedStartLevel, getUserUnlockedLevel, isTutorialCompleted, getPassCards, addPassCards, getPermanentCoins, setPermanentCoins, buyVehicle, isVehicleOwned, isPremiumActive, setPremiumExpiryAt, getPersonalBest } from "../game/storage";
+import { resetProfile, getSelectedStartLevel, setSelectedStartLevel, getAdminMode, setAdminMode, getUserSelectedStartLevel, setUserSelectedStartLevel, getUserUnlockedLevel, isTutorialCompleted, getPassCards, addPassCards, getPermanentCoins, setPermanentCoins, buyVehicle, isVehicleOwned, isPremiumActive, setPremiumExpiryAt, getPersonalBest, hasAcceptedInitialLegalConsent, setAcceptedInitialLegalConsent } from "../game/storage";
 import { VEHICLES } from "../game/vehicles";
 import { preloadStageBackgrounds } from "../game/levelNames";
 import { useTranslation, type Language } from "../lib/i18n";
 import { AutoShrinkText } from "../components/ui/AutoShrinkText";
 import { PassCardPurchaseModal } from "../components/PassCardPurchaseModal";
 import { DailyRewardModal } from "../components/DailyRewardModal";
+import { LegalConsentModal } from "../components/LegalConsentModal";
 import { toast } from "../hooks/use-toast";
 import { getRevenueCatPriceLabel, useRevenueCatPriceCatalog } from "../hooks/useRevenueCatPriceCatalog";
 import { AudioManager } from "../managers/AudioManager";
@@ -31,6 +32,7 @@ import {
   hasProcessedRevenueCatTransaction,
   markRevenueCatTransactionProcessed,
 } from "../services/RevenueCatCatalog";
+import { adMobService } from "../services/AdMobService";
 
 const LANGUAGE_OPTIONS: { code: Language; flag: string; label: string }[] = [
   { code: "en", flag: "🇺🇸", label: "EN" },
@@ -91,6 +93,11 @@ export default function Home() {
   const [showSettings, setShowSettings] = useState(false);
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
+  const [isTrackingOnboarding, setIsTrackingOnboarding] = useState(() => !hasAcceptedInitialLegalConsent());
+  const [showLegalConsentModal, setShowLegalConsentModal] = useState(false);
+  const [initialPrivacyAccepted, setInitialPrivacyAccepted] = useState(false);
+  const [initialTermsAccepted, setInitialTermsAccepted] = useState(false);
+  const [initialLegalConsentAccepted, setInitialLegalConsentAcceptedState] = useState(() => hasAcceptedInitialLegalConsent());
   const initialAudio = AudioManager.getInstance().getVolumes();
   const [audioMuted, setAudioMuted] = useState(initialAudio.isMuted);
   const [musicVolumePercent, setMusicVolumePercent] = useState(Math.round(initialAudio.musicVolume * 100));
@@ -117,6 +124,7 @@ export default function Home() {
     epicPack: getRevenueCatPriceLabel(revenueCatPriceCatalog, "booster_epic_pack", "$3.99"),
     megaPack: getRevenueCatPriceLabel(revenueCatPriceCatalog, "booster_mega_pack", "$7.99"),
   };
+  const hasCompletedInitialOnboarding = initialLegalConsentAccepted && !isTrackingOnboarding && !showLegalConsentModal;
 
   const syncEconomyState = useCallback(() => {
     setGlobalBoosters(readGlobalBoosters());
@@ -199,13 +207,44 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const stored = localStorage.getItem('selectedLanguage') ?? localStorage.getItem('language');
-    const isValid = LANGUAGE_OPTIONS.some((l) => l.code === stored);
-    if (!isValid) setShowWelcomeModal(true);
-  }, []);
+    if (initialLegalConsentAccepted) {
+      setIsTrackingOnboarding(false);
+      setShowLegalConsentModal(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsTrackingOnboarding(true);
+    setShowLegalConsentModal(false);
+
+    void adMobService.requestTrackingPermissionIfNeeded()
+      .catch((error) => {
+        console.error("AdMob tracking permission prompt failed during onboarding.", error);
+      })
+      .finally(() => {
+        if (cancelled) return;
+        setIsTrackingOnboarding(false);
+        setShowLegalConsentModal(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialLegalConsentAccepted]);
 
   useEffect(() => {
-    if (showWelcomeModal || dailyRewardClaimedToday) return;
+    if (!hasCompletedInitialOnboarding) {
+      setShowWelcomeModal(false);
+      return;
+    }
+
+    const stored = localStorage.getItem('selectedLanguage') ?? localStorage.getItem('language');
+    const isValid = LANGUAGE_OPTIONS.some((l) => l.code === stored);
+    setShowWelcomeModal(!isValid);
+  }, [hasCompletedInitialOnboarding]);
+
+  useEffect(() => {
+    if (!hasCompletedInitialOnboarding || showWelcomeModal || dailyRewardClaimedToday) return;
 
     const timer = window.setTimeout(() => {
       if (dailyRewardManager.shouldShowModal()) {
@@ -214,7 +253,7 @@ export default function Home() {
     }, 800);
 
     return () => window.clearTimeout(timer);
-  }, [currentLanguage, dailyRewardClaimedToday, dailyRewardManager, showWelcomeModal]);
+  }, [currentLanguage, dailyRewardClaimedToday, dailyRewardManager, hasCompletedInitialOnboarding, showWelcomeModal]);
 
   const syncPremiumFromRevenueCat = useCallback(async () => {
     if (!isNativePlatform) return;
@@ -264,12 +303,25 @@ export default function Home() {
   const selectedLanguageOption =
     LANGUAGE_OPTIONS.find((l) => l.code === currentLanguage) ?? LANGUAGE_OPTIONS[0];
 
+  const openExternalDocument = useCallback((url: string) => {
+    const popup = window.open(url, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.assign(url);
+    }
+  }, []);
+
   const selectLanguage = (lang: Language) => {
     localStorage.setItem('selectedLanguage', lang);
     setLanguageDropdownOpen(false);
     setShowWelcomeModal(false);
     changeLanguage(lang);
   };
+
+  const handleInitialLegalContinue = useCallback(() => {
+    setAcceptedInitialLegalConsent(true);
+    setInitialLegalConsentAcceptedState(true);
+    setShowLegalConsentModal(false);
+  }, []);
 
   const showInsufficientDoubloonsToast = (cost: number, current: number) => {
     toast({
@@ -840,6 +892,36 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {isTrackingOnboarding && (
+        <div className="fixed inset-0 z-[540] flex items-center justify-center bg-slate-950/88 backdrop-blur-md p-4">
+          <div className="w-full max-w-sm rounded-[32px] border-4 border-sky-100 bg-white p-8 text-center shadow-2xl">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[28px] bg-sky-100 text-sky-600">
+              <Loader2 className="h-10 w-10 animate-spin" />
+            </div>
+            <h2 className="mt-5 text-3xl font-display font-black text-slate-900">
+              {t("ui.onboarding_tracking_title", "Preparing Your Voyage")}
+            </h2>
+            <p className="mt-3 text-sm font-medium leading-6 text-slate-500">
+              {t(
+                "ui.onboarding_tracking_desc",
+                "We're requesting ad tracking permission before the first launch flow continues.",
+              )}
+            </p>
+          </div>
+        </div>
+      )}
+
+      <LegalConsentModal
+        isOpen={showLegalConsentModal}
+        privacyAccepted={initialPrivacyAccepted}
+        termsAccepted={initialTermsAccepted}
+        onPrivacyAcceptedChange={setInitialPrivacyAccepted}
+        onTermsAcceptedChange={setInitialTermsAccepted}
+        onOpenPrivacy={() => openExternalDocument("https://nbgapp.me/boatman-privacy.html")}
+        onOpenTerms={() => openExternalDocument("https://nbgapp.me/boatman-terms.html")}
+        onContinue={handleInitialLegalContinue}
+      />
 
       {showSettings && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
