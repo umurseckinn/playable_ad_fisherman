@@ -28,7 +28,7 @@ import {
   usePassCard,
   addPassCards,
   isPremiumActive,
-  setPremiumExpiryAt,
+  setRevenueCatPremiumExpiryAt,
   initRunRights,
   consumeRunRight,
   getRunRightCount,
@@ -219,7 +219,8 @@ export default function Game() {
   const interstitialAdInFlightRef = useRef(false);
   const rewardedAdInFlightRef = useRef(false);
   const itemRewardAnimation = useItemRewardAnimation();
-  const isNativePlatform = Capacitor.getPlatform() === "ios";
+  const platform = Capacitor.getPlatform();
+  const isNativePlatform = platform === "ios" || platform === "android";
   const revenueCatPriceCatalog = useRevenueCatPriceCatalog();
   const passCardPriceLabels = {
     sailor: getRevenueCatPriceLabel(revenueCatPriceCatalog, "sailors_pass", "$1.99"),
@@ -455,11 +456,7 @@ export default function Game() {
       ]);
       const activeEntitlement = getActivePremiumEntitlement(status.customerInfo);
 
-      if (activeEntitlement?.expirationDateMillis) {
-        setPremiumExpiryAt(activeEntitlement.expirationDateMillis);
-      } else {
-        setPremiumExpiryAt(0);
-      }
+      setRevenueCatPremiumExpiryAt(activeEntitlement?.expirationDateMillis ?? 0);
 
       refreshPremiumRuntime();
     } catch (error) {
@@ -2209,12 +2206,9 @@ export default function Game() {
               if (result.cancelled) return;
 
               const activeEntitlement = getActivePremiumEntitlement(result.customerInfo);
-              if (activeEntitlement?.expirationDateMillis) {
-                setPremiumExpiryAt(activeEntitlement.expirationDateMillis);
-              }
+              setRevenueCatPremiumExpiryAt(activeEntitlement?.expirationDateMillis ?? 0);
               initRunRights();
-              setPremiumActive(Boolean(activeEntitlement?.isActive));
-              setRunRights(readRunRights());
+              refreshPremiumRuntime();
               setShowAdFreeInfoModal(false);
               toast({
                 title: t("ui.premium_store.ad_free_title", "Premium Activated"),
@@ -2241,12 +2235,9 @@ export default function Game() {
               if (result.cancelled) return;
 
               const activeEntitlement = getActivePremiumEntitlement(result.customerInfo);
-              if (activeEntitlement?.expirationDateMillis) {
-                setPremiumExpiryAt(activeEntitlement.expirationDateMillis);
-              }
+              setRevenueCatPremiumExpiryAt(activeEntitlement?.expirationDateMillis ?? 0);
               initRunRights();
-              setPremiumActive(Boolean(activeEntitlement?.isActive));
-              setRunRights(readRunRights());
+              refreshPremiumRuntime();
               setShowAdFreeInfoModal(false);
               toast({
                 title: t("ui.premium_store.ad_free_title", "Premium Activated"),

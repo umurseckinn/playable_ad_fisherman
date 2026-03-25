@@ -16,7 +16,9 @@ const K = {
   adminMode: 'fj_adminMode',
   passCards: 'fj_passCards',
   adFree: 'fj_adFree',
-  premiumExpiry: 'fj_premiumExpiry',
+  legacyPremiumExpiry: 'fj_premiumExpiry',
+  temporaryPremiumExpiry: 'fj_temporaryPremiumExpiry',
+  revenueCatPremiumExpiry: 'fj_revenueCatPremiumExpiry',
   runFullRefill: 'fj_runFullRefill',
   runStorageRefill: 'fj_runStorageRefill',
   runRodRefill: 'fj_runRodRefill',
@@ -87,6 +89,32 @@ function getBool(key: string): boolean {
 }
 function setBool(key: string, value: boolean) {
   localStorage.setItem(key, value ? 'true' : 'false');
+}
+
+let didMigrateLegacyPremiumExpiry = false;
+
+function sanitizeTimestamp(value: number): number {
+  return Math.max(0, Math.floor(value));
+}
+
+function migrateLegacyPremiumExpiry() {
+  if (didMigrateLegacyPremiumExpiry) return;
+  didMigrateLegacyPremiumExpiry = true;
+
+  const legacyExpiry = sanitizeTimestamp(getNum(K.legacyPremiumExpiry, 0));
+  if (legacyExpiry <= 0) {
+    localStorage.removeItem(K.legacyPremiumExpiry);
+    return;
+  }
+
+  const currentTemporaryExpiry = sanitizeTimestamp(getNum(K.temporaryPremiumExpiry, 0));
+  setNum(K.temporaryPremiumExpiry, Math.max(currentTemporaryExpiry, legacyExpiry));
+  localStorage.removeItem(K.legacyPremiumExpiry);
+}
+
+function getPremiumExpiryValue(key: string): number {
+  migrateLegacyPremiumExpiry();
+  return sanitizeTimestamp(getNum(key, 0));
 }
 
 export function getStreakData(): StreakData {
@@ -308,17 +336,31 @@ export const RUN_RIGHT_KEYS = {
 
 export type RunRightKey = (typeof RUN_RIGHT_KEYS)[keyof typeof RUN_RIGHT_KEYS];
 
+export function getPremiumExpiryAt(): number {
+  return Math.max(
+    getPremiumExpiryValue(K.temporaryPremiumExpiry),
+    getPremiumExpiryValue(K.revenueCatPremiumExpiry),
+  );
+}
+
 export function isPremiumActive(): boolean {
-  const expiry = getNum(K.premiumExpiry, 0);
-  return Date.now() < expiry;
+  return Date.now() < getPremiumExpiryAt();
 }
 
-export function setPremiumExpiry(durationMs: number) {
-  setNum(K.premiumExpiry, Date.now() + Math.max(0, Math.floor(durationMs)));
+export function grantTemporaryPremiumDuration(durationMs: number) {
+  const duration = sanitizeTimestamp(durationMs);
+  if (duration <= 0) return;
+
+  const nextExpiry = Math.max(Date.now(), getPremiumExpiryAt()) + duration;
+  setNum(K.temporaryPremiumExpiry, nextExpiry);
 }
 
-export function setPremiumExpiryAt(timestampMs: number) {
-  setNum(K.premiumExpiry, Math.max(0, Math.floor(timestampMs)));
+export function setTemporaryPremiumExpiryAt(timestampMs: number) {
+  setNum(K.temporaryPremiumExpiry, sanitizeTimestamp(timestampMs));
+}
+
+export function setRevenueCatPremiumExpiryAt(timestampMs: number) {
+  setNum(K.revenueCatPremiumExpiry, sanitizeTimestamp(timestampMs));
 }
 
 export function getRunRightCount(key: RunRightKey): number {
@@ -465,7 +507,9 @@ export function resetProfile(vehicleIds: string[]) {
   localStorage.removeItem(K.adminMode);
   localStorage.removeItem(K.passCards);
   localStorage.removeItem(K.adFree);
-  localStorage.removeItem(K.premiumExpiry);
+  localStorage.removeItem(K.legacyPremiumExpiry);
+  localStorage.removeItem(K.temporaryPremiumExpiry);
+  localStorage.removeItem(K.revenueCatPremiumExpiry);
   localStorage.removeItem(K.runFullRefill);
   localStorage.removeItem(K.runStorageRefill);
   localStorage.removeItem(K.runRodRefill);

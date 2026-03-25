@@ -1,6 +1,6 @@
 apply plugin: 'com.android.application'
 
-def appBuildNumber = (System.getenv("APP_BUILD_NUMBER") ?: "30").toInteger()
+def appBuildNumber = (System.getenv("APP_BUILD_NUMBER") ?: "80").toInteger()
 
 def keystorePropertiesFile = rootProject.file("key.properties")
 def keystoreProperties = new Properties()

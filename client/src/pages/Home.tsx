@@ -6,7 +6,7 @@ import { FishClass } from "../game/types";
 import { Link, useLocation } from "wouter";
 import { BoosterPurchaseModal, BoosterType, PurchasePackage } from "../components/BoosterPurchaseModal";
 import { PremiumStoreModal, type PremiumBoosterOffer, type PremiumBundleId, type PremiumStorePurchaseResult } from "../components/PremiumStoreModal";
-import { resetProfile, getSelectedStartLevel, setSelectedStartLevel, getAdminMode, setAdminMode, getUserSelectedStartLevel, setUserSelectedStartLevel, getUserUnlockedLevel, isTutorialCompleted, getPassCards, addPassCards, getPermanentCoins, setPermanentCoins, buyVehicle, isVehicleOwned, isPremiumActive, setPremiumExpiryAt, getPersonalBest, hasAcceptedInitialLegalConsent, setAcceptedInitialLegalConsent } from "../game/storage";
+import { resetProfile, getSelectedStartLevel, setSelectedStartLevel, getAdminMode, setAdminMode, getUserSelectedStartLevel, setUserSelectedStartLevel, getUserUnlockedLevel, isTutorialCompleted, getPassCards, addPassCards, getPermanentCoins, setPermanentCoins, buyVehicle, isVehicleOwned, isPremiumActive, setRevenueCatPremiumExpiryAt, getPersonalBest, hasAcceptedInitialLegalConsent, setAcceptedInitialLegalConsent } from "../game/storage";
 import { VEHICLES } from "../game/vehicles";
 import { preloadStageBackgrounds } from "../game/levelNames";
 import { useTranslation, type Language } from "../lib/i18n";
@@ -108,7 +108,8 @@ export default function Home() {
   const tutorialDone = isTutorialCompleted();
   const effectiveUserStartLevel = Math.min(userSelectedStartLevel, userUnlockedLevel);
   const trawlerName = VEHICLES.find((vehicle) => vehicle.id === "t6")?.name ?? "The Trawler";
-  const isNativePlatform = Capacitor.getPlatform() === "ios";
+  const platform = Capacitor.getPlatform();
+  const isNativePlatform = platform === "ios" || platform === "android";
   const revenueCatPriceCatalog = useRevenueCatPriceCatalog();
   const passCardPriceLabels = {
     sailor: getRevenueCatPriceLabel(revenueCatPriceCatalog, "sailors_pass", "$1.99"),
@@ -261,13 +262,7 @@ export default function Home() {
       ]);
       const activeEntitlement = getActivePremiumEntitlement(status.customerInfo);
 
-      if (activeEntitlement?.expirationDateMillis) {
-        setPremiumExpiryAt(activeEntitlement.expirationDateMillis);
-      } else {
-        setPremiumExpiryAt(0);
-      }
-
-      setPremiumActiveState(Boolean(activeEntitlement?.isActive));
+      setRevenueCatPremiumExpiryAt(activeEntitlement?.expirationDateMillis ?? 0);
       notifyEconomyChange();
     } catch (error) {
       console.warn("RevenueCat premium sync failed", error);
@@ -467,10 +462,7 @@ export default function Home() {
       if (result.cancelled) return null;
 
       const activeEntitlement = getActivePremiumEntitlement(result.customerInfo);
-      if (activeEntitlement?.expirationDateMillis) {
-        setPremiumExpiryAt(activeEntitlement.expirationDateMillis);
-      }
-      setPremiumActiveState(Boolean(activeEntitlement?.isActive));
+      setRevenueCatPremiumExpiryAt(activeEntitlement?.expirationDateMillis ?? 0);
       notifyEconomyChange();
 
       return {
@@ -665,13 +657,7 @@ export default function Home() {
       const { customerInfo } = await revenueCatService.restorePurchases();
       const activeEntitlement = getActivePremiumEntitlement(customerInfo);
 
-      if (activeEntitlement?.expirationDateMillis) {
-        setPremiumExpiryAt(activeEntitlement.expirationDateMillis);
-      } else {
-        setPremiumExpiryAt(0);
-      }
-
-      setPremiumActiveState(Boolean(activeEntitlement?.isActive));
+      setRevenueCatPremiumExpiryAt(activeEntitlement?.expirationDateMillis ?? 0);
       notifyEconomyChange();
 
       if (activeEntitlement?.isActive) {

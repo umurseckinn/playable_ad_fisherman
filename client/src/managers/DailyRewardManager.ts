@@ -1,19 +1,18 @@
 import {
   addPassCards,
   buyVehicle,
+  grantTemporaryPremiumDuration,
   getPermanentCoins,
   getStreakData,
   resetStreak,
   saveStreakData,
   setPermanentCoins,
-  setPremiumExpiry,
 } from "@/game/storage";
 import { DAILY_REWARDS, type DailyReward, type DailyRewardType } from "@/constants/dailyRewards";
 
 export type ClaimResult = "claimed" | "already_claimed" | "not_available";
 
 const BOOSTERS_STORAGE_KEY = "global_boosters";
-const PREMIUM_EXPIRY_KEY = "fj_premiumExpiry";
 const SESSION_DISMISS_KEY = "fj_dailyRewardDismissedDate";
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
@@ -169,10 +168,7 @@ export class DailyRewardManager {
     }
 
     if (reward.type === "ad_free") {
-      const currentExpiry = Math.max(0, Math.floor(Number(localStorage.getItem(PREMIUM_EXPIRY_KEY) || 0)));
-      const now = Date.now();
-      const remainingDuration = Math.max(0, currentExpiry - now);
-      setPremiumExpiry(remainingDuration + reward.hours * 60 * 60 * 1000);
+      grantTemporaryPremiumDuration(reward.hours * 60 * 60 * 1000);
       return;
     }
 

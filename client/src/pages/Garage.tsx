@@ -80,7 +80,8 @@ export default function Garage({ onStartFishing }: GarageProps) {
   const bubblesRef = useRef<Array<{ id: number; x: number; y: number; size: number; speed: number; opacity: number }>>([]);
   const bubblesCanvasRef = useRef<HTMLCanvasElement>(null);
   const pendingPurchaseRef = useRef<null | (() => void)>(null);
-  const isNativePlatform = Capacitor.getPlatform() === "ios";
+  const platform = Capacitor.getPlatform();
+  const isNativePlatform = platform === "ios" || platform === "android";
   const revenueCatPriceCatalog = useRevenueCatPriceCatalog();
   const goldPriceLabels = {
     castaway: getRevenueCatPriceLabel(revenueCatPriceCatalog, "gold_doubloon_280", "$0.99"),

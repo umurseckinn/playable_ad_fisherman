@@ -36,7 +36,11 @@ workflows:
 
       - name: Resolve native build number
         script: |
-          APP_BUILD_NUMBER=$(($PROJECT_BUILD_NUMBER + 1))
+          if [ -z "$PROJECT_BUILD_NUMBER" ] || [ "$PROJECT_BUILD_NUMBER" -lt 79 ]; then
+            APP_BUILD_NUMBER=80
+          else
+            APP_BUILD_NUMBER=$(($PROJECT_BUILD_NUMBER + 1))
+          fi
           echo "APP_BUILD_NUMBER=$APP_BUILD_NUMBER" >> "$CM_ENV"
           echo "Resolved native build number: $APP_BUILD_NUMBER"
 
