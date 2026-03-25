@@ -348,7 +348,7 @@ export default function Garage({ onStartFishing }: GarageProps) {
 
   return (
     <div
-      className="relative flex h-[100dvh] w-full items-center justify-center overflow-hidden"
+      className="relative w-full h-screen flex items-center justify-center overflow-hidden"
       style={{ background: 'linear-gradient(180deg, #0D1B4B 0%, #001A33 100%)' }}
       onClickCapture={(event) => {
         const target = event.target as HTMLElement | null;
@@ -374,10 +374,10 @@ export default function Garage({ onStartFishing }: GarageProps) {
         }}
       />
 
-      <div className="relative flex h-full w-full max-w-[450px] max-h-[800px] flex-col overflow-y-auto md:max-h-none md:max-w-[1100px] md:grid md:grid-cols-[minmax(0,1fr)_minmax(320px,400px)] md:grid-rows-[auto_auto_auto_auto_auto] md:gap-x-6 md:gap-y-4 md:px-6 md:pb-8 md:pt-4">
+      <div className="relative w-full h-full max-w-[450px] max-h-[800px] overflow-y-auto flex flex-col">
 
         {/* ── Top bar: permanent coins ── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3 pt-5 md:col-span-2 md:px-0 md:pb-1 md:pt-0">
+        <div className="flex items-center justify-between px-5 pt-5 pb-3">
           <div className="flex items-center gap-3">
             <Link href="/">
               <button className="p-2 rounded-xl bg-[#0A2540]/60 border border-cyan-400/20 text-cyan-300 hover:bg-cyan-900/30 transition-colors">
@@ -414,7 +414,7 @@ export default function Garage({ onStartFishing }: GarageProps) {
         </div>
 
         {/* ── Vehicle selector ── */}
-        <div className="flex items-center justify-between px-4 py-1 md:col-span-2 md:px-0 md:py-0">
+        <div className="flex items-center justify-between px-4 py-1">
           <button onClick={() => navigate('left')} className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors">
             <ChevronLeft className="w-6 h-6 text-white" />
           </button>
@@ -431,7 +431,7 @@ export default function Garage({ onStartFishing }: GarageProps) {
         <button
           type="button"
           onClick={() => setShowVehicleStory(true)}
-          className="mx-4 mt-1 flex w-auto flex-col items-center justify-center rounded-2xl px-2 py-4 transition-transform hover:scale-[1.01] active:scale-[0.99] md:mx-0 md:mt-0 md:min-h-[420px] md:px-6 md:py-8"
+          className="mx-4 mt-1 rounded-2xl flex flex-col items-center justify-center py-4 px-2 w-auto transition-transform hover:scale-[1.01] active:scale-[0.99]"
           style={{ background: '#0A2540', border: '1px solid rgba(100,200,255,0.2)' }}
         >
           <div
@@ -445,7 +445,7 @@ export default function Garage({ onStartFishing }: GarageProps) {
         </button>
 
         {/* ── Stats panel ── */}
-        <div className="mx-4 mt-3 rounded-2xl border border-white/5 bg-[#081c30]/60 p-3 md:mx-0 md:mt-0 md:self-start md:p-4">
+        <div className="mx-4 mt-3 bg-[#081c30]/60 rounded-2xl p-3 border border-white/5">
           <div className="text-cyan-200 font-bold text-xs mb-2 uppercase tracking-wide">{t('garage.current_stats', 'Current Effective Stats')}</div>
           <StatBar label={t('garage.storage', 'Storage')} value={`${stats.storage} kg`} pct={stats.storage / MAX_STORAGE} flash={upgradeFlash?.startsWith('sto')} />
           <StatBar label={t('garage.swing', 'Swing')} value={stats.swingSpeed.toFixed(3)} pct={stats.swingSpeed / MAX_SWING} flash={upgradeFlash?.startsWith('rod')} />
@@ -455,7 +455,7 @@ export default function Garage({ onStartFishing }: GarageProps) {
         </div>
 
         {/* ── Upgrade buttons ── */}
-        <div className="mx-4 mt-3 grid grid-cols-2 gap-2 md:mx-0 md:mt-0 md:self-start">
+        <div className="mx-4 mt-3 grid grid-cols-2 gap-2">
           <button
             onClick={() => {
               if (nextStoIndex < 0 || !nextStoUpgrade) return;
@@ -489,7 +489,7 @@ export default function Garage({ onStartFishing }: GarageProps) {
         </div>
 
         {/* ── Vehicle status button ── */}
-        <div className="mx-4 mt-3 md:mx-0 md:mt-0 md:self-start">
+        <div className="mx-4 mt-3">
           <VehicleStatusButton
             vehicle={vehicle}
             owned={owned}
@@ -506,7 +506,7 @@ export default function Garage({ onStartFishing }: GarageProps) {
         </div>
 
         {/* ── Start Fishing button ── */}
-        <div className="mx-4 mb-6 mt-3 md:col-span-2 md:mx-0 md:mb-0 md:mt-2">
+        <div className="mx-4 mt-3 mb-6">
           <button
             disabled={!owned}
             onClick={handleStart}
@@ -616,13 +616,13 @@ function BobbingSprite({ vehicleFile, vehicleName }: { vehicleFile: string; vehi
   }, [imageSrc]);
 
   return (
-    <div className="flex min-h-[140px] min-w-[280px] items-center justify-center md:min-h-[260px] md:min-w-[460px]">
+    <div className="flex min-h-[140px] min-w-[280px] items-center justify-center">
       <img
         ref={imgRef}
         src={imageSrc}
         alt={vehicleName}
         loading="eager"
-        className={`max-h-[140px] max-w-[280px] object-contain transition-opacity duration-200 md:max-h-[260px] md:max-w-[460px] ${isImageReady ? "opacity-100" : "opacity-0"}`}
+        className={`max-h-[140px] max-w-[280px] object-contain transition-opacity duration-200 ${isImageReady ? "opacity-100" : "opacity-0"}`}
         style={{ imageRendering: 'auto' }}
         onLoad={() => setIsImageReady(true)}
         onError={(e) => {

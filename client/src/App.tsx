@@ -53,38 +53,6 @@ function App() {
   const [achievementToast, setAchievementToast] = useState<{ icon: string; title: string } | null>(null);
 
   useEffect(() => {
-    const lockPortrait = async () => {
-      type PortraitLock = "portrait" | "portrait-primary" | "portrait-secondary";
-      const orientation = window.screen?.orientation as
-        | (ScreenOrientation & {
-            lock?: (orientation: PortraitLock) => Promise<void>;
-          })
-        | undefined;
-
-      if (!orientation?.lock) {
-        return;
-      }
-
-      try {
-        await orientation.lock("portrait-primary");
-      } catch {
-        // Browser support is limited; native orientation settings remain authoritative.
-      }
-    };
-
-    const handleOrientationChange = () => {
-      void lockPortrait();
-    };
-
-    void lockPortrait();
-    window.addEventListener("orientationchange", handleOrientationChange);
-
-    return () => {
-      window.removeEventListener("orientationchange", handleOrientationChange);
-    };
-  }, []);
-
-  useEffect(() => {
     let toastTimeout: number | null = null;
     AchievementManager.getInstance().setOnUnlock((def) => {
       setAchievementToast({

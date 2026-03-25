@@ -1,6 +1,7 @@
 package com.nbgapp.fisherman;
 
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -24,6 +25,9 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        if (!isTablet()) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
         handler.postDelayed(launchMainRunnable, SPLASH_DURATION_MS);
@@ -33,5 +37,9 @@ public class SplashActivity extends AppCompatActivity {
     protected void onDestroy() {
         handler.removeCallbacks(launchMainRunnable);
         super.onDestroy();
+    }
+
+    private boolean isTablet() {
+        return getResources().getConfiguration().smallestScreenWidthDp >= 600;
     }
 }
