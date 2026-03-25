@@ -120,6 +120,15 @@ function getTabletRenderMetrics(container: HTMLElement | null): GameRenderMetric
   };
 }
 
+function configureCanvasForRenderMetrics(
+  context: CanvasRenderingContext2D | null | undefined,
+  metrics: GameRenderMetrics,
+) {
+  if (!context) return;
+  context.setTransform(metrics.scaleX, 0, 0, metrics.scaleY, 0, 0);
+  context.imageSmoothingEnabled = true;
+}
+
 export default function Game() {
   const [, setLocation] = useLocation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -350,13 +359,9 @@ export default function Game() {
   useLayoutEffect(() => {
     const ctx = canvasRef.current?.getContext("2d");
     const bgCtx = bgCanvasRef.current?.getContext("2d");
-    if (!ctx || !bgCtx) return;
-
-    ctx.setTransform(renderMetrics.scaleX, 0, 0, renderMetrics.scaleY, 0, 0);
-    bgCtx.setTransform(renderMetrics.scaleX, 0, 0, renderMetrics.scaleY, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    bgCtx.imageSmoothingEnabled = true;
-  }, [renderMetrics]);
+    configureCanvasForRenderMetrics(ctx, renderMetrics);
+    configureCanvasForRenderMetrics(bgCtx, renderMetrics);
+  }, [renderMetrics, gameState]);
 
   useEffect(() => {
     if (!isPaused) return;
@@ -671,6 +676,9 @@ export default function Game() {
     const bgCtx = bgCanvasRef.current.getContext("2d");
     if (!ctx || !bgCtx) return;
 
+    configureCanvasForRenderMetrics(ctx, renderMetrics);
+    configureCanvasForRenderMetrics(bgCtx, renderMetrics);
+
     const levelConfig = LEVEL_CONFIG[currentLevel as keyof typeof LEVEL_CONFIG];
     const levelCurse = levelConfig?.curse ?? 'none';
     const shouldShowCurse = levelCurse !== 'none' && !shownCurseLevelsRef.current.has(currentLevel);
@@ -973,7 +981,7 @@ export default function Game() {
       engine.stop();
       clearInterval(uiSync);
     };
-  }, [gameState, currentLevel]);
+  }, [gameState, currentLevel, renderMetrics]);
 
   useEffect(() => {
     if (engineRef.current) {
@@ -1448,6 +1456,20 @@ export default function Game() {
       return acc;
     }, [] as { id: string, type: FishClass, name: string, count: number, totalValue: number }[]);
 
+  const gameViewportPaddingStyle = isNativeTablet
+    ? {
+        paddingTop: "max(18px, calc(env(safe-area-inset-top, 0px) + 18px))",
+        paddingRight: "max(18px, calc(env(safe-area-inset-right, 0px) + 18px))",
+        paddingBottom: "max(18px, calc(env(safe-area-inset-bottom, 0px) + 18px))",
+        paddingLeft: "max(18px, calc(env(safe-area-inset-left, 0px) + 18px))",
+      }
+    : {
+        paddingTop: "env(safe-area-inset-top, 0px)",
+        paddingRight: "env(safe-area-inset-right, 0px)",
+        paddingBottom: "env(safe-area-inset-bottom, 0px)",
+        paddingLeft: "env(safe-area-inset-left, 0px)",
+      };
+
   const togglePause = () => {
     AudioManager.getInstance().playSfx('click');
     if (engineRef.current) {
@@ -1462,15 +1484,12 @@ export default function Game() {
 
   return (
     <div className="relative w-full h-screen bg-slate-900 flex items-center justify-center overflow-hidden"
-      style={{
-        paddingTop: 'env(safe-area-inset-top)',
-        paddingBottom: 'env(safe-area-inset-bottom)'
-      }}>
+      style={gameViewportPaddingStyle}>
       <div
         ref={playAreaRef}
         className={`relative bg-sky-100 shadow-2xl overflow-hidden ${
           isNativeTablet
-            ? "w-full h-full max-w-none max-h-none"
+            ? "w-full h-full max-w-none max-h-none rounded-[28px] border border-white/10"
             : "w-full h-full max-w-[450px] max-h-[800px] md:rounded-[32px] md:border-8 md:border-slate-800"
         }`}
       >
