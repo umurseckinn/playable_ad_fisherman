@@ -45,6 +45,12 @@ export function AdFreeInfoModal({
 }: AdFreeInfoModalProps) {
   if (!isOpen) return null;
   const [isProcessing, setIsProcessing] = useState(false);
+  const openExternalDocument = (url: string) => {
+    const popup = window.open(url, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.assign(url);
+    }
+  };
 
   return (
     <div
@@ -138,6 +144,48 @@ export function AdFreeInfoModal({
           </div>
 
           <div className="mt-5 flex flex-col gap-3">
+            <div
+              className="rounded-[18px] border px-4 py-3 text-left"
+              style={{
+                borderColor: "rgba(255,255,255,0.12)",
+                background: "rgba(255,255,255,0.04)",
+              }}
+            >
+              <div className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-300">
+                {t("ui.premium_store.subscription_compliance_badge", "AUTO-RENEWABLE SUBSCRIPTION")}
+              </div>
+              <div className="mt-2 text-sm font-bold leading-5 text-white">
+                {t("ui.premium_store.ad_free_info_title", "Ad-Free Harbor Pass")}
+              </div>
+              <div className="mt-2 flex flex-col gap-1 text-xs font-semibold text-slate-300">
+                <span>{monthlyPlanLabel ?? t("ui.premium_store.ad_free_unlock_monthly", "Monthly for {price}", { price: "$4.99" })}</span>
+                <span>{yearlyPlanLabel ?? t("ui.premium_store.ad_free_unlock_yearly", "Yearly for {price}", { price: "$34.99" })}</span>
+              </div>
+              <p className="mt-3 text-xs font-medium leading-5 text-slate-300">
+                {t(
+                  "ui.premium_store.subscription_compliance_note",
+                  "Monthly and yearly plans renew automatically until canceled in your App Store account settings.",
+                )}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => openExternalDocument("https://nbgapp.me/boatman-privacy.html")}
+                  className="text-amber-300 underline underline-offset-2 hover:text-amber-200"
+                >
+                  {t("ui.onboarding_legal_privacy_link", "KVKK Privacy Notice")}
+                </button>
+                <span className="text-slate-500">•</span>
+                <button
+                  type="button"
+                  onClick={() => openExternalDocument("https://nbgapp.me/boatman-terms.html")}
+                  className="text-amber-300 underline underline-offset-2 hover:text-amber-200"
+                >
+                  {t("ui.onboarding_legal_terms_link", "Terms of Use (EULA)")}
+                </button>
+              </div>
+            </div>
+
             {isOwned ? (
               <div className="flex items-center justify-center gap-2 rounded-[20px] border border-emerald-400/25 bg-emerald-400/10 px-4 py-4 text-center text-emerald-100">
                 <ShieldCheck className="h-5 w-5 text-emerald-300" />
