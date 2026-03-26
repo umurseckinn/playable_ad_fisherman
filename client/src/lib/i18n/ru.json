@@ -433,6 +433,8 @@
       "ad_free_unlock_monthly": "Ежемесячно за {price}",
       "ad_free_unlock_yearly": "Ежегодно за {price}",
       "ad_free_active_label": "ACTIVE",
+      "subscription_compliance_badge": "АВТОМАТИЧЕСКИ ПРОДЛЯЕМАЯ ПОДПИСКА",
+      "subscription_compliance_note": "Ежемесячный и годовой планы продлеваются автоматически, пока вы не отмените их в настройках своей учетной записи App Store.",
       "bundle_subtitle_fishermans_start": "400 GD, 2 Карты Пропуска и x1 каждого Booster.",
       "bundle_subtitle_sailors_voyage_pack": "1 600 GD, 3 Карты Пропуска и x2 каждого Booster.",
       "bundle_subtitle_captains_fleet_chest": "3 500 GD, 6 Карт Пропуска и x4 каждого Booster.",

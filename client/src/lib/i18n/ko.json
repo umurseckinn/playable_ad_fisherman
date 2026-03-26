@@ -433,6 +433,8 @@
       "ad_free_unlock_monthly": "월간 {price}",
       "ad_free_unlock_yearly": "연간 {price}",
       "ad_free_active_label": "ACTIVE",
+      "subscription_compliance_badge": "자동 갱신 구독",
+      "subscription_compliance_note": "월간 및 연간 요금제는 App Store 계정 설정에서 취소할 때까지 자동으로 갱신됩니다.",
       "bundle_subtitle_fishermans_start": "400 GD, 패스 카드 2장, 각 Booster x1.",
       "bundle_subtitle_sailors_voyage_pack": "1,600 GD, 패스 카드 3장, 각 Booster x2.",
       "bundle_subtitle_captains_fleet_chest": "3,500 GD, 패스 카드 6장, 각 Booster x4.",

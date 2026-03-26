@@ -433,6 +433,8 @@
       "ad_free_unlock_monthly": "Mensual por {price}",
       "ad_free_unlock_yearly": "Anual por {price}",
       "ad_free_active_label": "ACTIVE",
+      "subscription_compliance_badge": "SUSCRIPCION AUTORRENOVABLE",
+      "subscription_compliance_note": "Los planes mensuales y anuales se renuevan automaticamente hasta que se cancelen en la configuracion de tu cuenta del App Store.",
       "bundle_subtitle_fishermans_start": "400 GD, 2 Tarjetas de Pase y x1 de cada Booster.",
       "bundle_subtitle_sailors_voyage_pack": "1.600 GD, 3 Tarjetas de Pase y x2 de cada Booster.",
       "bundle_subtitle_captains_fleet_chest": "3.500 GD, 6 Tarjetas de Pase y x4 de cada Booster.",

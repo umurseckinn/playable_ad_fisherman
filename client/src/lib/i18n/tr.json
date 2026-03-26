@@ -433,6 +433,8 @@
       "ad_free_unlock_monthly": "Aylık {price}",
       "ad_free_unlock_yearly": "Yıllık {price}",
       "ad_free_active_label": "AKTIF",
+      "subscription_compliance_badge": "OTOMATIK YENILENEN ABONELIK",
+      "subscription_compliance_note": "Aylik ve yillik planlar, App Store hesap ayarlarindan iptal edilene kadar otomatik olarak yenilenir.",
       "bundle_subtitle_fishermans_start": "400 GD, 2 Gecis Karti, her Boosterdan x1.",
       "bundle_subtitle_sailors_voyage_pack": "1.600 GD, 3 Gecis Karti, her Boosterdan x2.",
       "bundle_subtitle_captains_fleet_chest": "3.500 GD, 6 Gecis Karti, her Boosterdan x4.",

@@ -433,6 +433,8 @@
       "ad_free_unlock_monthly": "月額 {price}",
       "ad_free_unlock_yearly": "年額 {price}",
       "ad_free_active_label": "ACTIVE",
+      "subscription_compliance_badge": "自動更新サブスクリプション",
+      "subscription_compliance_note": "月額プランと年額プランは、App Storeアカウント設定で解約するまで自動的に更新されます。",
       "bundle_subtitle_fishermans_start": "400 GD、パスカード2枚、各Booster x1。",
       "bundle_subtitle_sailors_voyage_pack": "1,600 GD、パスカード3枚、各Booster x2。",
       "bundle_subtitle_captains_fleet_chest": "3,500 GD、パスカード6枚、各Booster x4。",
