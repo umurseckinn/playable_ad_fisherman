@@ -62,7 +62,6 @@ export function GoldDoubloonShopModal({
   onPurchase,
   priceLabels = {},
 }: GoldDoubloonShopModalProps) {
-  if (!isOpen) return null;
   const [isProcessing, setIsProcessing] = React.useState(false);
 
   const unitLabel = t("ui.premium_store.gold_unit_label", "Gold Doubloons");
@@ -76,6 +75,9 @@ export function GoldDoubloonShopModal({
   const safeBottom = "env(safe-area-inset-bottom, 0px)";
   const safeLeft = "env(safe-area-inset-left, 0px)";
   const modalVerticalInset = `calc(${safeTop} + ${safeBottom} + 32px)`;
+
+  if (!isOpen) return null;
+
   const headerIcon = (
     <img
       src="/assets/environment/gold_doubloon.png"
@@ -334,7 +336,7 @@ export function GoldDoubloonShopModal({
             <p style={{ textAlign: 'center', color: 'rgba(120,160,210,0.5)', fontSize: '11px', marginTop: '20px' }}>
               {t(
                 'ui.premium_store.store_region_pricing',
-                'Prices follow your App Store region when available. Purchases are final.',
+                'Prices follow your store region when available. Purchases are final.',
               )}
             </p>
           </div>

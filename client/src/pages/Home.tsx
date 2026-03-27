@@ -56,21 +56,27 @@ type GlobalBoostersState = {
 } & Record<BoosterType, number>;
 
 function readGlobalBoosters(): GlobalBoostersState {
+  const fallback = { speed: false, value: false, lucky: false, harpoon: 0, net: 0, tnt: 0, anchor: 0 };
   const saved = localStorage.getItem('global_boosters');
   if (!saved) {
-    return { speed: false, value: false, lucky: false, harpoon: 0, net: 0, tnt: 0, anchor: 0 };
+    return fallback;
   }
 
-  const boosters = JSON.parse(saved);
-  return {
-    speed: Boolean(boosters.speed),
-    value: Boolean(boosters.value),
-    lucky: Boolean(boosters.lucky),
-    harpoon: Math.max(0, Math.floor(boosters.harpoon || 0)),
-    net: Math.max(0, Math.floor(boosters.net || 0)),
-    tnt: Math.max(0, Math.floor(boosters.tnt || 0)),
-    anchor: Math.max(0, Math.floor(boosters.anchor || 0)),
-  };
+  try {
+    const boosters = JSON.parse(saved);
+    return {
+      speed: Boolean(boosters.speed),
+      value: Boolean(boosters.value),
+      lucky: Boolean(boosters.lucky),
+      harpoon: Math.max(0, Math.floor(boosters.harpoon || 0)),
+      net: Math.max(0, Math.floor(boosters.net || 0)),
+      tnt: Math.max(0, Math.floor(boosters.tnt || 0)),
+      anchor: Math.max(0, Math.floor(boosters.anchor || 0)),
+    };
+  } catch {
+    localStorage.removeItem('global_boosters');
+    return fallback;
+  }
 }
 
 export default function Home() {
@@ -240,7 +246,7 @@ export default function Home() {
   }, [currentLanguage, dailyRewardClaimedToday, dailyRewardManager, hasCompletedInitialOnboarding, showDailyReward, showWelcomeModal]);
 
   const syncPremiumFromRevenueCat = useCallback(async () => {
-    if (!isNativePlatform) return;
+    if (!isNativePlatform || !revenueCatService.hasConfiguredApiKeyForCurrentPlatform()) return;
 
     try {
       await revenueCatService.initialize();
@@ -660,7 +666,7 @@ export default function Home() {
           title: t("ui.restore_purchases_empty_title", "No Purchases Found"),
           description: t(
             "ui.restore_purchases_empty_msg",
-            "No active purchases were found to restore for this Apple ID."
+            "No active purchases were found to restore for this account."
           ),
         });
       }

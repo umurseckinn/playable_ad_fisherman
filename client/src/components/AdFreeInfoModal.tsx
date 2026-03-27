@@ -43,7 +43,6 @@ export function AdFreeInfoModal({
   monthlyPlanLabel,
   yearlyPlanLabel,
 }: AdFreeInfoModalProps) {
-  if (!isOpen) return null;
   const [isProcessing, setIsProcessing] = useState(false);
   const openExternalDocument = (url: string) => {
     const popup = window.open(url, "_blank", "noopener,noreferrer");
@@ -51,6 +50,8 @@ export function AdFreeInfoModal({
       window.location.assign(url);
     }
   };
+
+  if (!isOpen) return null;
 
   return (
     <div
@@ -164,7 +165,7 @@ export function AdFreeInfoModal({
               <p className="mt-3 text-xs font-medium leading-5 text-slate-300">
                 {t(
                   "ui.premium_store.subscription_compliance_note",
-                  "Monthly and yearly plans renew automatically until canceled in your App Store account settings.",
+                  "Monthly and yearly plans renew automatically until canceled in your store account settings.",
                 )}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-bold">

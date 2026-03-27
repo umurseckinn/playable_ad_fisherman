@@ -82,6 +82,7 @@ export class RevenueCatService {
   private configured = false;
   private configurePromise: Promise<RevenueCatInitializationResult> | null = null;
   private entitlementId = DEFAULT_ENTITLEMENT_ID;
+  private warnedAboutMissingApiKey = false;
 
   public static getInstance(): RevenueCatService {
     if (!RevenueCatService.instance) {
@@ -92,13 +93,66 @@ export class RevenueCatService {
 
   private constructor() {}
 
+  private getConfiguredApiKey(
+    platform: string,
+    overrideApiKey?: string,
+  ): string | null {
+    const candidate =
+      typeof overrideApiKey === "string"
+        ? overrideApiKey
+        : platform === "ios"
+          ? REVENUECAT_APPLE_API_KEY
+          : platform === "android"
+            ? REVENUECAT_ANDROID_API_KEY
+            : "";
+
+    const normalized = typeof candidate === "string" ? candidate.trim() : "";
+    return normalized.length > 0 ? normalized : null;
+  }
+
+  private warnMissingApiKey(platform: string) {
+    if (this.warnedAboutMissingApiKey) {
+      return;
+    }
+
+    this.warnedAboutMissingApiKey = true;
+    console.warn(
+      `RevenueCat is disabled on ${platform} because no API key was provided for this build.`,
+    );
+  }
+
+  public hasConfiguredApiKeyForCurrentPlatform(
+    config: RevenueCatServiceConfig = {},
+  ): boolean {
+    const platform = Capacitor.getPlatform();
+    return Boolean(this.getConfiguredApiKey(platform, config.apiKey));
+  }
+
   public async initialize(
     config: RevenueCatServiceConfig = {},
   ): Promise<RevenueCatInitializationResult> {
+    const platform = Capacitor.getPlatform();
+
+    if (platform !== "ios" && platform !== "android") {
+      throw new Error(
+        `RevenueCatService can only be initialized on native platforms. Current platform: ${platform}`,
+      );
+    }
+
+    const apiKey = this.getConfiguredApiKey(platform, config.apiKey);
+
+    if (!apiKey) {
+      this.warnMissingApiKey(platform);
+      return {
+        configured: false,
+        platform,
+      };
+    }
+
     if (this.configured) {
       return {
         configured: true,
-        platform: Capacitor.getPlatform(),
+        platform,
       };
     }
 
@@ -106,11 +160,14 @@ export class RevenueCatService {
       return this.configurePromise;
     }
 
-    this.configurePromise = this.configureInternal(config);
+    this.configurePromise = this.configureInternal({
+      ...config,
+      apiKey,
+    });
 
     try {
       const result = await this.configurePromise;
-      this.configured = true;
+      this.configured = result.configured;
       return result;
     } catch (error) {
       this.configurePromise = null;
@@ -248,7 +305,12 @@ export class RevenueCatService {
 
   private async ensureInitialized(): Promise<void> {
     if (!this.configured) {
-      await this.initialize();
+      const result = await this.initialize();
+      if (!result.configured) {
+        throw new Error(
+          `RevenueCat is unavailable on ${result.platform} because the API key is missing.`,
+        );
+      }
     }
   }
 
@@ -265,8 +327,16 @@ export class RevenueCatService {
 
     this.entitlementId = config.entitlementId ?? DEFAULT_ENTITLEMENT_ID;
 
+    const apiKey = this.getConfiguredApiKey(platform, config.apiKey);
+    if (!apiKey) {
+      return {
+        configured: false,
+        platform,
+      };
+    }
+
     const configuration: PurchasesConfiguration = {
-      apiKey: config.apiKey ?? (platform === "ios" ? REVENUECAT_APPLE_API_KEY : REVENUECAT_ANDROID_API_KEY),
+      apiKey,
       appUserID: config.appUserID ?? null,
       observerMode: config.observerMode ?? false,
       shouldShowInAppMessagesAutomatically:

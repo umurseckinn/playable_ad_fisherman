@@ -34,6 +34,10 @@ async function loadRevenueCatPriceCatalog(): Promise<RevenueCatPriceCatalog> {
     return {};
   }
 
+  if (!revenueCatService.hasConfiguredApiKeyForCurrentPlatform()) {
+    return {};
+  }
+
   priceCatalogPromise = (async () => {
     await revenueCatService.initialize();
     const { offerings } = await revenueCatService.fetchOfferings();
@@ -70,6 +74,10 @@ export function useRevenueCatPriceCatalog(): RevenueCatPriceCatalog {
 
   useEffect(() => {
     if (!isNativeRevenueCatPlatform()) {
+      return;
+    }
+
+    if (!revenueCatService.hasConfiguredApiKeyForCurrentPlatform()) {
       return;
     }
 

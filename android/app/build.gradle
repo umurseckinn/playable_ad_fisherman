@@ -12,11 +12,13 @@ android {
     namespace = "com.nbgapp.fisherman"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
+        def admobAppId = (System.getenv("ADMOB_APP_ID_ANDROID") ?: "ca-app-pub-3940256099942544~3347511713").trim()
         applicationId "com.nbgapp.fisherman"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode appBuildNumber
         versionName "1.0"
+        manifestPlaceholders = [admobAppId: admobAppId]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

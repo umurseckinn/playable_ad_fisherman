@@ -32,14 +32,15 @@ export function BoosterPurchaseModal({
     onPurchase,
     priceLabels,
 }: BoosterPurchaseModalProps) {
-    if (!isOpen) return null;
-
     const [showInfo, setShowInfo] = useState(false);
     const [isProcessing, setIsProcessing] = useState(false);
     const safeTop = "env(safe-area-inset-top, 0px)";
     const safeRight = "env(safe-area-inset-right, 0px)";
     const safeBottom = "env(safe-area-inset-bottom, 0px)";
     const safeLeft = "env(safe-area-inset-left, 0px)";
+
+    if (!isOpen) return null;
+
     const displayPriceLabels = {
         single: priceLabels?.single ?? '$0.99',
         epicPack: priceLabels?.epicPack ?? '$3.99',

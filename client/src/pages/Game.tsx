@@ -242,18 +242,7 @@ export default function Game() {
     anchor: number;
   };
   const [activeBoosters, setActiveBoosters] = useState<BoosterState>(() => {
-    const saved = localStorage.getItem('global_boosters');
-    if (saved) {
-      const boosters = JSON.parse(saved);
-      return {
-        ...boosters,
-        harpoon: Math.max(0, Math.floor(boosters.harpoon || 0)),
-        net: Math.max(0, Math.floor(boosters.net || 0)),
-        tnt: Math.max(0, Math.floor(boosters.tnt || 0)),
-        anchor: Math.max(0, Math.floor(boosters.anchor || 0))
-      };
-    }
-    return {
+    const fallback = {
       speed: false,
       value: false,
       lucky: false,
@@ -262,6 +251,23 @@ export default function Game() {
       tnt: 0,
       anchor: 0
     };
+    const saved = localStorage.getItem('global_boosters');
+    if (saved) {
+      try {
+        const boosters = JSON.parse(saved);
+        return {
+          ...fallback,
+          ...boosters,
+          harpoon: Math.max(0, Math.floor(boosters.harpoon || 0)),
+          net: Math.max(0, Math.floor(boosters.net || 0)),
+          tnt: Math.max(0, Math.floor(boosters.tnt || 0)),
+          anchor: Math.max(0, Math.floor(boosters.anchor || 0))
+        };
+      } catch {
+        localStorage.removeItem('global_boosters');
+      }
+    }
+    return fallback;
   });
   const [selectedBooster, setSelectedBooster] = useState<'harpoon' | 'net' | 'tnt' | 'anchor' | null>(null);
   const shownCurseLevelsRef = useRef<Set<number>>(new Set());
@@ -533,7 +539,7 @@ export default function Game() {
   }, [readRunRights]);
 
   const syncPremiumFromRevenueCat = useCallback(async () => {
-    if (!isNativePlatform) return;
+    if (!isNativePlatform || !revenueCatService.hasConfiguredApiKeyForCurrentPlatform()) return;
 
     try {
       await revenueCatService.initialize();
@@ -981,7 +987,7 @@ export default function Game() {
       engine.stop();
       clearInterval(uiSync);
     };
-  }, [gameState, currentLevel, renderMetrics]);
+  }, [gameState, currentLevel]);
 
   useEffect(() => {
     if (engineRef.current) {

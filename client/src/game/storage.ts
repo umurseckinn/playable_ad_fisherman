@@ -141,9 +141,21 @@ export function resetStreak() {
   localStorage.removeItem(STREAK_KEY);
 }
 
-export function markTutorialCatch(type: FishClass) {
+function readTutorialCatchMap(): Record<string, boolean> {
   const raw = localStorage.getItem(TUTORIAL_CAUGHT_KEY);
-  const map = raw ? JSON.parse(raw) : {};
+  if (!raw) return {};
+
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed as Record<string, boolean> : {};
+  } catch {
+    localStorage.removeItem(TUTORIAL_CAUGHT_KEY);
+    return {};
+  }
+}
+
+export function markTutorialCatch(type: FishClass) {
+  const map = readTutorialCatchMap();
   if (!map[type]) {
     map[type] = true;
     localStorage.setItem(TUTORIAL_CAUGHT_KEY, JSON.stringify(map));
@@ -151,8 +163,7 @@ export function markTutorialCatch(type: FishClass) {
 }
 
 export function hasTutorialCaught(type: FishClass): boolean {
-  const raw = localStorage.getItem(TUTORIAL_CAUGHT_KEY);
-  const map = raw ? JSON.parse(raw) : {};
+  const map = readTutorialCatchMap();
   return Boolean(map[type]);
 }
 
