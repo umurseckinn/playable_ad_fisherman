@@ -1,4 +1,4 @@
-import { Play, RotateCcw, X, Settings, Globe, Music, Volume2, Trophy, Loader2 } from "lucide-react";
+import { Play, RotateCcw, X, Settings, Globe, Music, Volume2, Trophy, Loader2, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import { InfoCard } from "../components/InfoCard";
@@ -100,6 +100,7 @@ export default function Home() {
   const [initialPrivacyAccepted, setInitialPrivacyAccepted] = useState(false);
   const [initialTermsAccepted, setInitialTermsAccepted] = useState(false);
   const [initialLegalConsentAccepted, setInitialLegalConsentAcceptedState] = useState(() => hasAcceptedInitialLegalConsent());
+  const [androidPrivacyOptionsRequired, setAndroidPrivacyOptionsRequired] = useState(false);
   const initialAudio = AudioManager.getInstance().getVolumes();
   const [audioMuted, setAudioMuted] = useState(initialAudio.isMuted);
   const [musicVolumePercent, setMusicVolumePercent] = useState(Math.round(initialAudio.musicVolume * 100));
@@ -212,9 +213,9 @@ export default function Home() {
     setIsTrackingOnboarding(true);
     setShowLegalConsentModal(false);
 
-    void adMobService.requestTrackingPermissionIfNeeded()
+    void adMobService.preparePrivacyChoicesForOnboarding()
       .catch((error) => {
-        console.error("AdMob tracking permission prompt failed during onboarding.", error);
+        console.error("AdMob privacy prompt failed during onboarding.", error);
       })
       .finally(() => {
         if (cancelled) return;
@@ -284,6 +285,32 @@ export default function Home() {
     return () => window.removeEventListener('mousedown', onMouseDown);
   }, [showSettings]);
 
+  useEffect(() => {
+    if (!showSettings || platform !== "android") {
+      setAndroidPrivacyOptionsRequired(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    void adMobService.refreshAndroidPrivacyOptionsRequirement()
+      .then((isRequired) => {
+        if (!cancelled) {
+          setAndroidPrivacyOptionsRequired(isRequired);
+        }
+      })
+      .catch((error) => {
+        console.warn("Android ad privacy availability refresh failed.", error);
+        if (!cancelled) {
+          setAndroidPrivacyOptionsRequired(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [platform, showSettings]);
+
   const selectedLanguageOption =
     LANGUAGE_OPTIONS.find((l) => l.code === currentLanguage) ?? LANGUAGE_OPTIONS[0];
 
@@ -306,6 +333,24 @@ export default function Home() {
     setInitialLegalConsentAcceptedState(true);
     setShowLegalConsentModal(false);
   }, []);
+
+  const handleOpenAndroidPrivacyOptions = useCallback(async () => {
+    const opened = await adMobService.showAndroidPrivacyOptions();
+    const isRequired = await adMobService.refreshAndroidPrivacyOptionsRequirement();
+    setAndroidPrivacyOptionsRequired(isRequired);
+
+    if (opened) {
+      return;
+    }
+
+    toast({
+      title: t("ui.ad_privacy_unavailable_title", "Ad Privacy Choices Unavailable"),
+      description: t(
+        "ui.ad_privacy_unavailable_desc",
+        "There are no additional ad privacy choices to review on this device right now.",
+      ),
+    });
+  }, [t]);
 
   const showInsufficientDoubloonsToast = (cost: number, current: number) => {
     toast({
@@ -875,12 +920,12 @@ export default function Home() {
               <Loader2 className="h-10 w-10 animate-spin" />
             </div>
             <h2 className="mt-5 text-3xl font-display font-black text-slate-900">
-              {t("ui.onboarding_tracking_title", "Preparing Your Voyage")}
+              {t("ui.onboarding_ad_privacy_title", "Preparing Ad Privacy Choices")}
             </h2>
             <p className="mt-3 text-sm font-medium leading-6 text-slate-500">
               {t(
-                "ui.onboarding_tracking_desc",
-                "We're requesting ad tracking permission before the first launch flow continues.",
+                "ui.onboarding_ad_privacy_desc",
+                "We're checking whether Google needs to show advertising privacy choices before the first launch flow continues.",
               )}
             </p>
           </div>
@@ -1032,6 +1077,30 @@ export default function Home() {
                   />
                 </div>
               </div>
+
+              {platform === "android" && androidPrivacyOptionsRequired && (
+                <button
+                  onClick={() => void handleOpenAndroidPrivacyOptions()}
+                  className="w-full rounded-2xl border-2 border-sky-100 bg-sky-50 px-4 py-4 text-left transition-colors hover:bg-sky-100"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-sky-600">
+                      <ShieldCheck className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-black uppercase tracking-wide text-slate-800">
+                        {t("ui.manage_ad_privacy", "Manage Ad Privacy")}
+                      </div>
+                      <div className="mt-1 text-xs font-semibold leading-5 text-slate-500">
+                        {t(
+                          "ui.manage_ad_privacy_desc",
+                          "Review or update your advertising privacy choices.",
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              )}
 
               {/* Reset Progress Button */}
               <div className="pt-4 border-t border-slate-100">

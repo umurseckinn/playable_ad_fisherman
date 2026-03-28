@@ -11,6 +11,10 @@ import {
 import { isPremiumActive } from "@/game/storage";
 import { toast } from "@/hooks/use-toast";
 import { t } from "@/lib/i18n";
+import {
+  androidAdPrivacy,
+  type AndroidAdPrivacyInfo,
+} from "@/plugins/AndroidAdPrivacy";
 
 const ANDROID_INTERSTITIAL_TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712";
 const IOS_INTERSTITIAL_TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/4411468910";
@@ -40,6 +44,7 @@ class AdMobService {
   private warnedAboutRewardedTestFallback = false;
   private warnedUserAboutInterstitialTestAd = false;
   private warnedUserAboutRewardedTestAd = false;
+  private androidPrivacyOptionsRequired = false;
 
   private getPlatform() {
     return Capacitor.getPlatform();
@@ -234,14 +239,14 @@ class AdMobService {
   }
 
   private async initializeInternal() {
-    await this.ensureSdkInitialized();
-
     if (this.getPlatform() === "ios") {
+      await this.ensureSdkInitialized();
       await this.initializeIosPrivacyFlow();
       return;
     }
 
     await this.initializeConsentFlow();
+    await this.ensureSdkInitialized();
   }
 
   private async initializeIosPrivacyFlow(): Promise<boolean> {
@@ -296,18 +301,77 @@ class AdMobService {
     return this.iosTrackingPromptPromise;
   }
 
+  public async preparePrivacyChoicesForOnboarding(): Promise<void> {
+    if (!this.hasAnyAdsConfigured()) {
+      return;
+    }
+
+    if (this.getPlatform() === "ios") {
+      await this.requestTrackingPermissionIfNeeded();
+      return;
+    }
+
+    if (this.getPlatform() === "android") {
+      await this.initialize();
+    }
+  }
+
+  public async refreshAndroidPrivacyOptionsRequirement(): Promise<boolean> {
+    if (this.getPlatform() !== "android" || !this.hasAnyAdsConfigured()) {
+      this.androidPrivacyOptionsRequired = false;
+      return false;
+    }
+
+    try {
+      const consentInfo = await androidAdPrivacy.requestConsentInfo();
+      this.updateAndroidConsentState(consentInfo);
+      return this.androidPrivacyOptionsRequired;
+    } catch (error) {
+      console.warn("Android ad privacy status refresh failed.", error);
+      return this.androidPrivacyOptionsRequired;
+    }
+  }
+
+  public async showAndroidPrivacyOptions(): Promise<boolean> {
+    if (this.getPlatform() !== "android" || !this.hasAnyAdsConfigured()) {
+      return false;
+    }
+
+    const isRequired = await this.refreshAndroidPrivacyOptionsRequirement();
+    if (!isRequired) {
+      return false;
+    }
+
+    try {
+      const consentInfo = await androidAdPrivacy.showPrivacyOptionsForm();
+      this.updateAndroidConsentState(consentInfo);
+      return true;
+    } catch (error) {
+      console.warn("Android ad privacy options form could not be completed.", error);
+      return false;
+    }
+  }
+
   private async initializeConsentFlow() {
     try {
-      const consentInfo = await AdMob.requestConsentInfo();
+      const consentInfo = await androidAdPrivacy.requestConsentInfo();
+      this.updateAndroidConsentState(consentInfo);
       if (
         consentInfo.isConsentFormAvailable &&
         consentInfo.status === AdmobConsentStatus.REQUIRED
       ) {
-        await AdMob.showConsentForm();
+        const updatedConsentInfo =
+          await androidAdPrivacy.loadAndShowConsentFormIfRequired();
+        this.updateAndroidConsentState(updatedConsentInfo);
       }
     } catch (error) {
       console.warn("AdMob consent flow could not be completed.", error);
     }
+  }
+
+  private updateAndroidConsentState(consentInfo: AndroidAdPrivacyInfo) {
+    this.androidPrivacyOptionsRequired =
+      consentInfo.isPrivacyOptionsRequired === true;
   }
 
   public async preloadInterstitialAd(): Promise<boolean> {

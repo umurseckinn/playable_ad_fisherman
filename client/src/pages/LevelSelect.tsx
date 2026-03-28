@@ -4,7 +4,7 @@ import { Home as HomeIcon, ArrowLeft, Play, Lock, Crown, Star, Gift, Anchor, Inf
 import { LEVEL_CONFIG } from "@/game/GameEngine";
 import { LEVEL_NAMES, STAGE_BACKGROUNDS, preloadStageBackgrounds } from "@/game/levelNames";
 import { BACKGROUND_THEMES, type BackgroundTheme } from "@/game/DynamicBackgroundManager";
-import { setUserSelectedStartLevel, getMaxLevelReached } from "@/game/storage";
+import { initRunRights, setUserSelectedStartLevel, getMaxLevelReached } from "@/game/storage";
 
 import { RegionIntroCard } from "@/components/RegionIntroCard";
 import { t } from "@/lib/i18n";
@@ -227,6 +227,7 @@ export default function LevelSelect() {
 
   const startLevel = () => {
     setUserSelectedStartLevel(selectedLevel);
+    initRunRights();
     setLocation("/game");
   };
 

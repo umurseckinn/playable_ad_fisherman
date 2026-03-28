@@ -185,9 +185,9 @@ export function spendPermanentCoins(amount: number): boolean {
   return true;
 }
 
-/** Called whenever sessionCoins increase. Auto-transfers 20% of the transfer base to permanent. */
+/** Called whenever sessionCoins increase. Auto-transfers 60% of the transfer base to permanent. */
 export function addSessionEarning(amount: number, transferBase: number = amount): number {
-  const transfer = Math.round(Math.max(0, transferBase) * 0.20);
+  const transfer = Math.round(Math.max(0, transferBase) * 0.60);
   if (transfer > 0) {
     setPermanentCoins(getPermanentCoins() + transfer);
   }

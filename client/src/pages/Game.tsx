@@ -326,10 +326,11 @@ export default function Game() {
   }, []);
 
   useEffect(() => {
+    // Every fresh run should restore Ad-Free session rights, regardless of the selected checkpoint.
     initRunRights();
     setPremiumActive(isPremiumActive());
     setRunRights(readRunRights());
-  }, [readRunRights]);
+  }, [initialLevel, readRunRights]);
 
   useEffect(() => {
     if (!isNativePlatform) {
@@ -1242,10 +1243,8 @@ export default function Game() {
 
   const handleSellAll = () => {
     AudioManager.getInstance().playSfx('click');
-    const isReverseMarket = activeCurse === 'reverse_market' || activeCurse === 'final_3';
     const totalValue = inventory.reduce((sum, item) => {
-      const value = isReverseMarket ? Math.round(item.value * 0.5) : item.value;
-      return sum + value;
+      return sum + applyMarketSellValue(item.value);
     }, 0);
     const totalTransferBase = inventory.reduce((sum, item) => {
       const baseValue = item.transferValue ?? item.value;
@@ -1443,20 +1442,32 @@ export default function Game() {
   };
 
   const isReverseMarket = activeCurse === 'reverse_market' || activeCurse === 'final_3';
+  const replaySellBonusMultiplier = (() => {
+    const startGameLevel = initialLevel - 1;
+    if (startGameLevel <= 10) return 1.0;
+    if (startGameLevel % 5 === 0) return 1.0;
+    if (currentLevel === initialLevel) return 1.2;
+    if (currentLevel === initialLevel + 1) return 1.1;
+    return 1.0;
+  })();
+  const applyMarketSellValue = (value: number) => {
+    const adjustedForCurse = isReverseMarket ? Math.round(value * 0.5) : value;
+    return Math.round(adjustedForCurse * replaySellBonusMultiplier);
+  };
   const groupedInventory = inventory
     .filter(item => item.type !== 'env_bubbles')
     .reduce((acc, item) => {
       const existing = acc.find(i => i.type === item.type);
       if (existing) {
         existing.count++;
-        existing.totalValue += isReverseMarket ? Math.round(item.value * 0.5) : item.value;
+        existing.totalValue += applyMarketSellValue(item.value);
       } else {
         acc.push({
           id: item.id,
           type: item.type,
           name: item.name,
           count: 1,
-          totalValue: isReverseMarket ? Math.round(item.value * 0.5) : item.value
+          totalValue: applyMarketSellValue(item.value)
         });
       }
       return acc;
@@ -1493,12 +1504,96 @@ export default function Game() {
       style={gameViewportPaddingStyle}>
       <div
         ref={playAreaRef}
-        className={`relative bg-sky-100 shadow-2xl overflow-hidden ${
+        className={`relative bg-[#04111D] shadow-2xl overflow-hidden ${
           isNativeTablet
             ? "w-full h-full max-w-none max-h-none rounded-[28px] border border-white/10"
             : "w-full h-full max-w-[450px] max-h-[800px] md:rounded-[32px] md:border-8 md:border-slate-800"
         }`}
       >
+        <canvas
+          ref={bgCanvasRef}
+          width={renderMetrics.canvasWidth}
+          height={renderMetrics.canvasHeight}
+          className="absolute inset-0 w-full h-full block"
+          style={{ zIndex: 0 }}
+        />
+        <canvas
+          ref={canvasRef}
+          width={renderMetrics.canvasWidth}
+          height={renderMetrics.canvasHeight}
+          onPointerDown={(e) => {
+            setIsPointerDown(true);
+            setTntDragged(false);
+            if (tutorialFrozen && tutorialState?.step === 'anchor_action' && tutorialAction === 'tap_sea') {
+              engineRef.current?.activateAnchor();
+              engineRef.current?.handleTutorialInteraction('tap_sea_complete');
+              return;
+            }
+            if (!allowPointerDown) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * CANVAS_WIDTH;
+            const y = ((e.clientY - rect.top) / rect.height) * CANVAS_HEIGHT;
+
+            if (engineRef.current) {
+              const clickedType = engineRef.current.getCaughtItemAt(x, y);
+              if (clickedType) {
+                setDiscoveryCard(clickedType);
+                engineRef.current.pause();
+                setIsPaused(true);
+                return;
+              }
+            }
+
+            if (isTntAction && tutorialAction === 'drag_tnt') {
+              setTntAim({ x, y });
+              setTntDragStart({ x, y });
+            }
+            engineRef.current?.handlePointerDown(x, y);
+          }}
+          onPointerMove={(e) => {
+            if (!allowPointerMove) return;
+            if (isTntAction && tutorialAction === 'drag_tnt' && !isPointerDown) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * CANVAS_WIDTH;
+            const y = ((e.clientY - rect.top) / rect.height) * CANVAS_HEIGHT;
+            if (isTntAction && tutorialAction === 'drag_tnt') {
+              if (tntDragStart) {
+                const dist = Math.hypot(x - tntDragStart.x, y - tntDragStart.y);
+                if (dist > 6) {
+                  setTntDragged(true);
+                }
+              }
+              setTntAim({ x, y });
+            }
+            engineRef.current?.handlePointerMove(x, y);
+          }}
+          onPointerUp={(e) => {
+            setIsPointerDown(false);
+            setTntDragStart(null);
+            if (isTntAction && tutorialAction === 'drag_tnt' && !tntDragged) return;
+            if (!allowPointerDown) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * CANVAS_WIDTH;
+            const y = ((e.clientY - rect.top) / rect.height) * CANVAS_HEIGHT;
+            engineRef.current?.handlePointerUp(x, y);
+          }}
+          className="absolute inset-0 w-full h-full block touch-none"
+          style={{ zIndex: 2, pointerEvents: gameState === "playing" && allowPointerDown ? 'auto' : 'none' }}
+        />
+        <img
+          ref={whirlpoolImgRef}
+          src="/assets/environment/whirlpool.png"
+          alt=""
+          style={{
+            position: 'absolute',
+            display: 'none',
+            width: '110px',
+            height: '110px',
+            transformOrigin: 'center center',
+            pointerEvents: 'none',
+            zIndex: 2,
+          }}
+        />
         {/* Playable Area */}
         {gameState === "playing" && (
           <>
@@ -1570,92 +1665,6 @@ export default function Game() {
                 </div>
               )}
             </div>
-            <canvas
-              ref={bgCanvasRef}
-              width={renderMetrics.canvasWidth}
-              height={renderMetrics.canvasHeight}
-              className="absolute inset-0 w-full h-full block"
-              style={{ zIndex: 0 }}
-            />
-            <canvas
-              ref={canvasRef}
-              width={renderMetrics.canvasWidth}
-              height={renderMetrics.canvasHeight}
-              onPointerDown={(e) => {
-                setIsPointerDown(true);
-                setTntDragged(false);
-                if (tutorialFrozen && tutorialState?.step === 'anchor_action' && tutorialAction === 'tap_sea') {
-                  engineRef.current?.activateAnchor();
-                  engineRef.current?.handleTutorialInteraction('tap_sea_complete');
-                  return;
-                }
-                if (!allowPointerDown) return;
-                const rect = e.currentTarget.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width) * CANVAS_WIDTH;
-                const y = ((e.clientY - rect.top) / rect.height) * CANVAS_HEIGHT;
-
-                // 1. Check for catch card clicks FIRST
-                if (engineRef.current) {
-                  const clickedType = engineRef.current.getCaughtItemAt(x, y);
-                  if (clickedType) {
-                    setDiscoveryCard(clickedType);
-                    engineRef.current.pause();
-                    setIsPaused(true);
-                    return; // Stop here, don't cast!
-                  }
-                }
-
-                // 2. Otherwise proceed with normal input
-                if (isTntAction && tutorialAction === 'drag_tnt') {
-                  setTntAim({ x, y });
-                  setTntDragStart({ x, y });
-                }
-                engineRef.current?.handlePointerDown(x, y);
-              }}
-              onPointerMove={(e) => {
-                if (!allowPointerMove) return;
-                if (isTntAction && tutorialAction === 'drag_tnt' && !isPointerDown) return;
-                const rect = e.currentTarget.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width) * CANVAS_WIDTH;
-                const y = ((e.clientY - rect.top) / rect.height) * CANVAS_HEIGHT;
-                if (isTntAction && tutorialAction === 'drag_tnt') {
-                  if (tntDragStart) {
-                    const dist = Math.hypot(x - tntDragStart.x, y - tntDragStart.y);
-                    if (dist > 6) {
-                      setTntDragged(true);
-                    }
-                  }
-                  setTntAim({ x, y });
-                }
-                engineRef.current?.handlePointerMove(x, y);
-              }}
-              onPointerUp={(e) => {
-                setIsPointerDown(false);
-                setTntDragStart(null);
-                if (isTntAction && tutorialAction === 'drag_tnt' && !tntDragged) return;
-                if (!allowPointerDown) return;
-                const rect = e.currentTarget.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width) * CANVAS_WIDTH;
-                const y = ((e.clientY - rect.top) / rect.height) * CANVAS_HEIGHT;
-                engineRef.current?.handlePointerUp(x, y);
-              }}
-              className="absolute inset-0 w-full h-full block touch-none"
-              style={{ zIndex: 2, pointerEvents: allowPointerDown ? 'auto' : 'none' }}
-            />
-            <img
-              ref={whirlpoolImgRef}
-              src="/assets/environment/whirlpool.png"
-              alt=""
-              style={{
-                position: 'absolute',
-                display: 'none',
-                width: '110px',
-                height: '110px',
-                transformOrigin: 'center center',
-                pointerEvents: 'none',
-                zIndex: 2,
-              }}
-            />
             {perfStats?.enabled && (
               <div className="absolute left-3 bottom-3 z-50 bg-black/60 text-white text-[10px] rounded-md px-2 py-1 font-mono">
                 <div>fps: {perfStats.fps}</div>

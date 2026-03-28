@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
         if (!isTablet()) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         }
+        registerPlugin(AndroidAdPrivacyPlugin.class);
         super.onCreate(savedInstanceState);
     }
 
