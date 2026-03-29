@@ -15,7 +15,7 @@ import {
 } from "@revenuecat/purchases-capacitor";
 
 const REVENUECAT_APPLE_API_KEY = import.meta.env.VITE_REVENUECAT_IOS_API_KEY || "appl_HSrzwHMhlIgcYZIEtkINsrCehxB";
-const REVENUECAT_ANDROID_API_KEY = import.meta.env.VITE_REVENUECAT_ANDROID_API_KEY || "";
+const REVENUECAT_ANDROID_API_KEY = import.meta.env.VITE_REVENUECAT_ANDROID_API_KEY || "goog_mjqNmvtEwHDcDfHzdAOZShGfdWU";
 const DEFAULT_ENTITLEMENT_ID = "ad_free";
 
 export interface RevenueCatServiceConfig {

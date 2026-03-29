@@ -87,7 +87,7 @@ class AdMobService {
 
     return platform === "ios"
       ? IOS_INTERSTITIAL_TEST_AD_UNIT_ID
-      : ANDROID_INTERSTITIAL_TEST_AD_UNIT_ID;
+      : "ca-app-pub-4819475496948841/8858094108";
   }
 
   private getRewardedAdUnitId() {
@@ -114,7 +114,7 @@ class AdMobService {
 
     return platform === "ios"
       ? IOS_REWARDED_TEST_AD_UNIT_ID
-      : ANDROID_REWARDED_TEST_AD_UNIT_ID;
+      : "ca-app-pub-4819475496948841/7545012433";
   }
 
   public canShowInterstitialAds() {

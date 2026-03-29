@@ -1,6 +1,6 @@
 apply plugin: 'com.android.application'
 
-def appBuildNumber = (System.getenv("APP_BUILD_NUMBER") ?: "80").toInteger()
+def appBuildNumber = (System.getenv("APP_BUILD_NUMBER") ?: "100").toInteger()
 
 def keystorePropertiesFile = rootProject.file("key.properties")
 def keystoreProperties = new Properties()
@@ -12,7 +12,7 @@ android {
     namespace = "com.nbgapp.fisherman"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        def admobAppId = (System.getenv("ADMOB_APP_ID_ANDROID") ?: "ca-app-pub-3940256099942544~3347511713").trim()
+        def admobAppId = (System.getenv("ADMOB_APP_ID_ANDROID") ?: "ca-app-pub-4819475496948841~6563103252").trim()
         applicationId "com.nbgapp.fisherman"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
