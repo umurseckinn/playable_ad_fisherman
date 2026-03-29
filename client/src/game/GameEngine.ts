@@ -792,14 +792,10 @@ export class GameEngine {
     this.state.currentCombo = 0;
 
     this.lastFrameTime = performance.now();
-<<<<<<< ours
-    this.requestNextFrame();
-=======
     // Draw a frame immediately so Android WebView never exposes a blank canvas
     // between the market overlay disappearing and the next RAF tick.
     this.draw(this.lastFrameTime);
-    requestAnimationFrame(this.loop);
->>>>>>> theirs
+    this.requestNextFrame();
   }
 
   public stop() {
