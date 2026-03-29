@@ -425,6 +425,7 @@ class AdMobService {
     }
 
     await this.initialize();
+    console.debug("[AdMobService] native_screen_open_requested", { type: "interstitial" });
 
     const listenerHandles: PluginListenerHandle[] = [];
     let settled = false;
@@ -450,6 +451,7 @@ class AdMobService {
           return;
         }
         settled = true;
+        console.debug("[AdMobService] native_screen_closed", { type: "interstitial", result });
         await cleanup();
         resolve(result);
         void this.preloadInterstitialAd();
@@ -459,6 +461,7 @@ class AdMobService {
         listenerHandles.push(
           await AdMob.addListener(InterstitialAdPluginEvents.Showed, () => {
             adWasShown = true;
+            console.debug("[AdMobService] native_screen_shown", { type: "interstitial" });
           }),
           await AdMob.addListener(InterstitialAdPluginEvents.Dismissed, () => {
             void settle(adWasShown ? "shown" : "dismissed");
@@ -502,6 +505,7 @@ class AdMobService {
     }
 
     await this.initialize();
+    console.debug("[AdMobService] native_screen_open_requested", { type: "rewarded" });
 
     const listenerHandles: PluginListenerHandle[] = [];
     let rewardEarned = false;
@@ -527,6 +531,7 @@ class AdMobService {
           return;
         }
         settled = true;
+        console.debug("[AdMobService] native_screen_closed", { type: "rewarded", result });
         await cleanup();
         resolve(result);
         void this.preloadRewardedAd();
@@ -538,6 +543,7 @@ class AdMobService {
             RewardAdPluginEvents.Rewarded,
             (_rewardItem: AdMobRewardItem) => {
               rewardEarned = true;
+              console.debug("[AdMobService] native_screen_rewarded", { type: "rewarded" });
             },
           ),
           await AdMob.addListener(RewardAdPluginEvents.Dismissed, () => {

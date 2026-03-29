@@ -336,6 +336,9 @@ export class GameEngine {
   private whirlpoolEl: HTMLImageElement | null = null;
   private state: GameState;
   private lastFrameTime: number = 0;
+  private frameRequestId: number | null = null;
+  private isSuspendedForAppPause: boolean = false;
+  private shouldRestartLoopAfterResume: boolean = false;
   private timers: Record<string, number> = {};
   private onGameOver: (score: number, level: number, reason?: string, scenario?: "rod_broken" | "storage_full") => void;
   private onScoreUpdate: (score: number) => void;
@@ -553,8 +556,113 @@ export class GameEngine {
     this.backgroundDirty = true;
   }
 
+  private logLifecycle(event: string, details?: Record<string, unknown>) {
+    if (details) {
+      console.debug(`[GameEngine] ${event}`, details);
+      return;
+    }
+    console.debug(`[GameEngine] ${event}`);
+  }
+
+  private cancelScheduledFrame() {
+    if (this.frameRequestId !== null) {
+      cancelAnimationFrame(this.frameRequestId);
+      this.frameRequestId = null;
+    }
+  }
+
+  private requestNextFrame() {
+    this.cancelScheduledFrame();
+    this.frameRequestId = requestAnimationFrame((timestamp) => {
+      this.frameRequestId = null;
+      this.loop(timestamp);
+    });
+  }
+
+  private clearCanvasSurfaces() {
+    this.bgCtx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    this.ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+  }
+
+  public handleCanvasContextLost(surface: 'main' | 'background', reason: string = 'contextlost') {
+    this.logLifecycle('canvas_context_lost', {
+      surface,
+      reason,
+      level: this.state.level,
+      isPlaying: this.state.isPlaying,
+      isPaused: this.state.isPaused,
+    });
+    this.shouldRestartLoopAfterResume = this.state.isPlaying || this.frameRequestId !== null;
+    this.isSuspendedForAppPause = true;
+    this.cancelScheduledFrame();
+  }
+
+  public restoreCanvasContexts(
+    ctx: CanvasRenderingContext2D,
+    bgCtx: CanvasRenderingContext2D,
+    reason: string = 'contextrestored',
+  ) {
+    this.ctx = ctx;
+    this.bgCtx = bgCtx;
+    this.backgroundDirty = true;
+    this.lastFrameTime = performance.now();
+    this.clearCanvasSurfaces();
+    this.logLifecycle('canvas_context_restored', {
+      reason,
+      level: this.state.level,
+      isPlaying: this.state.isPlaying,
+      shouldRestartLoopAfterResume: this.shouldRestartLoopAfterResume,
+    });
+
+    if (this.state.isPlaying || this.shouldRestartLoopAfterResume) {
+      this.isSuspendedForAppPause = false;
+      this.shouldRestartLoopAfterResume = true;
+      this.draw(this.lastFrameTime);
+      this.requestNextFrame();
+    }
+  }
+
+  public handleAppStateChange(isActive: boolean, reason: string = 'appStateChange') {
+    if (!isActive) {
+      this.shouldRestartLoopAfterResume = this.state.isPlaying || this.frameRequestId !== null;
+      this.isSuspendedForAppPause = true;
+      this.cancelScheduledFrame();
+      this.logLifecycle('app_paused', {
+        reason,
+        level: this.state.level,
+        isPlaying: this.state.isPlaying,
+        isPaused: this.state.isPaused,
+      });
+      return;
+    }
+
+    this.logLifecycle('app_resumed', {
+      reason,
+      level: this.state.level,
+      isPlaying: this.state.isPlaying,
+      shouldRestartLoopAfterResume: this.shouldRestartLoopAfterResume,
+    });
+    this.isSuspendedForAppPause = false;
+    this.lastFrameTime = performance.now();
+    this.clearCanvasSurfaces();
+
+    if (this.state.isPlaying || this.shouldRestartLoopAfterResume) {
+      this.shouldRestartLoopAfterResume = true;
+      this.draw(this.lastFrameTime);
+      this.requestNextFrame();
+      this.logLifecycle('game_loop_restarted', {
+        reason,
+        level: this.state.level,
+      });
+    }
+  }
+
   start() {
+    this.cancelScheduledFrame();
     this.state.isPlaying = true;
+    this.isSuspendedForAppPause = false;
+    this.shouldRestartLoopAfterResume = true;
+    this.logLifecycle('game_loop_started', { level: this.state.level });
     this.isArriving = false;
     this.arrivalProgress = 0;
     this.isHookHidden = false;
@@ -684,11 +792,22 @@ export class GameEngine {
     this.state.currentCombo = 0;
 
     this.lastFrameTime = performance.now();
+<<<<<<< ours
+    this.requestNextFrame();
+=======
+    // Draw a frame immediately so Android WebView never exposes a blank canvas
+    // between the market overlay disappearing and the next RAF tick.
+    this.draw(this.lastFrameTime);
     requestAnimationFrame(this.loop);
+>>>>>>> theirs
   }
 
   public stop() {
+    this.cancelScheduledFrame();
     this.state.isPlaying = false;
+    this.isSuspendedForAppPause = false;
+    this.shouldRestartLoopAfterResume = false;
+    this.logLifecycle('game_loop_stopped', { level: this.state.level });
     this.anchorVisualState = 'inactive';
     this.anchorVisualX = 0;
     this.anchorVisualY = 0;
@@ -698,19 +817,27 @@ export class GameEngine {
 
   public pause() {
     this.state.isPaused = true;
+    this.logLifecycle('game_paused', { level: this.state.level });
   }
 
   public resume() {
     this.state.isPaused = false;
     this.lastFrameTime = performance.now(); // Reset frame time to avoid huge jump
+    this.logLifecycle('game_resumed', { level: this.state.level });
+    if (this.state.isPlaying && this.frameRequestId === null && !this.isSuspendedForAppPause) {
+      this.requestNextFrame();
+    }
   }
 
   private restartLoopIfNeeded() {
-    if (this.state.isPlaying) return;
+    if (this.state.isPlaying && this.frameRequestId !== null) return;
     this.state.isPlaying = true;
     this.state.isPaused = false;
+    this.isSuspendedForAppPause = false;
+    this.shouldRestartLoopAfterResume = true;
     this.lastFrameTime = performance.now();
-    requestAnimationFrame(this.loop);
+    this.logLifecycle('game_loop_restarted', { reason: 'restartLoopIfNeeded', level: this.state.level });
+    this.requestNextFrame();
   }
 
   private resetHookToIdle() {
@@ -1196,7 +1323,7 @@ export class GameEngine {
 
 
   private loop = (timestamp: number = 0) => {
-    if (!this.state.isPlaying) return;
+    if (!this.state.isPlaying || this.isSuspendedForAppPause) return;
 
     // Use a precise deltaTime based on the actual timestamp
     if (!this.lastFrameTime) this.lastFrameTime = timestamp;
@@ -1204,7 +1331,7 @@ export class GameEngine {
     this.lastFrameTime = timestamp;
 
     if (this.state.isPaused) {
-      requestAnimationFrame(this.loop);
+      this.requestNextFrame();
       return;
     }
 
@@ -1230,7 +1357,7 @@ export class GameEngine {
       this.draw(timestamp);
     }
 
-    requestAnimationFrame(this.loop);
+    this.requestNextFrame();
   };
 
   public activateAnchor() {

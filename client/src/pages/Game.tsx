@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, Clock, Fuel, Anchor, Pause, Home as HomeIcon, Play, Bomb, X, Music, Volume2 } from "lucide-react";
 import { GameEngine, CANVAS_WIDTH, CANVAS_HEIGHT, SEA_LEVEL_Y, LEVEL_CONFIG, type CatchMeta } from "@/game/GameEngine";
@@ -83,6 +83,19 @@ type GameRenderMetrics = {
   scaleX: number;
   scaleY: number;
 };
+
+type AppStateChangeEvent = {
+  isActive: boolean;
+};
+
+type CapacitorAppPlugin = {
+  addListener(
+    eventName: "appStateChange",
+    listenerFunc: (state: AppStateChangeEvent) => void,
+  ): Promise<{ remove: () => Promise<void> }>;
+};
+
+const CapacitorApp = registerPlugin<CapacitorAppPlugin>("App");
 
 const DEFAULT_GAME_RENDER_METRICS: GameRenderMetrics = {
   canvasWidth: CANVAS_WIDTH,
@@ -277,6 +290,7 @@ export default function Game() {
   const rewardedAdInFlightRef = useRef(false);
   const itemRewardAnimation = useItemRewardAnimation();
   const platform = Capacitor.getPlatform();
+  const isAndroidPlatform = platform === "android";
   const isNativePlatform = platform === "ios" || platform === "android";
   const [isNativeTablet, setIsNativeTablet] = useState(false);
   const [renderMetrics, setRenderMetrics] = useState<GameRenderMetrics>(DEFAULT_GAME_RENDER_METRICS);
@@ -676,7 +690,7 @@ export default function Game() {
     }
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!canvasRef.current || !bgCanvasRef.current || gameState !== "playing") return;
 
     const ctx = canvasRef.current.getContext("2d");
@@ -990,6 +1004,112 @@ export default function Game() {
     };
   }, [gameState, currentLevel]);
 
+  const restoreCanvasAfterNativeResume = useCallback((reason: string) => {
+    const ctx = canvasRef.current?.getContext("2d");
+    const bgCtx = bgCanvasRef.current?.getContext("2d");
+    if (!ctx || !bgCtx) {
+      console.debug("[Game] canvas restore skipped", { reason, hasMain: Boolean(ctx), hasBackground: Boolean(bgCtx) });
+      return;
+    }
+
+    configureCanvasForRenderMetrics(ctx, renderMetrics);
+    configureCanvasForRenderMetrics(bgCtx, renderMetrics);
+    console.debug("[Game] canvas restore requested", { reason, level: engineRef.current?.getState().level ?? currentLevel });
+    engineRef.current?.restoreCanvasContexts(ctx, bgCtx, reason);
+  }, [currentLevel, renderMetrics]);
+
+  useEffect(() => {
+    if (!isAndroidPlatform) return;
+
+    const mainCanvas = canvasRef.current;
+    const backgroundCanvas = bgCanvasRef.current;
+    if (!mainCanvas || !backgroundCanvas) return;
+
+    const handleContextLost = (surface: 'main' | 'background', eventName: string) => (event: Event) => {
+      if (typeof (event as Event).preventDefault === "function") {
+        event.preventDefault();
+      }
+      console.debug("[Game] canvas context lost", { surface, eventName });
+      engineRef.current?.handleCanvasContextLost(surface, eventName);
+    };
+
+    const handleContextRestored = (surface: 'main' | 'background', eventName: string) => () => {
+      console.debug("[Game] canvas context restored", { surface, eventName });
+      restoreCanvasAfterNativeResume(`${eventName}:${surface}`);
+    };
+
+    const mainContextLost = handleContextLost('main', 'contextlost');
+    const mainContextRestored = handleContextRestored('main', 'contextrestored');
+    const mainWebglLost = handleContextLost('main', 'webglcontextlost');
+    const mainWebglRestored = handleContextRestored('main', 'webglcontextrestored');
+    const backgroundContextLost = handleContextLost('background', 'contextlost');
+    const backgroundContextRestored = handleContextRestored('background', 'contextrestored');
+    const backgroundWebglLost = handleContextLost('background', 'webglcontextlost');
+    const backgroundWebglRestored = handleContextRestored('background', 'webglcontextrestored');
+
+    mainCanvas.addEventListener('contextlost', mainContextLost);
+    mainCanvas.addEventListener('contextrestored', mainContextRestored);
+    mainCanvas.addEventListener('webglcontextlost', mainWebglLost);
+    mainCanvas.addEventListener('webglcontextrestored', mainWebglRestored);
+    backgroundCanvas.addEventListener('contextlost', backgroundContextLost);
+    backgroundCanvas.addEventListener('contextrestored', backgroundContextRestored);
+    backgroundCanvas.addEventListener('webglcontextlost', backgroundWebglLost);
+    backgroundCanvas.addEventListener('webglcontextrestored', backgroundWebglRestored);
+
+    return () => {
+      mainCanvas.removeEventListener('contextlost', mainContextLost);
+      mainCanvas.removeEventListener('contextrestored', mainContextRestored);
+      mainCanvas.removeEventListener('webglcontextlost', mainWebglLost);
+      mainCanvas.removeEventListener('webglcontextrestored', mainWebglRestored);
+      backgroundCanvas.removeEventListener('contextlost', backgroundContextLost);
+      backgroundCanvas.removeEventListener('contextrestored', backgroundContextRestored);
+      backgroundCanvas.removeEventListener('webglcontextlost', backgroundWebglLost);
+      backgroundCanvas.removeEventListener('webglcontextrestored', backgroundWebglRestored);
+    };
+  }, [isAndroidPlatform, restoreCanvasAfterNativeResume]);
+
+  useEffect(() => {
+    if (!isAndroidPlatform) return;
+
+    let isDisposed = false;
+    let resumeFrame: number | null = null;
+    let listenerHandle: { remove: () => Promise<void> } | null = null;
+
+    CapacitorApp.addListener('appStateChange', ({ isActive }: AppStateChangeEvent) => {
+      console.debug("[Game] appStateChange", { isActive, gameState, hasEngine: Boolean(engineRef.current) });
+      if (!isActive) {
+        engineRef.current?.handleAppStateChange(false, 'capacitor_app_inactive');
+        return;
+      }
+
+      if (resumeFrame !== null) {
+        cancelAnimationFrame(resumeFrame);
+      }
+
+      resumeFrame = requestAnimationFrame(() => {
+        resumeFrame = null;
+        if (isDisposed) return;
+        restoreCanvasAfterNativeResume('capacitor_app_active');
+      });
+    }).then((handle: { remove: () => Promise<void> }) => {
+      if (isDisposed) {
+        void handle.remove();
+        return;
+      }
+      listenerHandle = handle;
+    });
+
+    return () => {
+      isDisposed = true;
+      if (resumeFrame !== null) {
+        cancelAnimationFrame(resumeFrame);
+      }
+      if (listenerHandle) {
+        void listenerHandle.remove();
+      }
+    };
+  }, [gameState, isAndroidPlatform, restoreCanvasAfterNativeResume]);
+
   useEffect(() => {
     if (engineRef.current) {
       engineRef.current.getState().activeBooster = selectedBooster;
@@ -1081,7 +1201,7 @@ export default function Game() {
         ? `radial-gradient(circle 120px at 50% ${SEA_LEVEL_Y}px, rgba(0,0,0,0) 0, rgba(0,0,0,0) 80px, rgba(0,10,30,${overlayOpacity}) 120px)`
         : (isLevel2Tutorial ? `rgba(0,10,30,${overlayOpacity})` : `rgba(0,0,0,${overlayOpacity})`))
     : undefined;
-  const blurOverlayEnabled = Boolean(overlayBackground);
+  const blurOverlayEnabled = Boolean(overlayBackground) && !isAndroidPlatform;
   const spotlightMask = (() => {
     if (!tutorialFrozen) return undefined;
     if (tutorialState?.spotlightTarget === 'character') {
@@ -1106,6 +1226,8 @@ export default function Game() {
   const visibleBoosters = isTutorialActive
     ? (tutorialBoosterId ? boosterItems.filter(item => item.id === tutorialBoosterId) : [])
     : boosterItems;
+  const tutorialPanelBackdropClass = isAndroidPlatform ? '' : 'backdrop-blur-md';
+  const tutorialOverlayBackdropClass = isAndroidPlatform ? '' : 'backdrop-blur-sm';
 
   useEffect(() => {
     if (tutorialState?.step !== 'tnt_action') return;
@@ -1504,7 +1626,7 @@ export default function Game() {
       style={gameViewportPaddingStyle}>
       <div
         ref={playAreaRef}
-        className={`relative bg-[#04111D] shadow-2xl overflow-hidden ${
+        className={`relative isolate bg-[#04111D] shadow-2xl overflow-hidden ${
           isNativeTablet
             ? "w-full h-full max-w-none max-h-none rounded-[28px] border border-white/10"
             : "w-full h-full max-w-[450px] max-h-[800px] md:rounded-[32px] md:border-8 md:border-slate-800"
@@ -1515,7 +1637,7 @@ export default function Game() {
           width={renderMetrics.canvasWidth}
           height={renderMetrics.canvasHeight}
           className="absolute inset-0 w-full h-full block"
-          style={{ zIndex: 0 }}
+          style={{ zIndex: 0, transform: 'translateZ(0)', WebkitTransform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
         />
         <canvas
           ref={canvasRef}
@@ -1578,7 +1700,13 @@ export default function Game() {
             engineRef.current?.handlePointerUp(x, y);
           }}
           className="absolute inset-0 w-full h-full block touch-none"
-          style={{ zIndex: 2, pointerEvents: gameState === "playing" && allowPointerDown ? 'auto' : 'none' }}
+          style={{
+            zIndex: 2,
+            pointerEvents: gameState === "playing" && allowPointerDown ? 'auto' : 'none',
+            transform: 'translateZ(0)',
+            WebkitTransform: 'translateZ(0)',
+            backfaceVisibility: 'hidden'
+          }}
         />
         <img
           ref={whirlpoolImgRef}
@@ -1677,7 +1805,7 @@ export default function Game() {
             )}
             {tutorialFrozen && overlayBackground && blurOverlayEnabled && !isTntAction && (
               <div
-                className="absolute inset-0 z-40 backdrop-blur-sm"
+                className={`absolute inset-0 z-40 ${tutorialOverlayBackdropClass}`}
                 onClick={() => {
                   if (tutorialAction === 'tap_anywhere') {
                     engineRef.current?.handleTutorialInteraction('tap_anywhere');
@@ -1750,7 +1878,7 @@ export default function Game() {
                     {blurRects.map((cell, idx) => (
                       <div
                         key={`tnt-blur-${idx}`}
-                        className="absolute z-40 backdrop-blur-sm pointer-events-none"
+                        className={`absolute z-40 pointer-events-none ${tutorialOverlayBackdropClass}`}
                         style={{
                           left: cell.left,
                           top: cell.top,
@@ -1880,7 +2008,7 @@ export default function Game() {
             )}
             {tutorialState?.overlayText && (
               <div className={`absolute inset-x-0 z-50 flex justify-center pointer-events-none px-6 transition-all duration-500 ${tutorialState.step === 'l2_final' ? 'top-1/2 -translate-y-1/2' : (tutorialState.step === 'l2_storage' || tutorialState.step === 'l2_hook') ? 'top-[160px]' : 'top-8'}`}>
-                <div className="bg-black/85 backdrop-blur-md border-4 border-yellow-400 rounded-[24px] px-8 py-4 shadow-[0_0_30px_rgba(0,0,0,0.5)] max-w-xs relative flex flex-col gap-4">
+                <div className={`bg-black/85 border-4 border-yellow-400 rounded-[24px] px-8 py-4 shadow-[0_0_30px_rgba(0,0,0,0.5)] max-w-xs relative flex flex-col gap-4 ${tutorialPanelBackdropClass}`}>
                   <div className="text-xl font-display font-black text-yellow-400 text-center uppercase tracking-wide leading-tight">
                     {tutorialState.overlayText}
                   </div>
