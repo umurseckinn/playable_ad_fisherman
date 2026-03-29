@@ -216,10 +216,19 @@ export class RevenueCatService {
     packageToBuy: PurchasesPackage,
   ): Promise<RevenueCatPurchaseResult> {
     await this.ensureInitialized();
+    console.debug("[RevenueCatService] native_screen_open_requested", {
+      productIdentifier: packageToBuy.product.identifier,
+      offeringIdentifier: packageToBuy.offeringIdentifier,
+      packageType: packageToBuy.packageType,
+    });
 
     try {
       const result: MakePurchaseResult = await Purchases.purchasePackage({
         aPackage: packageToBuy,
+      });
+      console.debug("[RevenueCatService] native_screen_closed", {
+        productIdentifier: result.productIdentifier,
+        cancelled: false,
       });
 
       return {
@@ -234,6 +243,10 @@ export class RevenueCatService {
         (error.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR ||
           error.userCancelled === true)
       ) {
+        console.debug("[RevenueCatService] native_screen_closed", {
+          productIdentifier: packageToBuy.product.identifier,
+          cancelled: true,
+        });
         return {
           cancelled: true,
           customerInfo: null,
