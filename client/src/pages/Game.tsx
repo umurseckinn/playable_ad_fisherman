@@ -1608,6 +1608,41 @@ export default function Game() {
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
         paddingLeft: "env(safe-area-inset-left, 0px)",
       };
+  const topHudClass = isAndroidPlatform
+    ? `absolute top-0 left-0 right-0 p-4 pt-safe flex justify-between items-start pointer-events-none px-safe ${
+        isLevel2Tutorial && (tutorialState?.spotlightTarget === 'storage_panel' || tutorialState?.spotlightTarget === 'hook_panel')
+          ? 'z-50'
+          : 'z-10'
+      }`
+    : `absolute top-0 left-0 right-0 p-4 pt-safe flex justify-between items-start pointer-events-none px-safe transition-all ${
+        isLevel2Tutorial && (tutorialState?.spotlightTarget === 'storage_panel' || tutorialState?.spotlightTarget === 'hook_panel')
+          ? 'z-50'
+          : 'z-10'
+      }`;
+  const hudPauseButtonClass = isAndroidPlatform
+    ? "bg-slate-950/88 border border-slate-100/15 rounded-xl p-2 shadow-[0_8px_18px_rgba(2,12,27,0.45)] shrink-0"
+    : "bg-white/90 backdrop-blur-sm border-2 border-white rounded-xl p-2 shadow-md hover:scale-105 transition-transform active:scale-95 shrink-0";
+  const hudStatPanelClass = isAndroidPlatform
+    ? "border border-slate-100/15 rounded-xl p-2 shadow-[0_10px_22px_rgba(2,12,27,0.45)] bg-slate-950/84 text-slate-100"
+    : "bg-white/90 backdrop-blur-sm border-2 border-white rounded-xl p-2 shadow-md";
+  const marketOverlayClass = isAndroidPlatform
+    ? "absolute inset-0 z-20 p-3 flex flex-col gap-2 overflow-y-auto hide-scrollbar bg-gradient-to-b from-sky-100 via-sky-50 to-slate-50"
+    : "absolute inset-0 z-20 p-3 flex flex-col gap-2 overflow-y-auto hide-scrollbar bg-gradient-to-b from-sky-50/50 to-white/95 backdrop-blur-xl animate-in fade-in duration-500";
+  const marketHomeButtonClass = isAndroidPlatform
+    ? "absolute left-0 top-1 w-10 h-10 rounded-xl text-slate-600 border border-slate-200 bg-white shadow-sm active:translate-y-0.5 flex items-center justify-center"
+    : "absolute left-0 top-1 w-10 h-10 bg-white/60 backdrop-blur-sm rounded-xl text-slate-500 hover:text-blue-600 transition-all border-b-2 border-slate-200 active:translate-y-0.5 active:border-b-0 flex items-center justify-center";
+  const marketEmptyStateClass = isAndroidPlatform
+    ? "w-full text-center py-4 text-[11px] font-bold text-slate-500 italic bg-white rounded-xl border border-dashed border-slate-200"
+    : "w-full text-center py-4 text-[11px] font-bold text-slate-400 italic bg-white/20 rounded-xl border border-dashed border-white/60";
+  const marketInventoryCardClass = isAndroidPlatform
+    ? "flex-shrink-0 w-24 bg-white rounded-xl p-2 flex flex-col items-center shadow-sm border border-slate-200"
+    : "flex-shrink-0 w-24 bg-white/50 rounded-xl p-2 flex flex-col items-center shadow-sm border border-white";
+  const pauseOverlayClass = isAndroidPlatform
+    ? "absolute inset-0 bg-slate-950/72 z-[100] flex items-center justify-center px-5"
+    : "absolute inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center animate-in fade-in duration-300 px-5";
+  const pauseCardClass = isAndroidPlatform
+    ? "bg-slate-50 rounded-[32px] w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 border border-slate-200 items-center"
+    : "bg-white rounded-[32px] w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 border-4 border-white items-center";
 
   const togglePause = () => {
     AudioManager.getInstance().playSfx('click');
@@ -1742,7 +1777,7 @@ export default function Game() {
 
             {storageWarningStatus === 'almost_full' && <div className="storage-edge-alert" />}
 
-            <div className={`absolute top-0 left-0 right-0 p-4 pt-safe flex justify-between items-start pointer-events-none px-safe transition-all ${isLevel2Tutorial && (tutorialState?.spotlightTarget === 'storage_panel' || tutorialState?.spotlightTarget === 'hook_panel') ? 'z-50' : 'z-10'}`}>
+            <div className={topHudClass}>
               <div className="flex items-center gap-2 pointer-events-auto">
                 {currentLevel !== 1 && (
                   <div className={`border-2 border-white rounded-xl px-2 py-1.5 shadow-md flex items-center gap-1.5 shrink-0 ${anchorEffectTimer > 0 ? 'bg-green-500 animate-pulse' : 'bg-[#99E5FF]'}`}>
@@ -1756,23 +1791,23 @@ export default function Game() {
                 )}
                 <button
                   onClick={togglePause}
-                  className="bg-white/90 backdrop-blur-sm border-2 border-white rounded-xl p-2 shadow-md hover:scale-105 transition-transform active:scale-95 shrink-0"
+                  className={hudPauseButtonClass}
                 >
-                  <Pause className="w-5 h-5 text-slate-600 fill-slate-600" />
+                  <Pause className={`w-5 h-5 ${isAndroidPlatform ? 'text-slate-100 fill-slate-100' : 'text-slate-600 fill-slate-600'}`} />
                 </button>
               </div>
 
               {currentLevel !== 1 && (
                 <div className="flex flex-col gap-2 items-end">
                   {/* Storage Bar */}
-                  <div className={`bg-white/90 backdrop-blur-sm border-2 border-white rounded-xl p-2 shadow-md w-32 flex flex-col gap-1 transition-all ${tutorialState?.spotlightTarget === 'storage_panel' ? 'z-[60] relative animate-pulse ring-4 ring-yellow-400' : ''}`}>
-                    <div className="flex justify-between items-center text-xs font-bold text-slate-700">
+                  <div className={`${hudStatPanelClass} w-32 flex flex-col gap-1 ${isAndroidPlatform ? '' : 'transition-all'} ${tutorialState?.spotlightTarget === 'storage_panel' ? 'z-[60] relative animate-pulse ring-4 ring-yellow-400' : ''}`}>
+                    <div className={`flex justify-between items-center text-xs font-bold ${isAndroidPlatform ? 'text-slate-100' : 'text-slate-700'}`}>
                       <span className="flex items-center gap-1"><Anchor className="w-3 h-3" /> {t('game.hud.storage', 'Storage')}</span>
-                      <span className={storageRatio >= 0.96 ? 'text-red-500 animate-pulse' : storageRatio >= 0.81 ? 'text-orange-500' : storageRatio >= 0.61 ? 'text-yellow-600' : 'text-slate-500'}>
+                      <span className={storageRatio >= 0.96 ? 'text-red-500 animate-pulse' : storageRatio >= 0.81 ? 'text-orange-400' : storageRatio >= 0.61 ? 'text-yellow-400' : (isAndroidPlatform ? 'text-slate-300' : 'text-slate-500')}>
                         {displayWeight.toFixed(1)} / {upgrades.storageCapacity} kg
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div className={`w-full h-2 rounded-full overflow-hidden ${isAndroidPlatform ? 'bg-slate-800/90' : 'bg-slate-200'}`}>
                       <div
                         className={`h-full ${storageColor}`}
                         style={storageBarStyle}
@@ -1784,9 +1819,9 @@ export default function Game() {
                       </div>
                     )}
                   </div>
-                  <div className={`bg-white/90 backdrop-blur-sm border-2 border-white rounded-xl p-2 shadow-md w-32 flex items-center justify-between text-xs font-bold text-slate-700 ${tutorialState?.spotlightTarget === 'hook_panel' ? 'z-[60] relative animate-pulse ring-4 ring-yellow-400' : ''}`}>
+                  <div className={`${hudStatPanelClass} w-32 flex items-center justify-between text-xs font-bold ${isAndroidPlatform ? 'text-slate-100' : 'text-slate-700'} ${tutorialState?.spotlightTarget === 'hook_panel' ? 'z-[60] relative animate-pulse ring-4 ring-yellow-400' : ''}`}>
                     <span>{t('game.hud.hook', 'Hook')}</span>
-                    <span className={hookAttempts === 0 ? 'text-red-500 animate-pulse' : 'text-slate-600'}>
+                    <span className={hookAttempts === 0 ? 'text-red-500 animate-pulse' : (isAndroidPlatform ? 'text-slate-300' : 'text-slate-600')}>
                       {hookAttempts} / {maxHookAttempts}
                     </span>
                   </div>
@@ -1973,7 +2008,7 @@ export default function Game() {
                       top,
                       width: size,
                       height: size,
-                      filter: 'drop-shadow(0 0 16px rgba(255,255,255,0.9))'
+                      filter: isAndroidPlatform ? 'none' : 'drop-shadow(0 0 16px rgba(255,255,255,0.9))'
                     }}
                   />
                 );
@@ -2054,15 +2089,25 @@ export default function Game() {
                   <button
                     key={booster.id}
                     onClick={() => handleBoosterClick(booster)}
-                    className={`relative w-16 h-16 rounded-full flex items-center justify-center transition-all ${booster.count === 0
-                      ? 'opacity-50 grayscale hover:scale-105'
-                      : selectedBooster === booster.id
-                        ? 'scale-125 drop-shadow-[0_0_15px_rgba(59,130,246,0.8)]'
-                        : 'hover:scale-110 drop-shadow-md'
-                      } ${spotlighted ? 'scale-125 drop-shadow-[0_0_20px_rgba(255,215,0,0.9)] animate-pulse' : ''}`}
+                    className={`relative w-16 h-16 rounded-full flex items-center justify-center transition-all ${isAndroidPlatform
+                      ? (booster.count === 0
+                          ? 'opacity-50 grayscale'
+                          : selectedBooster === booster.id
+                            ? 'scale-125 ring-2 ring-sky-300 shadow-[0_0_0_4px_rgba(59,130,246,0.28)]'
+                            : 'shadow-[0_8px_18px_rgba(2,12,27,0.28)]')
+                      : (booster.count === 0
+                          ? 'opacity-50 grayscale hover:scale-105'
+                          : selectedBooster === booster.id
+                            ? 'scale-125 drop-shadow-[0_0_15px_rgba(59,130,246,0.8)]'
+                            : 'hover:scale-110 drop-shadow-md')
+                    } ${spotlighted ? (isAndroidPlatform ? 'scale-125 ring-2 ring-yellow-300 shadow-[0_0_0_4px_rgba(255,215,0,0.22)] animate-pulse' : 'scale-125 drop-shadow-[0_0_20px_rgba(255,215,0,0.9)] animate-pulse') : ''}`}
                     style={{ pointerEvents: pointerEnabled ? 'auto' : 'none', zIndex: spotlighted ? 60 : undefined }}
                   >
-                    <img src={booster.imageSrc} alt={booster.label} className="w-24 h-24 max-w-none object-contain scale-125 hover:scale-[1.4] transition-transform origin-center" />
+                    <img
+                      src={booster.imageSrc}
+                      alt={booster.label}
+                      className={`w-24 h-24 max-w-none object-contain scale-125 origin-center ${isAndroidPlatform ? '' : 'hover:scale-[1.4] transition-transform'}`}
+                    />
                     <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold border border-white z-10">
                       {booster.count}
                     </span>
@@ -2078,7 +2123,7 @@ export default function Game() {
 
         {/* Shop UI (Market / Capacity Shock) */}
         {gameState === "shop" && (
-          <div className="absolute inset-0 z-20 p-3 flex flex-col gap-2 overflow-y-auto hide-scrollbar bg-gradient-to-b from-sky-50/50 to-white/95 backdrop-blur-xl animate-in fade-in duration-500">
+          <div className={marketOverlayClass}>
             <style>{`
               .btn-3d {
                 position: relative;
@@ -2105,11 +2150,11 @@ export default function Game() {
               .btn-disabled { background: #D1D5DB; border-bottom: 4px solid #9CA3AF; color: #6B7280; cursor: not-allowed; }
 
               .ocean-card {
-                background: rgba(255, 255, 255, 0.4);
-                border: 1px solid rgba(255, 255, 255, 0.6);
+                background: ${isAndroidPlatform ? 'rgba(255, 255, 255, 0.96)' : 'rgba(255, 255, 255, 0.4)'};
+                border: 1px solid ${isAndroidPlatform ? 'rgba(148, 163, 184, 0.24)' : 'rgba(255, 255, 255, 0.6)'};
                 border-radius: 20px;
                 padding: 12px;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+                box-shadow: ${isAndroidPlatform ? '0 10px 24px rgba(15, 23, 42, 0.08)' : '0 4px 10px rgba(0, 0, 0, 0.03)'};
               }
               .section-header {
                 font-size: 10px;
@@ -2124,7 +2169,7 @@ export default function Game() {
             
             <div className="text-center relative pt-1">
               <Link href="/">
-                <button className="absolute left-0 top-1 w-10 h-10 bg-white/60 backdrop-blur-sm rounded-xl text-slate-500 hover:text-blue-600 transition-all border-b-2 border-slate-200 active:translate-y-0.5 active:border-b-0 flex items-center justify-center">
+                <button className={marketHomeButtonClass}>
                   <HomeIcon className="w-5 h-5" />
                 </button>
               </Link>
@@ -2151,14 +2196,14 @@ export default function Game() {
               
               <div className="flex gap-2 overflow-x-auto py-1 hide-scrollbar mb-2">
                 {groupedInventory.length === 0 ? (
-                  <div className="w-full text-center py-4 text-[11px] font-bold text-slate-400 italic bg-white/20 rounded-xl border border-dashed border-white/60">
+                  <div className={marketEmptyStateClass}>
                     {t('common.empty_nets', "Empty nets...")}
                   </div>
                 ) : (
                   groupedInventory.map(item => (
                     <div
                       key={item.id}
-                      className="flex-shrink-0 w-24 bg-white/50 rounded-xl p-2 flex flex-col items-center shadow-sm border border-white"
+                      className={marketInventoryCardClass}
                     >
                       <div className="relative w-12 h-12 flex items-center justify-center mb-1">
                         <img
@@ -2262,16 +2307,16 @@ export default function Game() {
                   { id: 'tnt', icon: '/assets/boosters/tnt.png', count: activeBoosters.tnt },
                   { id: 'anchor', icon: '/assets/boosters/the_anchor.png', count: activeBoosters.anchor }
                 ].map((b) => (
-                  <button
-                    key={b.id}
-                    onClick={() => {
-                      AudioManager.getInstance().playSfx('click');
-                      setPurchaseBoosterType(b.id as any);
-                      setPurchaseModalOpen(true);
-                    }}
-                    className="relative w-16 h-16 rounded-full flex items-center justify-center group hover:scale-110 active:scale-95 transition-all"
-                  >
-                    <img src={b.icon} alt={b.id} className="w-20 h-20 object-contain drop-shadow-xl scale-110" />
+	                  <button
+	                    key={b.id}
+	                    onClick={() => {
+	                      AudioManager.getInstance().playSfx('click');
+	                      setPurchaseBoosterType(b.id as any);
+	                      setPurchaseModalOpen(true);
+	                    }}
+	                    className={`relative w-16 h-16 rounded-full flex items-center justify-center group active:scale-95 transition-all ${isAndroidPlatform ? 'shadow-[0_8px_18px_rgba(15,23,42,0.14)]' : 'hover:scale-110'}`}
+	                  >
+	                    <img src={b.icon} alt={b.id} className={`w-20 h-20 object-contain scale-110 ${isAndroidPlatform ? '' : 'drop-shadow-xl'}`} />
                     <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[11px] font-black w-6 h-6 flex items-center justify-center rounded-full border-2 border-white shadow-md z-10">
                       {b.count}
                     </span>
@@ -2509,8 +2554,8 @@ export default function Game() {
 
         {/* Pause Menu Overlay */}
         {isPaused && !curseCard && !discoveryFish && !itemRewardAnimation.currentItem && (
-          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center animate-in fade-in duration-300 px-5">
-            <div className="bg-white rounded-[32px] w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 border-4 border-white items-center">
+          <div className={pauseOverlayClass}>
+            <div className={pauseCardClass}>
               <div className="text-center w-full">
                 <div className="text-slate-500 text-xs uppercase font-black tracking-widest leading-none mb-1">
                   {currentLevel === 1 ? t('ui.tutorial', "Tutorial") : `${t('common.level', 'Level')} ${currentLevel - 1}`}
