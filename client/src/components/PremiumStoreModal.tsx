@@ -636,7 +636,7 @@ export function PremiumStoreModal({
         ],
         contents: [
           { imageSrc: "/assets/environment/gold_doubloon.png", count: "x400" },
-          { imageSrc: "/assets/pass_card.png", count: "x2" },
+          { imageSrc: "/assets/pass_card.webp", count: "x2" },
           { imageSrc: "/assets/boosters/harpoon.png", count: "x1" },
           { imageSrc: "/assets/boosters/net.png", count: "x1" },
           { imageSrc: "/assets/boosters/tnt.png", count: "x1" },
@@ -658,7 +658,7 @@ export function PremiumStoreModal({
         ],
         contents: [
           { imageSrc: "/assets/environment/gold_doubloon.png", count: "x1600" },
-          { imageSrc: "/assets/pass_card.png", count: "x3" },
+          { imageSrc: "/assets/pass_card.webp", count: "x3" },
           { imageSrc: "/assets/boosters/harpoon.png", count: "x2" },
           { imageSrc: "/assets/boosters/net.png", count: "x2" },
           { imageSrc: "/assets/boosters/tnt.png", count: "x2" },
@@ -678,7 +678,7 @@ export function PremiumStoreModal({
         ],
         contents: [
           { imageSrc: "/assets/environment/gold_doubloon.png", count: "x3500" },
-          { imageSrc: "/assets/pass_card.png", count: "x6" },
+          { imageSrc: "/assets/pass_card.webp", count: "x6" },
           { imageSrc: "/assets/boosters/harpoon.png", count: "x4" },
           { imageSrc: "/assets/boosters/net.png", count: "x4" },
           { imageSrc: "/assets/boosters/tnt.png", count: "x4" },
@@ -701,7 +701,7 @@ export function PremiumStoreModal({
         ],
         contents: [
           { imageSrc: "/assets/environment/gold_doubloon.png", count: "x8500" },
-          { imageSrc: "/assets/pass_card.png", count: "x12" },
+          { imageSrc: "/assets/pass_card.webp", count: "x12" },
           { imageSrc: "/assets/boosters/harpoon.png", count: "x8" },
           { imageSrc: "/assets/boosters/net.png", count: "x8" },
           { imageSrc: "/assets/boosters/tnt.png", count: "x8" },
@@ -810,7 +810,7 @@ export function PremiumStoreModal({
                   value={balances.doubloons.toLocaleString()}
                 />
                 <CompactWalletStat
-                  imageSrc="/assets/pass_card.png"
+                  imageSrc="/assets/pass_card.webp"
                   value={balances.passCards.toLocaleString()}
                 />
               </div>
@@ -983,7 +983,7 @@ export function PremiumStoreModal({
                     subtitle={t("ui.premium_store.pass_pack_sailor_subtitle", "One emergency continue.")}
                     amountLabel="x1"
                     priceLabel={getRevenueCatPriceLabel(priceCatalog, "sailors_pass", "$1.99")}
-                    imageSrc="/assets/pass_card.png"
+                    imageSrc="/assets/pass_card.webp"
                     accent="blue"
                     onClick={() => void runPurchase(() => onPassCardPurchase(1, getRevenueCatPriceLabel(priceCatalog, "sailors_pass", "$1.99")))}
                   />
@@ -992,7 +992,7 @@ export function PremiumStoreModal({
                     subtitle={t("ui.premium_store.pass_pack_voyager_subtitle", "Useful reserve for longer runs.")}
                     amountLabel="x5"
                     priceLabel={getRevenueCatPriceLabel(priceCatalog, "voyagers_bundle", "$6.99")}
-                    imageSrc="/assets/pass_card.png"
+                    imageSrc="/assets/pass_card.webp"
                     accent="blue"
                     badge={t("common.most_popular", "MOST POPULAR")}
                     onClick={() => void runPurchase(() => onPassCardPurchase(5, getRevenueCatPriceLabel(priceCatalog, "voyagers_bundle", "$6.99")))}
@@ -1002,7 +1002,7 @@ export function PremiumStoreModal({
                     subtitle={t("ui.premium_store.pass_pack_captain_subtitle", "Heavy stock for deep voyages.")}
                     amountLabel="x12"
                     priceLabel={getRevenueCatPriceLabel(priceCatalog, "captains_vault", "$12.99")}
-                    imageSrc="/assets/pass_card.png"
+                    imageSrc="/assets/pass_card.webp"
                     badge={t("common.best_value", "BEST VALUE")}
                     onClick={() => void runPurchase(() => onPassCardPurchase(12, getRevenueCatPriceLabel(priceCatalog, "captains_vault", "$12.99")))}
                   />

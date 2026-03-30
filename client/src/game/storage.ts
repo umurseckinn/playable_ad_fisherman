@@ -34,6 +34,54 @@ const K = {
   vehicleRod: (id: string, n: 1 | 2 | 3 | 4 | 5) => `fj_vehicle_${id}_rod_${n}`,
 };
 
+// ── Security & Integrity Check ───────────────────────────────────────────────
+const STORAGE_SALT = 'fj_integrity_salt_v1'; // Static salt for HMAC-like verification
+
+function getChecksum(key: string, value: string): string {
+  let hash = 0;
+  const str = key + value + STORAGE_SALT;
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash |= 0;
+  }
+  return hash.toString(36);
+}
+
+const SECURE_KEYS = new Set([
+  K.permanentCoins,
+  K.passCards,
+  K.adFree,
+  K.temporaryPremiumExpiry,
+  K.revenueCatPremiumExpiry,
+  K.maxLevelReached,
+  K.personalBest,
+  K.userUnlockedLevel,
+]);
+
+function getNum(key: string, fallback = 0): number {
+  const v = localStorage.getItem(key);
+  if (v === null) return fallback;
+
+  if (SECURE_KEYS.has(key)) {
+    const checksum = localStorage.getItem(`${key}_cs`);
+    if (checksum !== getChecksum(key, v)) {
+      console.warn(`[Security] Data integrity breach detected for ${key}. Reverting to fallback.`);
+      return fallback;
+    }
+  }
+
+  return Number(v);
+}
+
+function setNum(key: string, value: number) {
+  const v = String(value);
+  localStorage.setItem(key, v);
+  if (SECURE_KEYS.has(key)) {
+    localStorage.setItem(`${key}_cs`, getChecksum(key, v));
+  }
+}
+
 const TUTORIAL_CAUGHT_KEY = 'fj_tutorial_caught';
 const STREAK_KEY = 'fj_dailyStreak';
 const LEGACY_PROFILE_KEYS = [
@@ -74,18 +122,27 @@ function sanitizeStreakData(data: unknown): StreakData {
   };
 }
 
-function getNum(key: string, fallback = 0): number {
-  const v = localStorage.getItem(key);
-  return v !== null ? Number(v) : fallback;
-}
-function setNum(key: string, value: number) {
-  localStorage.setItem(key, String(value));
-}
 function getBool(key: string): boolean {
-  return localStorage.getItem(key) === 'true';
+  const v = localStorage.getItem(key);
+  if (v === null) return false;
+
+  if (SECURE_KEYS.has(key)) {
+    const checksum = localStorage.getItem(`${key}_cs`);
+    if (checksum !== getChecksum(key, v)) {
+      console.warn(`[Security] Data integrity breach detected for ${key}. Reverting to false.`);
+      return false;
+    }
+  }
+
+  return v === 'true';
 }
+
 function setBool(key: string, value: boolean) {
-  localStorage.setItem(key, value ? 'true' : 'false');
+  const v = value ? 'true' : 'false';
+  localStorage.setItem(key, v);
+  if (SECURE_KEYS.has(key)) {
+    localStorage.setItem(`${key}_cs`, getChecksum(key, v));
+  }
 }
 
 let didMigrateLegacyPremiumExpiry = false;

@@ -1327,7 +1327,10 @@ export class GameEngine {
     this.lastFrameTime = timestamp;
 
     if (this.state.isPaused) {
-      this.requestNextFrame();
+      // Throttling Layer for Pause (5 FPS) to save battery/reduce thermal pressure
+      setTimeout(() => {
+        this.requestNextFrame();
+      }, 200);
       return;
     }
 

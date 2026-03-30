@@ -405,7 +405,7 @@ export default function Garage({ onStartFishing }: GarageProps) {
               onClick={() => setShowPassCardPurchase(true)}
               className="flex items-center gap-2 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900/40 border border-blue-500/40 rounded-2xl px-4 py-2 shadow-lg hover:scale-105 active:scale-95 transition-all"
             >
-              <img src="/assets/pass_card.png" alt="Pass Card" className="w-5 h-6 object-contain drop-shadow-md" />
+              <img src="/assets/pass_card.webp" alt="Pass Card" className="w-5 h-6 object-contain drop-shadow-md" />
               <span className="text-white font-bold text-base">{passCards}</span>
               <div className="bg-blue-500 rounded-full p-0.5 text-white">
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>

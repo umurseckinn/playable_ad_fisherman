@@ -780,7 +780,7 @@ export default function Home() {
         {/* Logo / Icon Area */}
         <div className="flex items-center justify-center -mt-2 -mb-4 transform -rotate-6 hover:rotate-0 transition-transform duration-500 z-0">
           <img
-            src="/assets/home-logo-emblem.png"
+            src="/assets/home-logo-emblem.webp"
             alt="Logo"
             className="w-[288px] h-auto md:w-[384px] object-contain drop-shadow-md scale-105"
           />

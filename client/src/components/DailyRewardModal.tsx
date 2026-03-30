@@ -62,7 +62,7 @@ function getRewardVisual(
 
   if (reward.type === "pass_card") {
     return {
-      imageSrc: "/assets/pass_card.png",
+      imageSrc: "/assets/pass_card.webp",
       label: t("ui.daily_rewards.pass_card_label", "{amount}x Pass Card", { amount: reward.amount }),
       badgeText: `${reward.amount}x`,
     };

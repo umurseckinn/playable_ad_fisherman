@@ -4,7 +4,7 @@ import { ASSETS } from "../game/SpriteManager";
 import { VEHICLES } from "../game/vehicles";
 
 const HOME_ASSET_URLS = [
-  "/assets/home-logo-emblem.png",
+  "/assets/home-logo-emblem.webp",
   "/assets/fish/bubble_fish.png",
   "/assets/fish/sakura_fish.png",
   "/assets/fish/zap_fish.png",
@@ -90,7 +90,7 @@ export function startLaunchPreload() {
   launchPreloadStarted = true;
 
   const activeBoatUrl = getActiveGarageBoatUrl();
-  const criticalUrls = ["/assets/home-logo-emblem.png", activeBoatUrl];
+  const criticalUrls = ["/assets/home-logo-emblem.webp", activeBoatUrl];
   const backgroundUrls = [
     ...HOME_ASSET_URLS,
     ...GARAGE_BOAT_URLS,

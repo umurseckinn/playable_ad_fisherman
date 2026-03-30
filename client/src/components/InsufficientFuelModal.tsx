@@ -62,7 +62,7 @@ export function InsufficientFuelModal({
                             onClick={onUsePassCard}
                             className="w-full py-7 text-lg font-bold bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-2xl flex items-center justify-center gap-3 shadow-lg border-b-4 border-blue-800 animate-pulse"
                         >
-                            <img src="/assets/pass_card.png" alt="Pass" className="w-6 h-8 object-contain" />
+                            <img src="/assets/pass_card.webp" alt="Pass" className="w-6 h-8 object-contain" />
                             <AutoShrinkText maxFontSize={18}>{`${t('ui.use_pass_card', 'Use Pass Card')} (${passCards})`}</AutoShrinkText>
                         </Button>
                     ) : (
@@ -70,7 +70,7 @@ export function InsufficientFuelModal({
                             onClick={onGetPassCard}
                             className="w-full py-7 text-lg font-bold bg-amber-400 hover:bg-amber-500 text-slate-900 rounded-2xl flex items-center justify-center gap-3 shadow-lg shadow-amber-200 border-b-4 border-amber-600"
                         >
-                            <img src="/assets/pass_card.png" alt="Pass" className="w-6 h-8 object-contain" />
+                            <img src="/assets/pass_card.webp" alt="Pass" className="w-6 h-8 object-contain" />
                             <AutoShrinkText maxFontSize={18}>{t('ui.get_pass_cards', 'Get More Pass Cards')}</AutoShrinkText>
                         </Button>
                     )}

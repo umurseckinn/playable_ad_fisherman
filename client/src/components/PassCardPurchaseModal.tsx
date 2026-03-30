@@ -133,11 +133,11 @@ export const PassCardPurchaseModal: React.FC<PassCardPurchaseModalProps> = ({
             {/* Header */}
             <div style={{ textAlign: 'center', marginBottom: '20px', paddingTop: '4px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginBottom: '8px' }}>
-                <img src="/assets/pass_card.png" alt={t("ui.premium_store.pass_cards_unit", "Pass Cards")} style={{ width: '40px', height: '52px', objectFit: 'contain', filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.8))' }} />
+                <img src="/assets/pass_card.webp" alt={t("ui.premium_store.pass_cards_unit", "Pass Cards")} style={{ width: '40px', height: '52px', objectFit: 'contain', filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.8))' }} />
                 <h2 style={{ fontSize: '22px', fontWeight: '800', color: '#FFD700', letterSpacing: '-0.5px', textShadow: '0 0 20px rgba(255,215,0,0.5)', margin: 0 }}>
                   {t("ui.premium_store.pass_shop_title", "Out of Passes!")}
                 </h2>
-                <img src="/assets/pass_card.png" alt={t("ui.premium_store.pass_cards_unit", "Pass Cards")} style={{ width: '40px', height: '52px', objectFit: 'contain', filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.8))' }} />
+                <img src="/assets/pass_card.webp" alt={t("ui.premium_store.pass_cards_unit", "Pass Cards")} style={{ width: '40px', height: '52px', objectFit: 'contain', filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.8))' }} />
               </div>
               <p style={{ color: 'rgba(180,210,255,0.75)', fontSize: '13px', margin: 0 }}>
                 {t("ui.premium_store.pass_shop_subtitle", "Get a Pass Card to keep your catch and continue fishing!")}
@@ -234,7 +234,7 @@ export const PassCardPurchaseModal: React.FC<PassCardPurchaseModalProps> = ({
                           flexShrink: 0,
                         }}>
                           <img
-                            src="/assets/pass_card.png"
+                            src="/assets/pass_card.webp"
                             alt="Pass Card"
                             style={{
                               width: isHighlighted ? '32px' : '28px',
@@ -255,7 +255,7 @@ export const PassCardPurchaseModal: React.FC<PassCardPurchaseModalProps> = ({
                             {packageName}
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            <img src="/assets/pass_card.png" alt="" style={{ width: '14px', height: '18px', objectFit: 'contain' }} />
+                            <img src="/assets/pass_card.webp" alt="" style={{ width: '14px', height: '18px', objectFit: 'contain' }} />
                             <span style={{
                               color: isPopular ? '#22d3ee' : isBest ? '#FFD700' : 'rgba(200,230,255,0.9)',
                               fontWeight: '800',

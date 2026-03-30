@@ -17,12 +17,12 @@ import com.google.android.ump.UserMessagingPlatform;
 
 @CapacitorPlugin(name = "AndroidAdPrivacy")
 public class AndroidAdPrivacyPlugin extends Plugin {
-    private ConsentInformation consentInformation;
+    private ConsentInformation mConsentInformation;
 
     @Override
     public void load() {
         super.load();
-        consentInformation = UserMessagingPlatform.getConsentInformation(getContext());
+        mConsentInformation = UserMessagingPlatform.getConsentInformation(getContext());
     }
 
     @PluginMethod
@@ -36,7 +36,7 @@ public class AndroidAdPrivacyPlugin extends Plugin {
         ensureConsentInformation();
         final ConsentRequestParameters consentRequestParameters = buildConsentRequestParameters(call);
 
-        consentInformation.requestConsentInfoUpdate(
+        mConsentInformation.requestConsentInfoUpdate(
             activity,
             consentRequestParameters,
             () -> call.resolve(buildConsentInfo()),
@@ -98,8 +98,8 @@ public class AndroidAdPrivacyPlugin extends Plugin {
     }
 
     private void ensureConsentInformation() {
-        if (consentInformation == null) {
-            consentInformation = UserMessagingPlatform.getConsentInformation(getContext());
+        if (mConsentInformation == null) {
+            mConsentInformation = UserMessagingPlatform.getConsentInformation(getContext());
         }
     }
 
@@ -142,28 +142,28 @@ public class AndroidAdPrivacyPlugin extends Plugin {
         ensureConsentInformation();
 
         final JSObject consentInfo = new JSObject();
-        consentInfo.put("status", getConsentStatusString(consentInformation.getConsentStatus()));
-        consentInfo.put("isConsentFormAvailable", consentInformation.isConsentFormAvailable());
+        consentInfo.put("status", getConsentStatusString(mConsentInformation.getConsentStatus()));
+        consentInfo.put("isConsentFormAvailable", mConsentInformation.isConsentFormAvailable());
         consentInfo.put("isPrivacyOptionsRequired", isPrivacyOptionsRequired());
-        consentInfo.put("canRequestAds", consentInformation.canRequestAds());
+        consentInfo.put("canRequestAds", mConsentInformation.canRequestAds());
         return consentInfo;
     }
 
     private boolean isPrivacyOptionsRequired() {
-        return consentInformation.getPrivacyOptionsRequirementStatus()
+        return mConsentInformation.getPrivacyOptionsRequirementStatus()
             == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
     }
 
     @NonNull
     private String getConsentStatusString(int consentConstant) {
         switch (consentConstant) {
-            case ConsentInformation.ConsentStatus.REQUIRED:
+            case com.google.android.ump.ConsentInformation.ConsentStatus.REQUIRED:
                 return "REQUIRED";
-            case ConsentInformation.ConsentStatus.NOT_REQUIRED:
+            case com.google.android.ump.ConsentInformation.ConsentStatus.NOT_REQUIRED:
                 return "NOT_REQUIRED";
-            case ConsentInformation.ConsentStatus.OBTAINED:
+            case com.google.android.ump.ConsentInformation.ConsentStatus.OBTAINED:
                 return "OBTAINED";
-            case ConsentInformation.ConsentStatus.UNKNOWN:
+            case com.google.android.ump.ConsentInformation.ConsentStatus.UNKNOWN:
             default:
                 return "UNKNOWN";
         }

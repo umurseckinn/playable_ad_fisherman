@@ -2246,7 +2246,7 @@ export default function Game() {
                   className="w-full h-11 mt-2 btn-3d btn-indigo text-[11px]"
                   style={{ zIndex: marketTutorialStep === 'pass' ? 9999 : undefined }}
                 >
-                  <img src="/assets/pass_card.png" alt="" className="w-4 h-5 object-contain" />
+                  <img src="/assets/pass_card.webp" alt="" className="w-4 h-5 object-contain" />
                   {passCards > 0 ? `${t('common.use_pass', 'Use Pass')} (${passCards})` : t('common.get_pass_card', "Get Pass Card")}
                 </button>
               )}
@@ -2524,7 +2524,7 @@ export default function Game() {
                     <span className="text-xl font-bold text-yellow-700">{score}</span>
                   </div>
                   <div className="flex items-center justify-center gap-1.5 bg-blue-50 px-4 py-2 rounded-2xl border border-blue-100 cursor-pointer hover:bg-blue-100 transition-colors" onClick={() => setShowPassCardPurchase(true)}>
-                    <img src="/assets/pass_card.png" alt="Pass" className="w-5 h-6 object-contain" />
+                    <img src="/assets/pass_card.webp" alt="Pass" className="w-5 h-6 object-contain" />
                     <span className="text-xl font-bold text-blue-700">{passCards}</span>
                     <div className="ml-1 bg-blue-600 text-white rounded-full p-0.5">
                       <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -2808,7 +2808,7 @@ export default function Game() {
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-blue-50 rounded-full blur-2xl pointer-events-none" />
               
               <div className="w-32 h-44 relative animate-bounce-slow">
-                <img src="/assets/pass_card.png" alt="Pass Card" className="w-full h-full object-contain drop-shadow-2xl" />
+                <img src="/assets/pass_card.webp" alt="Pass Card" className="w-full h-full object-contain drop-shadow-2xl" />
                 <div className="absolute inset-0 bg-gradient-to-t from-transparent via-white/20 to-transparent skew-x-[-20deg] animate-shimmer" />
               </div>
 
