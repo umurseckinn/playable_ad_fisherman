@@ -337,8 +337,12 @@ export class GameEngine {
   private state: GameState;
   private lastFrameTime: number = 0;
   private frameRequestId: number | null = null;
+  private readonly isAndroidPlatform: boolean;
+  private readonly solidCanvasColor = '#04111D';
+  private readonly frameBudgetMs = 32;
   private isSuspendedForAppPause: boolean = false;
   private shouldRestartLoopAfterResume: boolean = false;
+  private skipNonEssentialEffectsThisFrame: boolean = false;
   private timers: Record<string, number> = {};
   private onGameOver: (score: number, level: number, reason?: string, scenario?: "rod_broken" | "storage_full") => void;
   private onScoreUpdate: (score: number) => void;
@@ -403,6 +407,9 @@ export class GameEngine {
   private tutorialFrozen: boolean = false;
   private tutorialAnchorUsed: boolean = false;
   private tutorialArrivalTimeout: number | null = null;
+  private arrivalBackgroundSnapshotCanvas: HTMLCanvasElement | null = null;
+  private arrivalBackgroundSnapshotCtx: CanvasRenderingContext2D | null = null;
+  private arrivalBackgroundSnapshotCaptured: boolean = false;
   private perfStats = {
     enabled: false,
     fps: 0,
@@ -443,12 +450,16 @@ export class GameEngine {
       onFishCaught: (fish: Entity, meta: CatchMeta) => void;
       onBoosterUsed: (type: 'harpoon' | 'net' | 'tnt' | 'anchor') => void;
       onHookBreak?: (level: number) => void;
-    }
+    },
+    options: {
+      isAndroidPlatform?: boolean;
+    } = {},
   ) {
     this.ctx = ctx;
     this.bgCtx = bgCtx;
     this.whirlpoolEl = whirlpoolEl;
     this.state = initialState;
+    this.isAndroidPlatform = options.isAndroidPlatform === true;
     this.levelBaseCurse = initialState.activeCurse;
     this.onGameOver = callbacks.onGameOver;
     this.onScoreUpdate = callbacks.onScoreUpdate;
@@ -487,6 +498,13 @@ export class GameEngine {
     if (typeof window !== 'undefined') {
       this.perfEnabled = new URLSearchParams(window.location.search).has('perf');
       this.perfStats.enabled = this.perfEnabled;
+    }
+    if (typeof document !== 'undefined') {
+      const snapshotCanvas = document.createElement('canvas');
+      snapshotCanvas.width = CANVAS_WIDTH;
+      snapshotCanvas.height = CANVAS_HEIGHT;
+      this.arrivalBackgroundSnapshotCanvas = snapshotCanvas;
+      this.arrivalBackgroundSnapshotCtx = snapshotCanvas.getContext('2d');
     }
     this.hydrateAchievementState();
   }
@@ -579,9 +597,58 @@ export class GameEngine {
     });
   }
 
+  private clearCanvasSurface(ctx: CanvasRenderingContext2D) {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.fillStyle = this.solidCanvasColor;
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.restore();
+  }
+
   private clearCanvasSurfaces() {
-    this.bgCtx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-    this.ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    this.clearCanvasSurface(this.bgCtx);
+    this.clearCanvasSurface(this.ctx);
+  }
+
+  private hideWhirlpoolOverlay() {
+    if (this.whirlpoolEl) {
+      this.whirlpoolEl.style.display = 'none';
+    }
+  }
+
+  private invalidateArrivalBackgroundSnapshot() {
+    this.arrivalBackgroundSnapshotCaptured = false;
+  }
+
+  private captureArrivalBackgroundSnapshot() {
+    if (
+      !this.isAndroidPlatform ||
+      this.arrivalBackgroundSnapshotCaptured ||
+      !this.arrivalBackgroundSnapshotCanvas ||
+      !this.arrivalBackgroundSnapshotCtx
+    ) {
+      return;
+    }
+
+    const snapshotCtx = this.arrivalBackgroundSnapshotCtx;
+    const snapshotCanvas = this.arrivalBackgroundSnapshotCanvas;
+
+    snapshotCtx.save();
+    snapshotCtx.setTransform(1, 0, 0, 1, 0, 0);
+    snapshotCtx.clearRect(0, 0, snapshotCanvas.width, snapshotCanvas.height);
+    snapshotCtx.restore();
+    this.backgroundManager.draw(snapshotCtx);
+    this.arrivalBackgroundSnapshotCaptured = true;
+  }
+
+  private beginArrivalSequence() {
+    if (this.isArriving) return;
+    this.isArriving = true;
+    this.arrivalProgress = 0;
+    this.reelInStarted = false;
+    this.invalidateArrivalBackgroundSnapshot();
+    this.captureArrivalBackgroundSnapshot();
   }
 
   public handleCanvasContextLost(surface: 'main' | 'background', reason: string = 'contextlost') {
@@ -595,6 +662,7 @@ export class GameEngine {
     this.shouldRestartLoopAfterResume = this.state.isPlaying || this.frameRequestId !== null;
     this.isSuspendedForAppPause = true;
     this.cancelScheduledFrame();
+    this.hideWhirlpoolOverlay();
   }
 
   public restoreCanvasContexts(
@@ -605,6 +673,7 @@ export class GameEngine {
     this.ctx = ctx;
     this.bgCtx = bgCtx;
     this.backgroundDirty = true;
+    this.invalidateArrivalBackgroundSnapshot();
     this.lastFrameTime = performance.now();
     this.clearCanvasSurfaces();
     this.logLifecycle('canvas_context_restored', {
@@ -627,6 +696,7 @@ export class GameEngine {
       this.shouldRestartLoopAfterResume = this.state.isPlaying || this.frameRequestId !== null;
       this.isSuspendedForAppPause = true;
       this.cancelScheduledFrame();
+      this.hideWhirlpoolOverlay();
       this.logLifecycle('app_paused', {
         reason,
         level: this.state.level,
@@ -662,11 +732,14 @@ export class GameEngine {
     this.state.isPlaying = true;
     this.isSuspendedForAppPause = false;
     this.shouldRestartLoopAfterResume = true;
+    this.skipNonEssentialEffectsThisFrame = false;
+    this.invalidateArrivalBackgroundSnapshot();
     this.logLifecycle('game_loop_started', { level: this.state.level });
     this.isArriving = false;
     this.arrivalProgress = 0;
     this.isHookHidden = false;
     this.isReeledIn = false;
+    this.reelInStarted = false;
     this.isSinking = false;
     this.sinkProgress = 0;
     this.state.lavaBurnMs = 0;
@@ -803,7 +876,11 @@ export class GameEngine {
     this.state.isPlaying = false;
     this.isSuspendedForAppPause = false;
     this.shouldRestartLoopAfterResume = false;
+    this.skipNonEssentialEffectsThisFrame = false;
+    this.invalidateArrivalBackgroundSnapshot();
     this.logLifecycle('game_loop_stopped', { level: this.state.level });
+    this.clearCanvasSurfaces();
+    this.hideWhirlpoolOverlay();
     this.anchorVisualState = 'inactive';
     this.anchorVisualX = 0;
     this.anchorVisualY = 0;
@@ -819,6 +896,7 @@ export class GameEngine {
   public resume() {
     this.state.isPaused = false;
     this.lastFrameTime = performance.now(); // Reset frame time to avoid huge jump
+    this.skipNonEssentialEffectsThisFrame = false;
     this.logLifecycle('game_resumed', { level: this.state.level });
     if (this.state.isPlaying && this.frameRequestId === null && !this.isSuspendedForAppPause) {
       this.requestNextFrame();
@@ -832,6 +910,7 @@ export class GameEngine {
     this.isSuspendedForAppPause = false;
     this.shouldRestartLoopAfterResume = true;
     this.lastFrameTime = performance.now();
+    this.skipNonEssentialEffectsThisFrame = false;
     this.logLifecycle('game_loop_restarted', { reason: 'restartLoopIfNeeded', level: this.state.level });
     this.requestNextFrame();
   }
@@ -893,6 +972,7 @@ export class GameEngine {
     this.recalculateStorage();
     this.resetHookToIdle();
     this.resetInputState();
+    this.invalidateArrivalBackgroundSnapshot();
     this.restartLoopIfNeeded();
   }
 
@@ -1109,9 +1189,8 @@ export class GameEngine {
     this.tutorialArrivalTimeout = window.setTimeout(() => {
       this.tutorialArrivalTimeout = null;
       if (!this.state.isPlaying || this.isArriving) return;
-      this.isArriving = true;
+      this.beginArrivalSequence();
       this.state.hook.state = 'idle';
-      this.arrivalProgress = 0;
     }, delayMs);
   }
 
@@ -1325,6 +1404,8 @@ export class GameEngine {
     if (!this.lastFrameTime) this.lastFrameTime = timestamp;
     const deltaTime = Math.min(timestamp - this.lastFrameTime, 50); // Cap at 50ms to prevent huge jumps
     this.lastFrameTime = timestamp;
+    this.skipNonEssentialEffectsThisFrame =
+      this.isAndroidPlatform && deltaTime > this.frameBudgetMs;
 
     if (this.state.isPaused) {
       // Throttling Layer for Pause (5 FPS) to save battery/reduce thermal pressure
@@ -1401,7 +1482,9 @@ export class GameEngine {
         this.anchorVisualState = 'drifting';
       }
 
+    if (!this.isAndroidPlatform || !this.isArriving) {
       this.backgroundManager.update(this.state.level, deltaTime);
+    }
     this.updateTimers(deltaTime);
     this.updateAnchorVisual(deltaTime);
     if (this.netCastMs > 0) {
@@ -1436,15 +1519,13 @@ export class GameEngine {
 
           // RULE: Trigger Fast Reel-In and Boat Arrival earlier (1.5s remaining)
           if (prevTime > 1.5 && this.state.timeRemaining <= 1.5 && !this.isArriving && !this.isSinking) {
-            this.isArriving = true;
-            this.arrivalProgress = 0;
+            this.beginArrivalSequence();
           }
         }
       } else if (!this.isArriving) {
         // Safety trigger for timeout
         if (!this.isSinking) {
-          this.isArriving = true;
-          this.arrivalProgress = 0;
+          this.beginArrivalSequence();
         }
       }
     }
@@ -1524,10 +1605,12 @@ export class GameEngine {
 
     this.updateHook(deltaTime);
     this.updateFishes(deltaTime);
-    if (this.state.timeRemaining > 1) {
+    if (!this.isArriving && this.state.timeRemaining > 1) {
       this.spawnFishes(deltaTime);
     }
-    this.ensureAmbientBubbles();
+    if (!this.isArriving || !this.isAndroidPlatform) {
+      this.ensureAmbientBubbles();
+    }
   }
 
   private updateTimers(deltaTime: number) {
@@ -1681,6 +1764,7 @@ export class GameEngine {
         this.isArriving = false;
         this.arrivalProgress = 0;
         this.reelInStarted = false;
+        this.invalidateArrivalBackgroundSnapshot();
         if (this.state.level !== 1) {
           this.queueAchievementUnlock('sink_once');
         }
@@ -3943,12 +4027,23 @@ export class GameEngine {
 
   private draw(timestamp: number = 0) {
     const bx = this.bgCtx;
+    const useLiteArrivalRendering =
+      this.isAndroidPlatform && (this.isArriving || this.skipNonEssentialEffectsThisFrame);
 
     // AAA Optimization: Explicitly clear background to prevent persistence artifacts
     bx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
     // Dynamic Background System
-    this.backgroundManager.draw(bx);
+    if (useLiteArrivalRendering && this.isArriving && this.arrivalBackgroundSnapshotCanvas) {
+      this.captureArrivalBackgroundSnapshot();
+      if (this.arrivalBackgroundSnapshotCaptured) {
+        bx.drawImage(this.arrivalBackgroundSnapshotCanvas, 0, 0);
+      } else {
+        this.backgroundManager.draw(bx);
+      }
+    } else {
+      this.backgroundManager.draw(bx);
+    }
 
     // Any specific overlays (arrival) on top of the dynamic background
     if (this.isArriving && !this.isSinking) {
@@ -3963,7 +4058,7 @@ export class GameEngine {
     const deltaTime = 1000 / 30; // 30fps throttle
 
     // Update and Draw Catch Cards in top-left (visual only)
-    if (this.recentlyCaught.length > 0) {
+    if (!useLiteArrivalRendering && this.recentlyCaught.length > 0) {
       this.ctx.save();
       const startX = 20; // Top-left area
       const startY = 75; // Positioned just below the timer HUD (formatTime)
@@ -4079,7 +4174,7 @@ export class GameEngine {
     // ── Whirlpool DOM element (GPU CSS transform) ─────────────────────────────
     if (this.whirlpoolEl) {
       const wp = this.activeWhirlpool;
-      if (wp) {
+      if (wp && !useLiteArrivalRendering) {
         const spin = timestamp * 0.004;
         const scaleY = 0.55 + Math.sin(spin) * 0.35;
         // Compute canvas-relative pixel position for the DOM overlay
@@ -4264,14 +4359,20 @@ export class GameEngine {
     const slowHoldIntensity = this.getHoldSlowIntensity();
     this.ctx.save();
     if (slowHoldIntensity > 0) this.effects.applySlowMotionEffect(this.ctx, slowHoldIntensity);
-    this.effects.drawUnder(this.ctx);
+    if (!useLiteArrivalRendering) {
+      this.effects.drawUnder(this.ctx);
+    }
     const caughtEntityIds = new Set(this.state.hook.caughtEntities.map(entity => entity.id));
+    const maxVisibleFish = useLiteArrivalRendering ? 18 : Number.POSITIVE_INFINITY;
+    let visibleFishCount = 0;
     for (const fish of this.state.fishes) {
       if (this.state.hook.caughtEntity && this.state.hook.caughtEntity.id === fish.id) continue;
       if (caughtEntityIds.has(fish.id)) continue;
       if (fish.type === 'whirlpool') continue;
       if (fish.x < -120 || fish.x > CANVAS_WIDTH + 120) continue;
-      this.drawEntity(fish.x, fish.y, fish.radius, fish.color, fish.type, false, fish);
+      if (visibleFishCount >= maxVisibleFish) continue;
+      this.drawEntity(fish.x, fish.y, fish.radius, fish.color, fish.type, false, fish, undefined, useLiteArrivalRendering);
+      visibleFishCount += 1;
     }
     this.ctx.restore();
 
@@ -4286,8 +4387,10 @@ export class GameEngine {
     }
 
     // 9. Particles and Overlays
-    this.effects.draw(this.ctx);
-    if (this.state.timeRemaining <= 10) {
+    if (!useLiteArrivalRendering) {
+      this.effects.draw(this.ctx);
+    }
+    if (!useLiteArrivalRendering && this.state.timeRemaining <= 10) {
       this.effects.drawVignette(this.ctx, Math.max(0, 1 - this.state.timeRemaining / 10));
     }
     this.drawLevelStartOverlay(this.ctx);
@@ -4306,6 +4409,7 @@ export class GameEngine {
     const hue = (this.state.level - 1) * 30;
 
     if (this.isArriving) {
+      const simplifyArrival = this.isAndroidPlatform || this.skipNonEssentialEffectsThisFrame;
       const progress = Math.min(1, this.arrivalProgress);
       const islandWidth = CANVAS_WIDTH * 0.6;
       const islandX = CANVAS_WIDTH - (progress * islandWidth);
@@ -4317,55 +4421,70 @@ export class GameEngine {
       // Define Regional Styles
       let fillStyle: string | CanvasGradient = '#FFE082';
       let shadowColor = 'rgba(255, 255, 255, 0.5)';
-      let shadowBlur = 20;
+      let shadowBlur = simplifyArrival ? 0 : 20;
 
-      switch (region) {
-        case 1: // Starter Bay - Classic Sand
-          const g1 = bx.createLinearGradient(islandX, SEA_LEVEL_Y, CANVAS_WIDTH, CANVAS_HEIGHT);
-          g1.addColorStop(0, '#FFE082');
-          g1.addColorStop(1, '#FFCA28');
-          fillStyle = g1;
-          shadowColor = '#FFD54F';
-          break;
-        case 2: // Coral Islands - Purple/Red
-          const g2 = bx.createLinearGradient(islandX, SEA_LEVEL_Y, CANVAS_WIDTH, CANVAS_HEIGHT);
-          g2.addColorStop(0, 'rgba(128, 0, 128, 0.9)');
-          g2.addColorStop(1, 'rgba(255, 0, 0, 0.8)');
-          fillStyle = g2;
-          shadowColor = '#FF00FF';
-          break;
-        case 3: // Deep Blue
-          fillStyle = 'rgb(25, 101, 167)';
-          shadowColor = '#00FFFF';
-          break;
-        case 4: // Storm Pass
-          fillStyle = 'rgb(151, 163, 209)';
-          shadowColor = '#FFFFFF';
-          break;
-        case 5: // Aurora Night
-          fillStyle = 'rgb(17, 163, 209)';
-          shadowColor = '#00F0FF';
-          shadowBlur = 35; // Extra glow for Aurora
-          break;
-        case 6: // Crimson Night - Textured Gray-Blue
-          fillStyle = '#546E7A';
-          shadowColor = '#81D4FA';
-          shadowBlur = 30 + Math.sin(time * 0.003) * 10;
-          break;
-        case 7: // Neon Night - Pulsating Neon Purple
-          fillStyle = '#A020F0';
-          shadowColor = '#FF00FF';
-          shadowBlur = 30 + Math.sin(time * 0.005) * 20; // Pulsating
-          break;
-        case 8: // Golden Night - Shimmering Golden
-          const g8 = bx.createLinearGradient(islandX - 50 + (time % 1000) / 1000 * 100, SEA_LEVEL_Y, islandX + 150 + (time % 1000) / 1000 * 100, CANVAS_HEIGHT);
-          g8.addColorStop(0, '#FFD700');
-          g8.addColorStop(0.5, '#FFFACD'); // Shimmer highlight
-          g8.addColorStop(1, '#FF8C00');
-          fillStyle = g8;
-          shadowColor = '#FFD700';
-          shadowBlur = 40;
-          break;
+      if (simplifyArrival) {
+        const simplifiedIslandColors: Record<number, string> = {
+          1: '#FFD54F',
+          2: '#D946EF',
+          3: '#1965A7',
+          4: '#97A3D1',
+          5: '#11A3D1',
+          6: '#546E7A',
+          7: '#A020F0',
+          8: '#F59E0B',
+        };
+        fillStyle = simplifiedIslandColors[region] ?? '#FFE082';
+        shadowColor = 'transparent';
+      } else {
+        switch (region) {
+          case 1: // Starter Bay - Classic Sand
+            const g1 = bx.createLinearGradient(islandX, SEA_LEVEL_Y, CANVAS_WIDTH, CANVAS_HEIGHT);
+            g1.addColorStop(0, '#FFE082');
+            g1.addColorStop(1, '#FFCA28');
+            fillStyle = g1;
+            shadowColor = '#FFD54F';
+            break;
+          case 2: // Coral Islands - Purple/Red
+            const g2 = bx.createLinearGradient(islandX, SEA_LEVEL_Y, CANVAS_WIDTH, CANVAS_HEIGHT);
+            g2.addColorStop(0, 'rgba(128, 0, 128, 0.9)');
+            g2.addColorStop(1, 'rgba(255, 0, 0, 0.8)');
+            fillStyle = g2;
+            shadowColor = '#FF00FF';
+            break;
+          case 3: // Deep Blue
+            fillStyle = 'rgb(25, 101, 167)';
+            shadowColor = '#00FFFF';
+            break;
+          case 4: // Storm Pass
+            fillStyle = 'rgb(151, 163, 209)';
+            shadowColor = '#FFFFFF';
+            break;
+          case 5: // Aurora Night
+            fillStyle = 'rgb(17, 163, 209)';
+            shadowColor = '#00F0FF';
+            shadowBlur = 35; // Extra glow for Aurora
+            break;
+          case 6: // Crimson Night - Textured Gray-Blue
+            fillStyle = '#546E7A';
+            shadowColor = '#81D4FA';
+            shadowBlur = 30 + Math.sin(time * 0.003) * 10;
+            break;
+          case 7: // Neon Night - Pulsating Neon Purple
+            fillStyle = '#A020F0';
+            shadowColor = '#FF00FF';
+            shadowBlur = 30 + Math.sin(time * 0.005) * 20; // Pulsating
+            break;
+          case 8: // Golden Night - Shimmering Golden
+            const g8 = bx.createLinearGradient(islandX - 50 + (time % 1000) / 1000 * 100, SEA_LEVEL_Y, islandX + 150 + (time % 1000) / 1000 * 100, CANVAS_HEIGHT);
+            g8.addColorStop(0, '#FFD700');
+            g8.addColorStop(0.5, '#FFFACD'); // Shimmer highlight
+            g8.addColorStop(1, '#FF8C00');
+            fillStyle = g8;
+            shadowColor = '#FFD700';
+            shadowBlur = 40;
+            break;
+        }
       }
 
       bx.shadowBlur = shadowBlur;
@@ -4687,7 +4806,17 @@ export class GameEngine {
     this.ctx.fill();
   }
 
-  private drawEntity(x: number, y: number, radius: number, color: string, type: FishClass, isCaught: boolean = false, fish?: Entity, customRotation?: number) {
+  private drawEntity(
+    x: number,
+    y: number,
+    radius: number,
+    color: string,
+    type: FishClass,
+    isCaught: boolean = false,
+    fish?: Entity,
+    customRotation?: number,
+    skipSecondaryEffects: boolean = false,
+  ) {
     const isInvisibleCurse =
       this.state.activeCurse === 'invisible_fish' ||
       this.state.activeCurse === 'final_1';
@@ -4707,7 +4836,7 @@ export class GameEngine {
     ) {
       return; // Remove obstacle visuals entirely while dark matter is active.
     }
-    if (fish && (fish.type === 'zap' || fish.type === 'tide' || fish.type === 'king')) {
+    if (!skipSecondaryEffects && fish && (fish.type === 'zap' || fish.type === 'tide' || fish.type === 'king')) {
       this.effects.drawTrail(this.ctx, fish.id, radius);
     }
     if (type === 'galaxy' && !isCaught && fish && this.isGalaxyHidden(fish)) {

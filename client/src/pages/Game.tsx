@@ -384,6 +384,27 @@ export default function Game() {
     configureCanvasForRenderMetrics(bgCtx, renderMetrics);
   }, [renderMetrics, gameState]);
 
+  const clearAndroidCanvasSurfaces = useCallback(() => {
+    if (!isAndroidPlatform) return;
+
+    const fillSurface = (context: CanvasRenderingContext2D | null) => {
+      if (!context) return;
+      context.save();
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+      context.fillStyle = "#04111D";
+      context.fillRect(0, 0, context.canvas.width, context.canvas.height);
+      context.restore();
+    };
+
+    fillSurface(bgCanvasRef.current?.getContext("2d") ?? null);
+    fillSurface(canvasRef.current?.getContext("2d") ?? null);
+
+    if (whirlpoolImgRef.current) {
+      whirlpoolImgRef.current.style.display = "none";
+    }
+  }, [isAndroidPlatform]);
+
   useEffect(() => {
     if (!isPaused) return;
     const volumes = AudioManager.getInstance().getVolumes();
@@ -825,6 +846,10 @@ export default function Game() {
           }
         }
 
+        if (isAndroidPlatform) {
+          engine.stop();
+          clearAndroidCanvasSurfaces();
+        }
         setGameState("shop");
         confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
       },
@@ -935,6 +960,8 @@ export default function Game() {
           runHadHookBreakBeforeLevel10Ref.current = true;
         }
       }
+    }, {
+      isAndroidPlatform,
     });
 
     engine.start();
@@ -1002,7 +1029,21 @@ export default function Game() {
       engine.stop();
       clearInterval(uiSync);
     };
-  }, [gameState, currentLevel]);
+  }, [clearAndroidCanvasSurfaces, currentLevel, gameState, initialLevel, isAndroidPlatform]);
+
+  useLayoutEffect(() => {
+    if (!isAndroidPlatform) return;
+
+    if (gameState === "shop") {
+      engineRef.current?.stop();
+      clearAndroidCanvasSurfaces();
+      return;
+    }
+
+    if (gameState !== "playing" && whirlpoolImgRef.current) {
+      whirlpoolImgRef.current.style.display = "none";
+    }
+  }, [clearAndroidCanvasSurfaces, gameState, isAndroidPlatform]);
 
   const restoreCanvasAfterNativeResume = useCallback((reason: string) => {
     const ctx = canvasRef.current?.getContext("2d");
@@ -1643,6 +1684,7 @@ export default function Game() {
   const pauseCardClass = isAndroidPlatform
     ? "bg-slate-50 rounded-[32px] w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 border border-slate-200 items-center"
     : "bg-white rounded-[32px] w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 border-4 border-white items-center";
+  const hideCanvasUnderAndroidShop = isAndroidPlatform && gameState === "shop";
 
   const togglePause = () => {
     AudioManager.getInstance().playSfx('click');
@@ -1672,7 +1714,14 @@ export default function Game() {
           width={renderMetrics.canvasWidth}
           height={renderMetrics.canvasHeight}
           className="absolute inset-0 w-full h-full block"
-          style={{ zIndex: 0, transform: 'translateZ(0)', WebkitTransform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
+          style={{
+            zIndex: 0,
+            display: hideCanvasUnderAndroidShop ? 'none' : 'block',
+            transform: 'translateZ(0)',
+            WebkitTransform: 'translateZ(0)',
+            backfaceVisibility: 'hidden',
+            willChange: 'transform',
+          }}
         />
         <canvas
           ref={canvasRef}
@@ -1737,10 +1786,12 @@ export default function Game() {
           className="absolute inset-0 w-full h-full block touch-none"
           style={{
             zIndex: 2,
+            display: hideCanvasUnderAndroidShop ? 'none' : 'block',
             pointerEvents: gameState === "playing" && allowPointerDown ? 'auto' : 'none',
             transform: 'translateZ(0)',
             WebkitTransform: 'translateZ(0)',
-            backfaceVisibility: 'hidden'
+            backfaceVisibility: 'hidden',
+            willChange: 'transform',
           }}
         />
         <img
@@ -1755,6 +1806,7 @@ export default function Game() {
             transformOrigin: 'center center',
             pointerEvents: 'none',
             zIndex: 2,
+            willChange: 'transform',
           }}
         />
         {/* Playable Area */}
