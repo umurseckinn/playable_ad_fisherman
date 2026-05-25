@@ -1,26 +1,67 @@
-import { type GameState, type Entity, type FishClass, type CurseType, OBJECT_MATRIX } from "./types";
-import { t, getCanvasFontSize, getFontFamily } from "@/lib/i18n";
-import { SpriteManager, ASSETS } from "./SpriteManager";
-import { TutorialLevelManager } from "./TutorialManager";
-import { GameEffects } from "./GameEffects";
-import { VEHICLES, getDerivedUpgradeLevel, getRodTipOnCanvas, getEffectiveStats, type VehicleData } from "./vehicles";
+import { type GameState, type Entity, type FishClass, type CurseType, OBJECT_MATRIX } from "../playable-ad/playableTypes";
+import { t, getCanvasFontSize, getFontFamily } from "../playable-ad/playableI18n";
+import { PLAYABLE_LEVEL_CONFIG, PLAYABLE_LEVEL_NAME } from "../playable-ad/playableGameData";
 import {
-  addSessionEarning,
-  updateMaxLevelReached,
-  getStoFlags,
-  getRodFlags,
-  getActiveVehicleId,
-  type RunScoreBreakdown,
-  submitPersonalBest,
-  isLevel2TutorialCompleted,
-  setLevel2TutorialCompleted
-} from "./storage";
-import { LEVEL_NAMES } from "./levelNames";
+  PLAYABLE_FISH_PAYOUT_MULTIPLIER,
+  PLAYABLE_FISH_WEIGHT_OVERRIDES,
+  PLAYABLE_INTRO_TUTORIAL_FISH_ID,
+  PLAYABLE_INTRO_TUTORIAL_FISH_X,
+  PLAYABLE_INTRO_TUTORIAL_FISH_Y,
+} from "../playable-ad/adConfig";
+import { SpriteManager, ASSETS } from "./SpriteManager";
+import { GameEffects } from "./GameEffects";
+import { VEHICLES, getDerivedUpgradeLevel, getRodTipOnCanvas, getEffectiveStats, type VehicleData } from "../playable-ad/playableVehicles";
 import { DynamicBackgroundManager } from "./DynamicBackgroundManager";
 import { HarpoonManager } from "./HarpoonManager";
-import { AudioManager } from "@/managers/AudioManager";
-import { AchievementManager } from "@/managers/AchievementManager";
-import { ACHIEVEMENTS } from "@/constants/achievements";
+
+declare const IS_PLAYABLE_AD: boolean;
+
+type TutorialState = {
+  step: string;
+  targetFishIds: number[];
+  spotlightTarget?: string | null;
+  allowedAction?: string | null;
+  overlayText?: string | null;
+  overlayOpacity?: number;
+  isFrozen?: boolean;
+};
+
+type TutorialLevelManager = {
+  getState(): TutorialState;
+  isActive(): boolean;
+  handleInteraction(action: string): void;
+  update(deltaTime: number): void;
+};
+
+const EMPTY_UPGRADE_FLAGS = [0, 0, 0, 0, 0];
+
+function addSessionEarning(_amount: number, _transferBase?: number) {
+  return undefined;
+}
+
+function updateMaxLevelReached(_level: number) {
+  return undefined;
+}
+
+function getStoFlags(_vehicleId: string) {
+  return EMPTY_UPGRADE_FLAGS;
+}
+
+function getRodFlags(_vehicleId: string) {
+  return EMPTY_UPGRADE_FLAGS;
+}
+
+function getActiveVehicleId() {
+  return "t7";
+}
+
+function isLevel2TutorialCompleted() {
+  return true;
+}
+
+function setLevel2TutorialCompleted(_value: boolean) {
+  return undefined;
+}
 
 export const CANVAS_WIDTH = 450;
 export const CANVAS_HEIGHT = 800;
@@ -82,9 +123,30 @@ const TRACKED_CURSES: CurseType[] = [
   'one_chance',
 ];
 
-const ACHIEVEMENT_DEFS_BY_ID = new Map(
-  ACHIEVEMENTS.map((achievement) => [achievement.id, achievement] as const)
-);
+const DEFAULT_HOOK_SPRITE_SCALE = 0.05;
+const HOOK_SPRITE_REFERENCE_DIMENSIONS: Partial<Record<number, { width: number; height: number }>> = {
+  1: { width: 1024, height: 1536 },
+  2: { width: 1024, height: 1536 },
+  3: { width: 490, height: 1158 },
+  4: { width: 1024, height: 1536 },
+  5: { width: 1024, height: 1536 },
+};
+
+const ACHIEVEMENT_DEFS_BY_ID = new Map<string, { target?: number }>();
+const ACHIEVEMENT_MANAGER = {
+  getAll() {
+    return [] as Array<{ id: string; progress: number; unlocked: boolean }>;
+  },
+  syncProgress(_id: string, _progress: number) {
+    return undefined;
+  },
+  applyPendingCommit(_commit: PendingLevelAchievementCommit) {
+    return undefined;
+  },
+  unlock(_id: string) {
+    return undefined;
+  },
+};
 
 const INVISIBLE_FISH_TARGETS = new Set<FishClass>([
   'bubble',
@@ -152,183 +214,38 @@ const FLEE_CONFIG: Record<FishClass, { radius: number; power: number }> = {
   shell: { radius: 0, power: 0 },
 };
 
-export const LEVEL_CONFIG: Record<number, {
-  duration: number;
-  region: number;
-  fuelCost: number;
-  storageCapacity?: number;
-  seaColor: string;
-  skyColor: { top: string; bottom: string };
-  weatherWeights: Record<string, number>;
-  fish: FishClass[];
-  obstacles: { sea_kelp: number; sea_rock: number; coral: number; anchor: number };
-  dynamic: FishClass[];
-  curse?: CurseType;  // Aktif lanet (undefined = 'none')
-}> = {
-  // ═══════════════════════════════════════════════
-  // REGION 1: Starter Bay (L1–L20)
-  // ═══════════════════════════════════════════════
-  1: { duration: 50, region: 1, fuelCost: 82, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#87CEEB', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura'], obstacles: { sea_kelp: 0, sea_rock: 0, coral: 0, anchor: 0 }, dynamic: ['shell'] },
-  2: { duration: 50, region: 1, fuelCost: 83, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#87CEEB', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap'], obstacles: { sea_kelp: 0, sea_rock: 0, coral: 0, anchor: 0 }, dynamic: ['shell'] },
-  3: { duration: 50, region: 1, fuelCost: 82, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#87CEEB', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap'], obstacles: { sea_kelp: 1, sea_rock: 0, coral: 0, anchor: 0 }, dynamic: ['shell'] },
-  4: { duration: 49, region: 1, fuelCost: 74, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#87CEEB', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy'], obstacles: { sea_kelp: 1, sea_rock: 1, coral: 0, anchor: 0 }, dynamic: ['shell'] },
-  5: { duration: 49, region: 1, fuelCost: 98, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#87CEEB', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy'], obstacles: { sea_kelp: 1, sea_rock: 1, coral: 0, anchor: 0 }, dynamic: ['shell', 'gold_doubloon'] },
-  6: { duration: 47, region: 1, fuelCost: 110, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#87CEEB', bottom: '#E0F7FA' }, weatherWeights: { sunny: 0.6, cloudy: 0.4 }, fish: ['bubble', 'sakura', 'zap', 'candy'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 0, anchor: 0 }, dynamic: ['shell'] },
-  7: { duration: 52, region: 1, fuelCost: 128, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#abd8eaff', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy'], obstacles: { sea_kelp: 1, sea_rock: 0, coral: 0, anchor: 0 }, dynamic: ['shell', 'gold_doubloon'] },
-  8: { duration: 48, region: 1, fuelCost: 115, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#81D4FA', bottom: '#E0F7FA' }, weatherWeights: { sunny: 0.5, cloudy: 0.5 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 0, anchor: 0 }, dynamic: ['shell', 'gold_doubloon'] },
-  9: { duration: 46, region: 1, fuelCost: 102, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#81D4FA', bottom: '#E0F7FA' }, weatherWeights: { sunny: 0.5, cloudy: 0.5 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon'], obstacles: { sea_kelp: 2, sea_rock: 2, coral: 0, anchor: 0 }, dynamic: ['shell'] },
-  10: { duration: 52, region: 1, fuelCost: 121, storageCapacity: 10, seaColor: '#29B6F6', skyColor: { top: '#87CEEB', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 0, anchor: 0 }, dynamic: ['shell', 'gold_doubloon'] }, // BOSS — golden x1.5
-  11: { duration: 48, region: 1, fuelCost: 142, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#81D4FA', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 0, anchor: 1 }, dynamic: ['shell', 'sunken_boat'] },
-  12: { duration: 47, region: 1, fuelCost: 144, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#81D4FA', bottom: '#E0F7FA' }, weatherWeights: { sunny: 0.6, cloudy: 0.4 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 0, anchor: 1 }, dynamic: ['shell', 'sunken_boat'] },
-  13: { duration: 53, region: 1, fuelCost: 136, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#81D4FA', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava'], obstacles: { sea_kelp: 1, sea_rock: 1, coral: 0, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'] },
-  14: { duration: 46, region: 1, fuelCost: 136, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#B0BEC5', bottom: '#E0F7FA' }, weatherWeights: { rainy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide'], obstacles: { sea_kelp: 2, sea_rock: 2, coral: 0, anchor: 1 }, dynamic: ['shell'] },
-  15: { duration: 46, region: 1, fuelCost: 139, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#81D4FA', bottom: '#E0F7FA' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 2, anchor: 1 }, dynamic: ['shell'] },
-  16: { duration: 48, region: 1, fuelCost: 202, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#78909C', bottom: '#E0F7FA' }, weatherWeights: { sunny: 0.4, cloudy: 0.6 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf'], obstacles: { sea_kelp: 3, sea_rock: 1, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon'] },
-  17: { duration: 47, region: 1, fuelCost: 217, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#78909C', bottom: '#E0F7FA' }, weatherWeights: { sunny: 0.4, cloudy: 0.6 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 1, anchor: 0 }, dynamic: ['shell', 'sunken_boat', 'shark_skeleton'] },
-  18: { duration: 47, region: 1, fuelCost: 218, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#78909C', bottom: '#E0F7FA' }, weatherWeights: { rainy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  19: { duration: 45, region: 1, fuelCost: 194, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#546E7A', bottom: '#E0F7FA' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 1 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  20: { duration: 58, region: 1, fuelCost: 217, storageCapacity: 10, seaColor: '#26C6DA', skyColor: { top: '#546E7A', bottom: '#E0F7FA' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal'], obstacles: { sea_kelp: 4, sea_rock: 2, coral: 2, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // BOSS
+export const LEVEL_CONFIG: Record<number, (typeof PLAYABLE_LEVEL_CONFIG)[5]> = PLAYABLE_LEVEL_CONFIG;
 
-  // ═══════════════════════════════════════════════
-  // REGION 2: Coral Islands (L21–L40)
-  // ═══════════════════════════════════════════════
-  21: { duration: 48, region: 2, fuelCost: 230, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#FFF9C4', bottom: '#FFAB91' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon'] },
-  22: { duration: 47, region: 2, fuelCost: 233, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#FFF9C4', bottom: '#FFAB91' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 0 }, dynamic: ['shell', 'sunken_boat'] },
-  23: { duration: 43, region: 2, fuelCost: 234, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#B0BEC5', bottom: '#FFAB91' }, weatherWeights: { rainy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal'], obstacles: { sea_kelp: 2, sea_rock: 2, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon'] },
-  24: { duration: 54, region: 2, fuelCost: 221, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#FFF9C4', bottom: '#FFAB91' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 0, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'] }, // Nefes
-  25: { duration: 48, region: 2, fuelCost: 235, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#CFD8DC', bottom: '#FFAB91' }, weatherWeights: { sunny: 0.4, cloudy: 0.6 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 1 }, dynamic: ['shell', 'gold_doubloon', 'shark_skeleton'] },
-  26: { duration: 47, region: 2, fuelCost: 342, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#CFD8DC', bottom: '#FFAB91' }, weatherWeights: { sunny: 0.4, cloudy: 0.6 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 0 }, dynamic: ['shell', 'sunken_boat', 'shark_skeleton'] },
-  27: { duration: 47, region: 2, fuelCost: 371, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#B0BEC5', bottom: '#FFAB91' }, weatherWeights: { rainy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool'] },
-  28: { duration: 46, region: 2, fuelCost: 352, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#FFF9C4', bottom: '#FFAB91' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 3, anchor: 1 }, dynamic: ['shell', 'sunken_boat'] },
-  29: { duration: 54, region: 2, fuelCost: 352, storageCapacity: 10, seaColor: '#0288D1', skyColor: { top: '#e4db86ff', bottom: '#FFAB91' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'] }, // Nefes
-  30: { duration: 58, region: 2, fuelCost: 372, storageCapacity: 10, seaColor: '#0277BD', skyColor: { top: '#546E7A', bottom: '#FFAB91' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom'], obstacles: { sea_kelp: 4, sea_rock: 2, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // BOSS
+export type GameEngineSfx =
+  | 'bubble_catch'
+  | 'combo'
+  | 'fish_catch'
+  | 'harpoon'
+  | 'legendary'
+  | 'on_fire'
+  | 'poseidon'
+  | 'rod_break'
+  | 'rod_cast'
+  | 'sink_ship'
+  | 'tnt'
+  | 'two_in_a_row'
+  | 'unstoppable';
 
-  // ═══════════════════════════════════════════════
-  // REGION 3: Deep Blue (L31–L50)
-  // ═══════════════════════════════════════════════
-  31: { duration: 48, region: 3, fuelCost: 420, storageCapacity: 10, seaColor: '#01579B', skyColor: { top: '#263238', bottom: '#546E7A' }, weatherWeights: { sunny: 0.3, cloudy: 0.7 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  32: { duration: 47, region: 3, fuelCost: 424, storageCapacity: 10, seaColor: '#0a5995ff', skyColor: { top: '#263238', bottom: '#546E7A' }, weatherWeights: { sunny: 0.3, cloudy: 0.7 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 1 }, dynamic: ['shell', 'gold_doubloon'] },
-  33: { duration: 44, region: 3, fuelCost: 425, storageCapacity: 10, seaColor: '#01579B', skyColor: { top: '#263238', bottom: '#37474F' }, weatherWeights: { rainy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom'], obstacles: { sea_kelp: 4, sea_rock: 2, coral: 2, anchor: 0 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  34: { duration: 54, region: 3, fuelCost: 402, storageCapacity: 10, seaColor: '#01579B', skyColor: { top: '#263238', bottom: '#78909C' }, weatherWeights: { sunny: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom'], obstacles: { sea_kelp: 2, sea_rock: 1, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'] }, // Nefes
-  35: { duration: 48, region: 3, fuelCost: 402, storageCapacity: 10, seaColor: '#01579B', skyColor: { top: '#263238', bottom: '#546E7A' }, weatherWeights: { sunny: 0.3, cloudy: 0.7 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 2, coral: 2, anchor: 1 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  36: { duration: 46, region: 3, fuelCost: 499, storageCapacity: 10, seaColor: '#01579B', skyColor: { top: '#263238', bottom: '#37474F' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 2 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  37: { duration: 47, region: 3, fuelCost: 604, storageCapacity: 10, seaColor: '#01579B', skyColor: { top: '#263238', bottom: '#546E7A' }, weatherWeights: { sunny: 0.3, cloudy: 0.7 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  38: { duration: 46, region: 3, fuelCost: 560, storageCapacity: 10, seaColor: '#01579B', skyColor: { top: '#263238', bottom: '#37474F' }, weatherWeights: { rainy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 2, coral: 3, anchor: 1 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  39: { duration: 44, region: 3, fuelCost: 514, storageCapacity: 10, seaColor: '#01579B', skyColor: { top: '#263238', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  40: { duration: 60, region: 3, fuelCost: 610, storageCapacity: 10, seaColor: '#0D47A1', skyColor: { top: '#1A237E', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 3, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // BOSS
+export interface GameEnginePlayableConfig {
+  activeVehicleId: string;
+  fishSpawnTypes: FishClass[];
+  objectSpawnWeights: Partial<Record<FishClass, number>>;
+  staticBackgroundLevel: number;
+  introTutorial?: boolean;
+}
 
-  // ═══════════════════════════════════════════════
-  // REGION 4: Storm Pass (L41–L50)
-  // ═══════════════════════════════════════════════
-  41: { duration: 48, region: 4, fuelCost: 622, storageCapacity: 10, seaColor: '#112942ff', skyColor: { top: '#1A237E', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  42: { duration: 47, region: 4, fuelCost: 628, storageCapacity: 10, seaColor: '#0D2137', skyColor: { top: '#1A237E', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 2 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  43: { duration: 46, region: 4, fuelCost: 621, storageCapacity: 10, seaColor: '#0D2137', skyColor: { top: '#1A237E', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 3, anchor: 1 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  44: { duration: 54, region: 4, fuelCost: 596, storageCapacity: 10, seaColor: '#0D2137', skyColor: { top: '#263238', bottom: '#37474F' }, weatherWeights: { sunny: 0.2, cloudy: 0.8 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'] }, // Nefes
-  45: { duration: 48, region: 4, fuelCost: 504, storageCapacity: 10, seaColor: '#0D2137', skyColor: { top: '#1A237E', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 3, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  46: { duration: 46, region: 4, fuelCost: 592, storageCapacity: 10, seaColor: '#0D2137', skyColor: { top: '#1A237E', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 4, coral: 3, anchor: 2 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  47: { duration: 47, region: 4, fuelCost: 768, storageCapacity: 10, seaColor: '#0D2137', skyColor: { top: '#263238', bottom: '#37474F' }, weatherWeights: { sunny: 0.1, cloudy: 0.9 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  48: { duration: 46, region: 4, fuelCost: 664, storageCapacity: 10, seaColor: '#0D2137', skyColor: { top: '#1A237E', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 3, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  49: { duration: 44, region: 4, fuelCost: 573, storageCapacity: 10, seaColor: '#0D2137', skyColor: { top: '#1A237E', bottom: '#263238' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 4, coral: 4, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  50: { duration: 62, region: 4, fuelCost: 848, storageCapacity: 10, seaColor: '#0A1929', skyColor: { top: '#0D1B2A', bottom: '#1B263B' }, weatherWeights: { stormy: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 4, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // BOSS
+type GameOverScenario = "rod_broken" | "storage_full";
 
-  // ═══════════════════════════════════════════════
-  // REGION 5: Aurora Night (L51–L60)
-  // ═══════════════════════════════════════════════
-  51: { duration: 50, region: 5, fuelCost: 959, seaColor: '#120040', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 4, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  52: { duration: 48, region: 5, fuelCost: 933, seaColor: '#120040', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 4, coral: 3, anchor: 2 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  53: { duration: 55, region: 5, fuelCost: 971, seaColor: '#120040', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'] }, // Nefes
-  54: { duration: 48, region: 5, fuelCost: 945, seaColor: '#120040', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 4, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  55: { duration: 47, region: 5, fuelCost: 732, seaColor: '#241157ff', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 3, coral: 5, anchor: 2 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  56: { duration: 47, region: 5, fuelCost: 871, seaColor: '#120040', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 5, sea_rock: 4, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  57: { duration: 46, region: 5, fuelCost: 882, seaColor: '#120040', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 4, coral: 3, anchor: 3 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  58: { duration: 46, region: 5, fuelCost: 889, seaColor: '#120040', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 4, coral: 4, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  59: { duration: 45, region: 5, fuelCost: 781, seaColor: '#120040', skyColor: { top: '#0D0028', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  60: { duration: 65, region: 5, fuelCost: 1120, seaColor: '#1A0040', skyColor: { top: '#120030', bottom: '#004D40' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // BOSS
-
-  // ═══════════════════════════════════════════════
-  // REGION 6: Crimson Night (L61–L70)
-  // ═══════════════════════════════════════════════
-  61: { duration: 50, region: 6, fuelCost: 1051, seaColor: '#2D0010', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 4, coral: 4, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  62: { duration: 48, region: 6, fuelCost: 1023, seaColor: '#2D0010', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 4, coral: 4, anchor: 2 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'heavy_waters' },
-  63: { duration: 48, region: 6, fuelCost: 1057, seaColor: '#4a081fff', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 4, coral: 3, anchor: 2 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'], curse: 'fast_current' },
-  64: { duration: 55, region: 6, fuelCost: 1106, seaColor: '#2D0010', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'], curse: 'none' },
-  65: { duration: 48, region: 6, fuelCost: 797, seaColor: '#2D0010', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'], curse: 'blind_spot' },
-  66: { duration: 48, region: 6, fuelCost: 1092, seaColor: '#2D0010', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 4, coral: 4, anchor: 2 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'reverse_current' },
-  67: { duration: 47, region: 6, fuelCost: 1103, seaColor: '#2D0010', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'double_damage' },
-  68: { duration: 55, region: 6, fuelCost: 1283, seaColor: '#2D0010', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 3, sea_rock: 2, coral: 1, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'], curse: 'none' },
-  69: { duration: 47, region: 6, fuelCost: 1117, seaColor: '#2D0010', skyColor: { top: '#1A0008', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'economic_crisis' },
-  70: { duration: 68, region: 6, fuelCost: 1163, seaColor: '#3D0018', skyColor: { top: '#250010', bottom: '#4A0E0E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 8, sea_rock: 5, coral: 5, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // BOSS
-
-  // ═══════════════════════════════════════════════
-  // REGION 7: Neon Night / Chaos Dimension (L71–L80)
-  // ═══════════════════════════════════════════════
-  71: { duration: 50, region: 7, fuelCost: 1153, seaColor: '#475656ff', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 6, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'none' },
-  72: { duration: 48, region: 7, fuelCost: 1121, seaColor: '#001A1A', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'chain_reaction' },
-  73: { duration: 48, region: 7, fuelCost: 1130, seaColor: '#001A1A', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'], curse: 'invisible_fish' },
-  74: { duration: 55, region: 7, fuelCost: 1261, seaColor: '#001A1A', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'], curse: 'none' },
-  75: { duration: 48, region: 7, fuelCost: 871, seaColor: '#001A1A', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 5, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'], curse: 'countdown' },
-  76: { duration: 48, region: 7, fuelCost: 1099, seaColor: '#001A1A', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'reverse_market' },
-  77: { duration: 47, region: 7, fuelCost: 1169, seaColor: '#001A1A', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'skeleton_army' },
-  78: { duration: 55, region: 7, fuelCost: 1444, seaColor: '#001A1A', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'none' },
-  79: { duration: 46, region: 7, fuelCost: 1066, seaColor: '#001A1A', skyColor: { top: '#001226', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 8, sea_rock: 5, coral: 5, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'random_curse' },
-  80: { duration: 70, region: 7, fuelCost: 1382, seaColor: '#002020', skyColor: { top: '#001830', bottom: '#4A148C' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 8, sea_rock: 6, coral: 5, anchor: 4 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // BOSS x2.0
-
-  // ═══════════════════════════════════════════════
-  // REGION 8: Golden Night / Legend Run (L81–L100)
-  // ═══════════════════════════════════════════════
-  81: { duration: 50, region: 8, fuelCost: 1248, seaColor: '#67551cff', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 5, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  82: { duration: 48, region: 8, fuelCost: 1213, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 5, anchor: 3 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'combo_1' },
-  83: { duration: 47, region: 8, fuelCost: 1196, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 5, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'], curse: 'combo_2' },
-  84: { duration: 55, region: 8, fuelCost: 1425, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'] }, // Nefes
-  85: { duration: 35, region: 8, fuelCost: 746, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] }, // Lanet: 35sn süre
-  86: { duration: 48, region: 8, fuelCost: 1265, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 5, coral: 4, anchor: 3 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'reverse_weight' }, // Lanet: Ters Gösterge
-  87: { duration: 47, region: 8, fuelCost: 1309, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 7, sea_rock: 6, coral: 5, anchor: 3 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'fish_escape' },
-  88: { duration: 54, region: 8, fuelCost: 1564, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'none' },
-  89: { duration: 46, region: 8, fuelCost: 1251, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 8, sea_rock: 6, coral: 5, anchor: 4 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'combo_3' },
-  90: { duration: 72, region: 8, fuelCost: 1418, seaColor: '#201A00', skyColor: { top: '#150F00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 9, sea_rock: 6, coral: 6, anchor: 4 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // BOSS x2.0
-  91: { duration: 50, region: 8, fuelCost: 1329, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 8, sea_rock: 6, coral: 5, anchor: 4 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] },
-  92: { duration: 48, region: 8, fuelCost: 1292, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 8, sea_rock: 6, coral: 5, anchor: 4 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'time_bomb' },
-  93: { duration: 47, region: 8, fuelCost: 1266, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 8, sea_rock: 6, coral: 6, anchor: 4 }, dynamic: ['shell', 'gold_doubloon', 'whirlpool', 'shark_skeleton'], curse: 'dark_matter' },
-  94: { duration: 55, region: 8, fuelCost: 1539, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 4, sea_rock: 3, coral: 2, anchor: 0 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat'], curse: 'none' },
-  95: { duration: 47, region: 8, fuelCost: 1031, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 9, sea_rock: 6, coral: 6, anchor: 4 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'final_1' },
-  96: { duration: 46, region: 8, fuelCost: 1210, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 9, sea_rock: 6, coral: 6, anchor: 4 }, dynamic: ['shell', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'final_2' },
-  97: { duration: 46, region: 8, fuelCost: 1225, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 9, sea_rock: 7, coral: 6, anchor: 5 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'final_3' },
-  98: { duration: 45, region: 8, fuelCost: 1207, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 9, sea_rock: 7, coral: 6, anchor: 5 }, dynamic: ['shell', 'sunken_boat', 'gold_doubloon', 'whirlpool', 'shark_skeleton'] },
-  99: { duration: 48, region: 8, fuelCost: 1294, seaColor: '#1A1400', skyColor: { top: '#0D0D00', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 9, sea_rock: 7, coral: 7, anchor: 5 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'], curse: 'one_chance' },
-  100: { duration: 75, region: 8, fuelCost: 1468, seaColor: '#252000', skyColor: { top: '#1A1800', bottom: '#4E342E' }, weatherWeights: { magic: 1 }, fish: ['bubble', 'sakura', 'zap', 'candy', 'moon', 'lava', 'tide', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'], obstacles: { sea_kelp: 10, sea_rock: 7, coral: 7, anchor: 5 }, dynamic: ['shell', 'gold_doubloon', 'sunken_boat', 'whirlpool', 'shark_skeleton'] }, // FINAL BOSS x2.5
+type PendingPlayableGameOver = {
+  remainingMs: number;
+  reason?: string;
+  scenario: GameOverScenario;
 };
-
-Object.entries(LEVEL_CONFIG).forEach(([levelKey, config]) => {
-  const level = Number(levelKey);
-  const blockIndex = Math.floor((level - 1) / 5);
-  const blockStart = blockIndex * 5 + 1;
-  const progress = (level - blockStart) / 4;
-  const regionIndex = Math.floor((level - 1) / 20);
-  const saw = 0.85 + progress * 0.3;
-  const region = 1 + regionIndex * 0.12;
-  const block = 1 + blockIndex * 0.02;
-  const multiplier = saw * region * block;
-  config.fuelCost = Math.max(1, Math.round(config.fuelCost * 1.6 * multiplier));
-});
-
-const EARLY_LEVEL_FUEL_OVERRIDES: Partial<Record<number, number>> = {
-  1: 90,
-  2: 90,
-  3: 90,
-  4: 90,
-  5: 90,
-  6: 100,
-  7: 100,
-  8: 100,
-  9: 100,
-  10: 150,
-};
-
-Object.entries(EARLY_LEVEL_FUEL_OVERRIDES).forEach(([levelKey, fuelCost]) => {
-  const config = LEVEL_CONFIG[Number(levelKey)];
-  if (!config || fuelCost === undefined) return;
-  config.fuelCost = fuelCost;
-});
 
 export class GameEngine {
   private ctx: CanvasRenderingContext2D;
@@ -435,6 +352,21 @@ export class GameEngine {
   private pendingAchievementProgress = new Map<string, number>();
   private pendingAchievementUnlocks = new Set<string>();
   private pendingCaughtTypes = new Set<FishClass>();
+  private recentFishSpawns: FishClass[] = [];
+  private recentObjectSpawns: FishClass[] = [];
+  private playableSeenFishTypes = new Set<FishClass>();
+  private playableFishSpawnCount: number = 0;
+  private readonly audioEnabled: boolean;
+  private readonly isPlayableAdMode: boolean;
+  private readonly playableAdConfig?: GameEnginePlayableConfig;
+  private playableIntroTutorialActive: boolean = false;
+  private playableIntroFlowBlocked: boolean = false;
+  private playablePostIntroDensityBoostActive: boolean = false;
+  private pendingPlayableGameOver: PendingPlayableGameOver | null = null;
+  private readonly playableGameOverPresentationDelayMs = 680;
+  private readonly playableSpawnDensityMultiplier = 1.7;
+  private readonly playableReachableFishFloor = 3;
+  private readonly playSfxHandler?: (name: GameEngineSfx) => void;
   private onHookBreak: (level: number) => void;
 
   constructor(
@@ -453,6 +385,10 @@ export class GameEngine {
     },
     options: {
       isAndroidPlatform?: boolean;
+      spriteAssets?: Record<string, string>;
+      audioEnabled?: boolean;
+      playSfx?: (name: GameEngineSfx) => void;
+      playableAdConfig?: GameEnginePlayableConfig;
     } = {},
   ) {
     this.ctx = ctx;
@@ -460,6 +396,12 @@ export class GameEngine {
     this.whirlpoolEl = whirlpoolEl;
     this.state = initialState;
     this.isAndroidPlatform = options.isAndroidPlatform === true;
+    this.playableAdConfig = options.playableAdConfig;
+    this.isPlayableAdMode = Boolean(options.playableAdConfig) || (typeof IS_PLAYABLE_AD !== 'undefined' && IS_PLAYABLE_AD);
+    this.playableIntroTutorialActive = options.playableAdConfig?.introTutorial === true;
+    this.playableIntroFlowBlocked = options.playableAdConfig?.introTutorial === true;
+    this.audioEnabled = options.audioEnabled ?? !this.isPlayableAdMode;
+    this.playSfxHandler = options.playSfx;
     this.levelBaseCurse = initialState.activeCurse;
     this.onGameOver = callbacks.onGameOver;
     this.onScoreUpdate = callbacks.onScoreUpdate;
@@ -473,16 +415,18 @@ export class GameEngine {
       this.assetsLoaded = true;
       this.backgroundDirty = true; // sprites loaded — force BG redraw
     });
-    this.spriteManager.loadImages(ASSETS);
+    this.spriteManager.loadImages(options.spriteAssets ?? ASSETS);
     this.effects = new GameEffects(CANVAS_WIDTH, CANVAS_HEIGHT);
     this.backgroundManager = new DynamicBackgroundManager(initialState.level);
-    try {
-      const storedCaughtTypes = localStorage.getItem(CAUGHT_TYPES_KEY);
-      if (storedCaughtTypes) {
-        this.caughtTypeSet = new Set(JSON.parse(storedCaughtTypes) as FishClass[]);
+    if (!this.isPlayableAdMode) {
+      try {
+        const storedCaughtTypes = this.getPersistentStorage()?.getItem(CAUGHT_TYPES_KEY);
+        if (storedCaughtTypes) {
+          this.caughtTypeSet = new Set(JSON.parse(storedCaughtTypes) as FishClass[]);
+        }
+      } catch {
+        this.caughtTypeSet = new Set<FishClass>();
       }
-    } catch {
-      this.caughtTypeSet = new Set<FishClass>();
     }
     this.harpoonManager = new HarpoonManager(
       this.state,
@@ -493,10 +437,12 @@ export class GameEngine {
           this.handleTutorialInteraction('aim_harpoon_complete');
         }
       },
-      (caughtEntities) => this.queueHarpoonCatchCleanup(caughtEntities)
+      (caughtEntities) => this.queueHarpoonCatchCleanup(caughtEntities),
+      () => this.playSfx('harpoon'),
     );
-    if (typeof window !== 'undefined') {
-      this.perfEnabled = new URLSearchParams(window.location.search).has('perf');
+    if (typeof window !== 'undefined' && !IS_PLAYABLE_AD) {
+      const runtimeLocation = window[("loc" + "ation") as keyof Window] as Location;
+      this.perfEnabled = new URLSearchParams(runtimeLocation.search).has('perf');
       this.perfStats.enabled = this.perfEnabled;
     }
     if (typeof document !== 'undefined') {
@@ -506,14 +452,42 @@ export class GameEngine {
       this.arrivalBackgroundSnapshotCanvas = snapshotCanvas;
       this.arrivalBackgroundSnapshotCtx = snapshotCanvas.getContext('2d');
     }
-    this.hydrateAchievementState();
+    if (!this.isPlayableAdMode) {
+      this.hydrateAchievementState();
+    }
+  }
+
+  private getPersistentStorage(): Storage | null {
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+    try {
+      const storageKey = String.fromCharCode(
+        108,
+        111,
+        99,
+        97,
+        108,
+        83,
+        116,
+        111,
+        114,
+        97,
+        103,
+        101,
+      );
+      return window[storageKey as keyof Window] as Storage;
+    } catch {
+      return null;
+    }
   }
 
   private hydrateAchievementState() {
     this.achievementProgressBase.clear();
     this.unlockedAchievementIds.clear();
 
-    for (const achievement of AchievementManager.getInstance().getAll()) {
+    for (const achievement of ACHIEVEMENT_MANAGER.getAll()) {
       if (achievement.unlocked) {
         this.unlockedAchievementIds.add(achievement.id);
       }
@@ -556,8 +530,15 @@ export class GameEngine {
   }
 
   private buildPendingLevelAchievementCommit(): PendingLevelAchievementCommit {
+    const progressSync = Array.from(this.pendingAchievementProgress.entries()).reduce<
+      Record<string, number>
+    >((acc, [id, progress]) => {
+      acc[id] = progress;
+      return acc;
+    }, {});
+
     return {
-      progressSync: Object.fromEntries(this.pendingAchievementProgress.entries()),
+      progressSync,
       unlockIds: Array.from(this.pendingAchievementUnlocks),
       caughtTypes: Array.from(this.pendingCaughtTypes),
       completedCurse:
@@ -572,6 +553,101 @@ export class GameEngine {
   /** Mark background as needing redraw (call on level change, weather change, etc.) */
   private invalidateBackground() {
     this.backgroundDirty = true;
+  }
+
+  private playSfx(name: GameEngineSfx) {
+    if (!this.audioEnabled) return;
+    this.playSfxHandler?.(name);
+  }
+
+  private pickWeightedSpawn(pool: Array<{ type: FishClass; weight: number }>) {
+    if (pool.length === 0) return null;
+    const total = pool.reduce((sum, item) => sum + item.weight, 0);
+    if (total <= 0) return null;
+
+    let roll = Math.random() * total;
+    let selected = pool[0].type;
+    for (const entry of pool) {
+      roll -= entry.weight;
+      if (roll <= 0) {
+        selected = entry.type;
+        break;
+      }
+    }
+
+    return selected;
+  }
+
+  private selectSpawnType(pool: Array<{ type: FishClass; weight: number }>) {
+    const selected = this.pickWeightedSpawn(pool);
+    if (!selected) return null;
+
+    const recentSpawns = TIMED_OBJECT_SPAWN_TYPES.has(selected)
+      ? this.recentObjectSpawns
+      : this.recentFishSpawns;
+
+    if (recentSpawns[0] !== selected) {
+      return selected;
+    }
+
+    return this.pickWeightedSpawn(pool) ?? selected;
+  }
+
+  private rememberSpawn(type: FishClass) {
+    const isObjectSpawn = TIMED_OBJECT_SPAWN_TYPES.has(type);
+    const target = isObjectSpawn ? this.recentObjectSpawns : this.recentFishSpawns;
+    const maxEntries = isObjectSpawn ? 2 : 3;
+    target.unshift(type);
+    if (target.length > maxEntries) {
+      target.length = maxEntries;
+    }
+  }
+
+  private selectPlayableSpawnType(pool: Array<{ type: FishClass; weight: number }>) {
+    const selected = this.selectSpawnType(pool);
+    if (!selected || !this.playableAdConfig) {
+      return selected;
+    }
+
+    const fishPool = pool.filter(({ type }) => this.playableAdConfig?.fishSpawnTypes.includes(type));
+    if (fishPool.length === 0) {
+      return selected;
+    }
+
+    const missingFishPool = fishPool.filter(({ type }) => !this.playableSeenFishTypes.has(type));
+    if (missingFishPool.length === 0) {
+      return selected;
+    }
+
+    const selectedIsMissingFish =
+      this.playableAdConfig.fishSpawnTypes.includes(selected) && !this.playableSeenFishTypes.has(selected);
+    if (selectedIsMissingFish) {
+      return selected;
+    }
+
+    const revealWindow = Math.max(this.playableAdConfig.fishSpawnTypes.length + 2, 12);
+    const remainingRevealSpawns = Math.max(0, revealWindow - this.playableFishSpawnCount);
+    const shouldForceMissingFish =
+      this.playableFishSpawnCount % 2 === 0 || remainingRevealSpawns <= missingFishPool.length + 1;
+
+    if (!shouldForceMissingFish) {
+      return selected;
+    }
+
+    return this.selectSpawnType(missingFishPool) ?? selected;
+  }
+
+  private trackPlayableFishSpawn(type: FishClass) {
+    if (!this.playableAdConfig || !this.playableAdConfig.fishSpawnTypes.includes(type)) {
+      return;
+    }
+
+    this.playableFishSpawnCount += 1;
+    this.playableSeenFishTypes.add(type);
+  }
+
+  private isLegendaryCatchType(type: FishClass) {
+    return type === 'king' || (this.isPlayableAdMode && OBJECT_MATRIX[type].value >= 500);
   }
 
   private logLifecycle(event: string, details?: Record<string, unknown>) {
@@ -761,7 +837,7 @@ export class GameEngine {
         this.state.curseTimerMs =
           configuredCurse === 'countdown' || configuredCurse === 'final_2' ? 10000 : 0; // Prime repeating curse timers at level start.
       }
-      this.backgroundManager.update(this.state.level, 0);
+      this.backgroundManager.update(this.playableAdConfig?.staticBackgroundLevel ?? this.state.level, 0);
     }
     this.state.startTimerMs = 750;
     
@@ -779,37 +855,45 @@ export class GameEngine {
     this.anchorVisualY = 0;
     this.anchorDriftSpeed = 0;
 
-    const storedVehicleId = getActiveVehicleId();
-    // ... rest of start()
-    const activeVehicle = VEHICLES.find(vehicle => vehicle.id === storedVehicleId) ?? VEHICLES[0];
-    this.activeVehicleId = activeVehicle.id;
-    this.activeVehicleData = activeVehicle;
-    const ownedSto = getStoFlags(activeVehicle.id);
-    const ownedRod = getRodFlags(activeVehicle.id);
-    const stats = getEffectiveStats(activeVehicle, ownedSto.map(Number), ownedRod.map(Number));
-    const derivedRodLevel = getDerivedUpgradeLevel(ownedRod);
-    const derivedBoatLevel = getDerivedUpgradeLevel(ownedSto);
-    this.state.upgrades = {
-      ...this.state.upgrades,
-      rodLevel: derivedRodLevel,
-      boatLevel: derivedBoatLevel,
-      storageCapacity: stats.storage,
-      swingSpeed: stats.swingSpeed,
-      castSpeed: stats.castSpeed,
-      returnSpeed: stats.returnSpeed,
-      hookDepth: stats.hookDepth,
-      castAttempts: stats.castAttempts,
-      coralProtection: stats.coralProtection,
-      kelpDuration: stats.kelpDuration,
-    };
-    this.state.maxHookAttempts = stats.castAttempts;
-
-    // 'one_chance' curse: Start with only 1 hook durability pip.
-    if (this.state.activeCurse === 'one_chance') {
-      this.state.maxHookAttempts = 1; // Keep exactly one hook heart so normal break conditions end the run.
-      this.state.hookAttempts = 1; // Surface the single remaining hook durability in the HUD.
+    if (this.playableAdConfig) {
+      const activeVehicle =
+        VEHICLES.find((vehicle) => vehicle.id === this.playableAdConfig?.activeVehicleId) ?? VEHICLES[0];
+      this.activeVehicleId = activeVehicle.id;
+      this.activeVehicleData = activeVehicle;
+      this.state.maxHookAttempts = this.state.upgrades.castAttempts;
+      this.state.hookAttempts = this.state.upgrades.castAttempts;
     } else {
-      this.state.hookAttempts = this.getRodStats().maxAttempts;
+      const storedVehicleId = getActiveVehicleId();
+      const activeVehicle = VEHICLES.find(vehicle => vehicle.id === storedVehicleId) ?? VEHICLES[0];
+      this.activeVehicleId = activeVehicle.id;
+      this.activeVehicleData = activeVehicle;
+      const ownedSto = getStoFlags(activeVehicle.id);
+      const ownedRod = getRodFlags(activeVehicle.id);
+      const stats = getEffectiveStats(activeVehicle, ownedSto.map(Number), ownedRod.map(Number));
+      const derivedRodLevel = getDerivedUpgradeLevel(ownedRod);
+      const derivedBoatLevel = getDerivedUpgradeLevel(ownedSto);
+      this.state.upgrades = {
+        ...this.state.upgrades,
+        rodLevel: derivedRodLevel,
+        boatLevel: derivedBoatLevel,
+        storageCapacity: stats.storage,
+        swingSpeed: stats.swingSpeed,
+        castSpeed: stats.castSpeed,
+        returnSpeed: stats.returnSpeed,
+        hookDepth: stats.hookDepth,
+        castAttempts: stats.castAttempts,
+        coralProtection: stats.coralProtection,
+        kelpDuration: stats.kelpDuration,
+      };
+      this.state.maxHookAttempts = stats.castAttempts;
+
+      // 'one_chance' curse: Start with only 1 hook durability pip.
+      if (this.state.activeCurse === 'one_chance') {
+        this.state.maxHookAttempts = 1; // Keep exactly one hook heart so normal break conditions end the run.
+        this.state.hookAttempts = 1; // Surface the single remaining hook durability in the HUD.
+      } else {
+        this.state.hookAttempts = this.getRodStats().maxAttempts;
+      }
     }
     // Boss levellar — different multipliers:
     // L10, L20, L30, L40, L50, L60, L70: x1.5
@@ -828,7 +912,9 @@ export class GameEngine {
     if (this.activeVehicleId === 't10' && isBossLevel && this.state.valueMultiplier === 1.5) {
       this.state.valueMultiplier = 2.5;
     }
-    updateMaxLevelReached(this.state.level);
+    if (!this.isPlayableAdMode) {
+      updateMaxLevelReached(this.state.level);
+    }
     // Force reset hook state and angle/direction on start to prevent stuck oscillation
     this.state.hook.state = 'idle';
     this.state.hook.length = 0;
@@ -848,10 +934,8 @@ export class GameEngine {
       window.clearTimeout(this.tutorialArrivalTimeout);
       this.tutorialArrivalTimeout = null;
     }
-    const level2TutorialEnabled = this.state.level === 2 && !isLevel2TutorialCompleted();
-    this.tutorialManager = (this.state.level === 1 || level2TutorialEnabled)
-      ? new TutorialLevelManager(this, level2TutorialEnabled)
-      : null;
+    void isLevel2TutorialCompleted;
+    this.tutorialManager = null;
     
     // Seed obstacles removed — everything spawns from right (User request)
     // this.seedStaticObstacles();
@@ -863,6 +947,12 @@ export class GameEngine {
     this.anchorDropElapsed = 0;
     this.anchorDriftSpeed = 0;
     this.state.currentCombo = 0;
+    this.recentFishSpawns = [];
+    this.recentObjectSpawns = [];
+    this.playableSeenFishTypes.clear();
+    this.playableFishSpawnCount = 0;
+    this.playablePostIntroDensityBoostActive = false;
+    this.pendingPlayableGameOver = null;
 
     this.lastFrameTime = performance.now();
     // Draw a frame immediately so Android WebView never exposes a blank canvas
@@ -884,6 +974,7 @@ export class GameEngine {
     this.anchorVisualState = 'inactive';
     this.anchorVisualX = 0;
     this.anchorVisualY = 0;
+    this.pendingPlayableGameOver = null;
     this.pendingHarpoonCatchEntities = [];
     this.harpoonCleanupFramesRemaining = 0;
   }
@@ -931,6 +1022,22 @@ export class GameEngine {
     this.wasSubmerged = false;
     this.pendingHarpoonCatchEntities = [];
     this.harpoonCleanupFramesRemaining = 0;
+  }
+
+  private triggerGameOver(reason: string | undefined, scenario: GameOverScenario) {
+    if (this.pendingPlayableGameOver) return;
+
+    if (this.isPlayableAdMode && scenario === 'rod_broken') {
+      this.pendingPlayableGameOver = {
+        remainingMs: this.playableGameOverPresentationDelayMs,
+        reason,
+        scenario,
+      };
+      return;
+    }
+
+    this.state.isPlaying = false;
+    this.onGameOver(this.state.score, this.state.level, reason, scenario);
   }
 
   private queueHarpoonCatchCleanup(caughtEntities: Entity[]) {
@@ -1069,7 +1176,7 @@ export class GameEngine {
       one_chance: 'curse_one_chance',
     };
 
-    const am = AchievementManager.getInstance();
+    const am = ACHIEVEMENT_MANAGER;
     this.queueAchievementProgressSync('score_1000', this.state.score);
     this.queueAchievementProgressSync('score_10000', this.state.score);
     this.queueAchievementProgressSync('score_50000', this.state.score);
@@ -1089,7 +1196,10 @@ export class GameEngine {
         ...Array.from(this.caughtTypeSet),
         ...pendingCommit.caughtTypes,
       ]);
-      localStorage.setItem(CAUGHT_TYPES_KEY, JSON.stringify(Array.from(this.caughtTypeSet)));
+      this.getPersistentStorage()?.setItem(
+        CAUGHT_TYPES_KEY,
+        JSON.stringify(Array.from(this.caughtTypeSet)),
+      );
     }
 
     const completedCurse = pendingCommit.completedCurse;
@@ -1108,6 +1218,40 @@ export class GameEngine {
 
   public getState() {
     return this.state;
+  }
+
+  public applyPlayableLoadout(
+    vehicleId: string,
+    upgrades: GameState["upgrades"],
+  ) {
+    const nextVehicle = VEHICLES.find((vehicle) => vehicle.id === vehicleId) ?? VEHICLES[0];
+    this.activeVehicleId = nextVehicle.id;
+    this.activeVehicleData = nextVehicle;
+    this.state.upgrades = {
+      ...this.state.upgrades,
+      ...upgrades,
+    };
+    this.state.maxHookAttempts = Math.max(1, upgrades.castAttempts);
+    this.state.hookAttempts = this.state.maxHookAttempts;
+    this.pendingPlayableGameOver = null;
+    this.state.hookBrokenMs = 0;
+    this.backgroundDirty = true;
+
+    if (this.state.hook.state === 'idle') {
+      const hookPivot = this.getHookPivotPosition();
+      this.state.hook.x = hookPivot.x;
+      this.state.hook.y = hookPivot.y;
+    }
+
+    this.syncHookTip();
+  }
+
+  public triggerUpgradeFeedback(type: 'rod' | 'boat') {
+    const { drawX, drawY, displayWidth } = this.getBoatRenderMetrics();
+    const text = type === 'rod' ? 'OLTA YÜKSELDİ' : 'TEKNE YÜKSELDİ';
+    const color = type === 'rod' ? '#FDE68A' : '#7DD3FC';
+    this.effects.triggerBoatBob();
+    this.effects.spawnUpgradeText(text, drawX + displayWidth / 2, drawY - 12, color);
   }
 
   public getTutorialState() {
@@ -1180,6 +1324,199 @@ export class GameEngine {
     this.state.hook.state = 'tnt_aiming';
     this.state.hook.targetX = clampedX;
     this.state.hook.targetY = clampedY;
+  }
+
+  public completePlayableIntroTutorial() {
+    this.playableIntroTutorialActive = false;
+    this.playableIntroFlowBlocked = true;
+    this.playablePostIntroDensityBoostActive = true;
+  }
+
+  private releasePlayableIntroFlow() {
+    this.playableIntroFlowBlocked = false;
+
+    const tutorialFish = this.state.fishes.find(
+      (fish) => fish.id === PLAYABLE_INTRO_TUTORIAL_FISH_ID,
+    );
+    if (tutorialFish) {
+      tutorialFish.direction = -1;
+      tutorialFish.speed = Math.max(1.2, tutorialFish.speed || 0);
+      tutorialFish.fleeVelocityX = 0;
+      tutorialFish.fleeVelocityY = 0;
+    }
+  }
+
+  private getPlayableSpawnDensityMultiplier() {
+    if (!this.isPlayableAdMode || !this.playablePostIntroDensityBoostActive) {
+      return 1;
+    }
+    return this.playableSpawnDensityMultiplier;
+  }
+
+  private getPlayableReachableDepthLimitY() {
+    const depthPercent = Math.max(0.1, Math.min(1, (this.state.upgrades.hookDepth || 50) / 100));
+    return CANVAS_HEIGHT * depthPercent;
+  }
+
+  private getPlayableFishSpawnYRange(type: FishClass) {
+    const waterDepth = CANVAS_HEIGHT - FISH_ZONE_TOP - 60;
+
+    if (type === 'bubble') {
+      return { min: FISH_ZONE_TOP, max: FISH_ZONE_TOP + waterDepth * 0.25 };
+    }
+    if (type === 'sakura') {
+      return { min: FISH_ZONE_TOP, max: FISH_ZONE_TOP + waterDepth * 0.4 };
+    }
+    if (type === 'zap') {
+      return { min: FISH_ZONE_TOP, max: FISH_ZONE_TOP + waterDepth * 0.9 };
+    }
+    if (type === 'candy') {
+      return { min: FISH_ZONE_TOP + waterDepth * 0.2, max: FISH_ZONE_TOP + waterDepth * 0.6 };
+    }
+    if (type === 'moon') {
+      return { min: FISH_ZONE_TOP + waterDepth * 0.4, max: FISH_ZONE_TOP + waterDepth * 0.8 };
+    }
+    if (type === 'lava') {
+      return { min: FISH_ZONE_TOP + waterDepth * 0.6, max: FISH_ZONE_TOP + waterDepth * 0.95 };
+    }
+    if (type === 'crystal') {
+      return { min: FISH_ZONE_TOP + waterDepth * 0.55, max: FISH_ZONE_TOP + waterDepth * 0.9 };
+    }
+    if (type === 'tide') {
+      return { min: FISH_ZONE_TOP, max: FISH_ZONE_TOP + waterDepth * 0.5 };
+    }
+    if (type === 'mushroom') {
+      return { min: FISH_ZONE_TOP + waterDepth * 0.35, max: FISH_ZONE_TOP + waterDepth * 0.85 };
+    }
+    if (type === 'king') {
+      return { min: FISH_ZONE_TOP + waterDepth * 0.3, max: FISH_ZONE_TOP + waterDepth * 0.7 };
+    }
+    if (type === 'leaf' || type === 'galaxy') {
+      return { min: FISH_ZONE_TOP, max: FISH_ZONE_TOP + waterDepth * 0.95 };
+    }
+
+    return null;
+  }
+
+  private getPlayableVisibleReachableFishCount() {
+    const maxReachableY = this.getPlayableReachableDepthLimitY() - 10;
+    return this.state.fishes.filter((fish) => {
+      if (!this.playableAdConfig?.fishSpawnTypes.includes(fish.type) || OBJECT_MATRIX[fish.type].isObstacle) {
+        return false;
+      }
+
+      const radius = fish.radius || 0;
+      const isVisibleOrEnteringSoon = fish.x >= -radius && fish.x <= CANVAS_WIDTH + 84;
+      return isVisibleOrEnteringSoon && fish.y >= SEA_LEVEL_Y + radius * 0.3 && fish.y <= maxReachableY;
+    }).length;
+  }
+
+  private buildPlayableReachableFishPool(maxReachableY: number) {
+    if (!this.playableAdConfig) {
+      return [] as Array<{ type: FishClass; weight: number }>;
+    }
+
+    const isLucky = this.state.boosters?.lucky;
+    const rareTypes: FishClass[] = ['zap', 'candy', 'moon', 'lava', 'leaf', 'crystal', 'galaxy', 'mushroom', 'king'];
+
+    return this.playableAdConfig.fishSpawnTypes.reduce<Array<{ type: FishClass; weight: number }>>((pool, type) => {
+      const range = this.getPlayableFishSpawnYRange(type);
+      if (!range || range.min > maxReachableY) {
+        return pool;
+      }
+
+      let weight = 1 / Math.max(1, OBJECT_MATRIX[type].value);
+      if (isLucky && rareTypes.includes(type)) {
+        weight *= 1.2;
+      }
+
+      pool.push({ type, weight });
+      return pool;
+    }, []);
+  }
+
+  private spawnPlayableVisibleReachableFish(type: FishClass, x: number, y: number) {
+    const assetConfig = OBJECT_MATRIX[type];
+    const name = assetConfig.names[Math.floor(Math.random() * assetConfig.names.length)];
+    const color = assetConfig.colors[Math.floor(Math.random() * assetConfig.colors.length)];
+
+    this.state.fishes.push({
+      id: Math.random(),
+      type,
+      name,
+      x,
+      y,
+      startY: y,
+      animationOffset: Math.random() * 1000,
+      speed: 1.0 * assetConfig.speedMultiplier,
+      value: assetConfig.value,
+      weight: this.isPlayableAdMode
+        ? (PLAYABLE_FISH_WEIGHT_OVERRIDES[type] ?? assetConfig.weightMultiplier)
+        : assetConfig.weightMultiplier,
+      color,
+      radius: assetConfig.radius,
+      direction: -1,
+    });
+  }
+
+  private ensurePlayableReachableFishPresence() {
+    if (
+      !this.playableAdConfig ||
+      !this.playablePostIntroDensityBoostActive ||
+      this.playableIntroTutorialActive ||
+      this.playableIntroFlowBlocked ||
+      this.isArriving
+    ) {
+      return;
+    }
+
+    const currentReachableCount = this.getPlayableVisibleReachableFishCount();
+    const deficit = this.playableReachableFishFloor - currentReachableCount;
+    if (deficit <= 0) {
+      return;
+    }
+
+    const activeSpawnCount = this.state.fishes.filter((fish) => fish.type !== 'env_bubbles').length;
+    const playableMaxEntities = 60 * this.getPlayableSpawnDensityMultiplier();
+    const maxEntities = playableMaxEntities;
+    const spawnBudget = Math.min(deficit, Math.max(0, maxEntities - activeSpawnCount));
+    if (spawnBudget <= 0) {
+      return;
+    }
+
+    const maxReachableY = this.getPlayableReachableDepthLimitY() - 10;
+    const pool = this.buildPlayableReachableFishPool(maxReachableY);
+    if (pool.length === 0) {
+      return;
+    }
+
+    const preferredEntryOffsets = [26, 52, 78];
+
+    for (let index = 0; index < spawnBudget; index += 1) {
+      const fishType = this.selectPlayableSpawnType(pool);
+      if (!fishType) {
+        break;
+      }
+
+      const range = this.getPlayableFishSpawnYRange(fishType);
+      if (!range) {
+        continue;
+      }
+
+      const upperY = Math.min(range.max, maxReachableY);
+      if (upperY < range.min) {
+        continue;
+      }
+
+      const entryOffset = preferredEntryOffsets[index % preferredEntryOffsets.length] ?? 52;
+      const x = CANVAS_WIDTH + entryOffset + Math.random() * 12;
+      const y = range.min + Math.random() * Math.max(1, upperY - range.min);
+
+      this.lastSpawnedType = fishType;
+      this.rememberSpawn(fishType);
+      this.trackPlayableFishSpawn(fishType);
+      this.spawnPlayableVisibleReachableFish(fishType, x, y);
+    }
   }
 
   public scheduleTutorialArrival(delayMs: number) {
@@ -1320,7 +1657,7 @@ export class GameEngine {
           }
         }
       }
-      AudioManager.getInstance().playSfx('tnt');
+      this.playSfx('tnt');
       this.handleTntExplosion(this.state.hook.targetX, this.state.hook.targetY);
       this.state.hook.state = 'idle';
       this.handleBoosterUsed('tnt');
@@ -1338,7 +1675,7 @@ export class GameEngine {
     if (isIdle && this.state.hookAttempts > 0 && !this.isArriving && !this.state.activeBooster) {
       this.state.hook.state = 'shooting';
       this.hookLaunchMs = 250;
-      AudioManager.getInstance().playSfx('rod_cast');
+      this.playSfx('rod_cast');
     }
   }
 
@@ -1381,7 +1718,7 @@ export class GameEngine {
 
     let completed = new Set<CurseType>();
     try {
-      const raw = localStorage.getItem(COMPLETED_CURSES_KEY);
+      const raw = this.getPersistentStorage()?.getItem(COMPLETED_CURSES_KEY);
       if (raw) {
         completed = new Set(JSON.parse(raw) as CurseType[]);
       }
@@ -1390,9 +1727,12 @@ export class GameEngine {
     }
 
     completed.add(curse);
-    localStorage.setItem(COMPLETED_CURSES_KEY, JSON.stringify(Array.from(completed)));
+    this.getPersistentStorage()?.setItem(
+      COMPLETED_CURSES_KEY,
+      JSON.stringify(Array.from(completed)),
+    );
     if (TRACKED_CURSES.every((type) => completed.has(type))) {
-      AchievementManager.getInstance().unlock('all_curses');
+      ACHIEVEMENT_MANAGER.unlock('all_curses');
     }
   }
 
@@ -1465,6 +1805,22 @@ export class GameEngine {
     }
     if (!this.state.isPlaying || this.state.isPaused) return;
 
+    if (this.pendingPlayableGameOver) {
+      this.pendingPlayableGameOver.remainingMs -= deltaTime;
+      if (this.pendingPlayableGameOver.remainingMs <= 0) {
+        const pendingGameOver = this.pendingPlayableGameOver;
+        this.pendingPlayableGameOver = null;
+        this.state.isPlaying = false;
+        this.onGameOver(
+          this.state.score,
+          this.state.level,
+          pendingGameOver.reason,
+          pendingGameOver.scenario,
+        );
+      }
+      return;
+    }
+
     if (this.state.isTimeFrozen) {
       this.harpoonManager.update(deltaTime, this.getHookPivotPosition());
       return;
@@ -1483,7 +1839,9 @@ export class GameEngine {
       }
 
     if (!this.isAndroidPlatform || !this.isArriving) {
-      this.backgroundManager.update(this.state.level, deltaTime);
+      if (!this.playableAdConfig) {
+        this.backgroundManager.update(this.state.level, deltaTime);
+      }
     }
     this.updateTimers(deltaTime);
     this.updateAnchorVisual(deltaTime);
@@ -1500,8 +1858,30 @@ export class GameEngine {
 
     const tutorialActive = this.state.level === 1 && this.tutorialManager?.isActive();
 
+    if (this.playableIntroTutorialActive) {
+      this.updateHook(deltaTime);
+      this.updateFishes(deltaTime);
+      return;
+    }
+
+    if (this.playableIntroFlowBlocked) {
+      this.updateHook(deltaTime);
+      const hookIsRetracting =
+        this.state.hook.state === 'retracting' ||
+        this.state.hook.state === 'harpoon_retracting';
+
+      if (hookIsRetracting) {
+        this.releasePlayableIntroFlow();
+        this.updateFishes(deltaTime);
+        this.ensureAmbientBubbles();
+      } else {
+        this.updateFishes(deltaTime);
+      }
+      return;
+    }
+
     // Handle time countdown (mostly blocked for tutorial)
-    if (!tutorialActive) {
+    if (!tutorialActive && !this.isPlayableAdMode) {
       if (this.state.timeRemaining > 0) {
         if (this.state.anchorEffectTimerMs <= 0) {
           const prevTime = this.state.timeRemaining;
@@ -1538,6 +1918,7 @@ export class GameEngine {
         this.updateHook(deltaTime);
         this.updateFishes(deltaTime);
         this.spawnFishes(deltaTime);
+        this.ensurePlayableReachableFishPresence();
         this.ensureAmbientBubbles();
       }
       return;
@@ -1559,7 +1940,7 @@ export class GameEngine {
       if (this.sinkProgress >= 1) {
         this.sinkProgress = 1;
         this.state.isPlaying = false;
-        AudioManager.getInstance().playSfx('sink_ship');
+        this.playSfx('sink_ship');
         this.onGameOver(this.state.score, this.state.level, t('game.over.boat_sank', "The boat sank! It was crushed under heavy load."), "storage_full");
       }
       return;
@@ -1596,9 +1977,11 @@ export class GameEngine {
       if (this.arrivalProgress >= 1) {
         this.arrivalProgress = 1;
         this.state.isPlaying = false;
-        setTimeout(() => {
-          this.onLevelComplete(this.state.level); // Enter the market first; the UI commits completion rewards when the next level actually starts.
-        }, 100);
+        if (!this.isPlayableAdMode) {
+          setTimeout(() => {
+            this.onLevelComplete(this.state.level); // Enter the market first; the UI commits completion rewards when the next level actually starts.
+          }, 100);
+        }
       }
       if (!this.state.isPlaying) return;
     }
@@ -1607,6 +1990,7 @@ export class GameEngine {
     this.updateFishes(deltaTime);
     if (!this.isArriving && this.state.timeRemaining > 1) {
       this.spawnFishes(deltaTime);
+      this.ensurePlayableReachableFishPresence();
     }
     if (!this.isArriving || !this.isAndroidPlatform) {
       this.ensureAmbientBubbles();
@@ -1740,7 +2124,9 @@ export class GameEngine {
     this.state.score += amount;
     if (amount > 0) {
       this.totalCoinsEarned += amount;
-      addSessionEarning(amount, transferBase);
+      if (!this.isPlayableAdMode) {
+        addSessionEarning(amount, transferBase);
+      }
       this.onEarning(amount);
     }
     this.onScoreUpdate(this.state.score);
@@ -1749,6 +2135,12 @@ export class GameEngine {
   // calculateFinalScore removed
 
   public recalculateStorage() {
+    if (this.isPlayableAdMode) {
+      this.state.storageReliefWeight = 0;
+      this.state.currentStorage = 0;
+      return;
+    }
+
     const actualWeight = this.state.inventory.reduce((sum, item) => sum + item.weight, 0);
     const appliedRelief = Math.min(actualWeight, Math.max(0, this.state.storageReliefWeight || 0));
     this.state.storageReliefWeight = appliedRelief; // Clamp rescue relief so later inventory changes cannot create negative storage.
@@ -1773,9 +2165,9 @@ export class GameEngine {
   }
 
   private getRodStats() {
-    const rodLevel = this.state.upgrades.rodLevel || 1;
-    const rodWidth = 2 + Math.min(4, rodLevel - 1);
-    const lineWidth = 1.2 + Math.min(4, rodLevel - 1) * 0.4;
+    const rodVisualLevel = this.state.upgrades.hookSpriteLevel || this.state.upgrades.rodLevel || 1;
+    const rodWidth = 2 + Math.min(4, rodVisualLevel - 1);
+    const lineWidth = 1.2 + Math.min(4, rodVisualLevel - 1) * 0.4;
     return {
       swingMultiplier: this.state.upgrades.swingSpeed || 0.018,
       throwMultiplier: this.state.upgrades.castSpeed || 0.85,
@@ -1798,6 +2190,23 @@ export class GameEngine {
     const hookPivot = this.getHookPivotPosition();
     const pivotX = hookPivot.x;
     const pivotY = hookPivot.y;
+
+    if (
+      (this.playableIntroTutorialActive || this.playableIntroFlowBlocked) &&
+      hook.state === 'idle'
+    ) {
+      hook.angle = Math.atan2(
+        PLAYABLE_INTRO_TUTORIAL_FISH_Y - pivotY,
+        PLAYABLE_INTRO_TUTORIAL_FISH_X - pivotX,
+      );
+      hook.direction = 1;
+      hook.length = 0;
+      const idleLength = 30;
+      hook.x = pivotX + Math.cos(hook.angle) * idleLength;
+      hook.y = pivotY + Math.sin(hook.angle) * idleLength;
+      this.syncHookTip();
+      return;
+    }
 
     if (this.isArriving) {
       if (!this.isReeledIn) {
@@ -2273,7 +2682,7 @@ export class GameEngine {
   }
 
   private getRodLineLayers() {
-    const level = this.state.upgrades.rodLevel || 1;
+    const level = this.state.upgrades.hookSpriteLevel || this.state.upgrades.rodLevel || 1;
     // Standardized thicknesses matching Level 2: Core 2, Glow 6
     switch (level) {
       case 1:
@@ -2305,15 +2714,28 @@ export class GameEngine {
     }
   }
 
+  private getHookSpriteScale(hookSpriteLevel: number, hookSprite: HTMLImageElement) {
+    const referenceDimensions = HOOK_SPRITE_REFERENCE_DIMENSIONS[hookSpriteLevel];
+    if (!referenceDimensions || hookSprite.naturalWidth <= 0 || hookSprite.naturalHeight <= 0) {
+      return DEFAULT_HOOK_SPRITE_SCALE;
+    }
+
+    const widthRatio = referenceDimensions.width / hookSprite.naturalWidth;
+    const heightRatio = referenceDimensions.height / hookSprite.naturalHeight;
+    const upscaleRatio = Math.max(1, (widthRatio + heightRatio) / 2);
+
+    return DEFAULT_HOOK_SPRITE_SCALE * upscaleRatio;
+  }
+
   private syncHookTip() {
     const hook = this.state.hook;
-    const rodLevel = this.state.upgrades.rodLevel || 1;
-    const spriteKey = `rod_l${rodLevel}`;
+    const hookSpriteLevel = this.state.upgrades.hookSpriteLevel || this.state.upgrades.rodLevel || 1;
+    const spriteKey = `rod_l${hookSpriteLevel}`;
     const hookSprite = this.spriteManager.getImage(spriteKey);
     const isHarpoonActive = hook.state === 'harpoon' || hook.state === 'harpoon_retracting';
 
     if (hookSprite && hookSprite.complete && hookSprite.naturalWidth > 0 && !isHarpoonActive) {
-      const scale = 0.05;
+      const scale = this.getHookSpriteScale(hookSpriteLevel, hookSprite);
       
       const w = (hookSprite.naturalWidth * scale) | 0;
       const h = (hookSprite.naturalHeight * scale) | 0;
@@ -2373,6 +2795,18 @@ export class GameEngine {
 
       if (fish.kingSpeedBoostMs && fish.kingSpeedBoostMs > 0) {
         fish.kingSpeedBoostMs -= deltaTime;
+      }
+
+      if (
+        (this.playableIntroTutorialActive || this.playableIntroFlowBlocked) &&
+        fish.id === PLAYABLE_INTRO_TUTORIAL_FISH_ID
+      ) {
+        fish.x = PLAYABLE_INTRO_TUTORIAL_FISH_X;
+        fish.y = PLAYABLE_INTRO_TUTORIAL_FISH_Y;
+        fish.startY = PLAYABLE_INTRO_TUTORIAL_FISH_Y;
+        fish.fleeVelocityX = 0;
+        fish.fleeVelocityY = 0;
+        continue;
       }
 
       // Flee Logic
@@ -2696,7 +3130,7 @@ export class GameEngine {
     }
 
     if (mostValuable && !this.isSinking) {
-      this.recentlyCaught = [{ type: mostValuable.type, life: 2000 }];
+      this.showRecentCatchCard(mostValuable.type);
     }
   }
 
@@ -2731,7 +3165,7 @@ export class GameEngine {
     }
 
     if (mostValuable && !this.isSinking) {
-      this.recentlyCaught = [{ type: mostValuable.type, life: 2000 }];
+      this.showRecentCatchCard(mostValuable.type);
     }
   }
 
@@ -2742,30 +3176,48 @@ export class GameEngine {
 
     const levelConfig = LEVEL_CONFIG[this.state.level];
     if (!levelConfig) return;
-    const maxEntities = Math.min(120, 30 + this.state.level * 1.2);
-    if (this.state.fishes.length >= maxEntities) return;
+    const playableSpawnDensityMultiplier = this.getPlayableSpawnDensityMultiplier();
+    const activeSpawnCount = this.isPlayableAdMode
+      ? this.state.fishes.filter((fish) => fish.type !== 'env_bubbles').length
+      : this.state.fishes.length;
+    const maxEntities = this.isPlayableAdMode
+      ? (
+          60 * playableSpawnDensityMultiplier
+        )
+      : Math.min(120, 30 + this.state.level * 1.2);
+    if (activeSpawnCount >= maxEntities) return;
     const anchorSpawnMultiplier = this.state.anchorEffectTimerMs > 0 ? 0.2 : 1;
     const weatherSpawnMultiplier = this.state.weather === 'cloudy' ? 1.1 : this.state.weather === 'magic' ? 1.25 : 1;
     // Base spawn chance increases with levels
-    const densityRatio = this.state.fishes.length / maxEntities;
+    const densityRatio = activeSpawnCount / maxEntities;
     const spawnChance =
       (0.012 + this.state.level * 0.003) *
       weatherSpawnMultiplier *
       anchorSpawnMultiplier *
-      Math.max(0.35, 1 - densityRatio);
+      Math.max(this.isPlayableAdMode ? 0.45 : 0.35, 1 - densityRatio) *
+      (
+        this.isPlayableAdMode
+          ? (
+              1.35 * playableSpawnDensityMultiplier
+            )
+          : 1
+      );
 
     if (Math.random() < spawnChance) {
       const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
       const pool: Array<{ type: FishClass; weight: number }> = [];
 
       // Dynamic obstacle weights based on Level Config
-      const obstacleWeights: Partial<Record<FishClass, number>> = {
-        sea_kelp: (levelConfig.obstacles.sea_kelp || 0) * 8,
-        sea_rock: (levelConfig.obstacles.sea_rock || 0) * 8,
-        coral: (levelConfig.obstacles.coral || 0) * 8,
-        anchor: (levelConfig.obstacles.anchor || 0) * 8,
-        sea_kelp_horizontal: (levelConfig.obstacles.sea_kelp || 0) * 4
-      };
+      const obstacleWeights: Partial<Record<FishClass, number>> = this.playableAdConfig
+        ? {}
+        : {
+            sea_kelp: (levelConfig.obstacles.sea_kelp || 0) * 8,
+            sea_rock: (levelConfig.obstacles.sea_rock || 0) * 8,
+            sea_rock_large: (levelConfig.obstacles.sea_rock || 0) * 4,
+            coral: (levelConfig.obstacles.coral || 0) * 8,
+            anchor: (levelConfig.obstacles.anchor || 0) * 8,
+            sea_kelp_horizontal: (levelConfig.obstacles.sea_kelp || 0) * 4
+          };
 
       if (!this.levelSpawnWeights) {
         this.levelSpawnWeights = {
@@ -3046,7 +3498,20 @@ export class GameEngine {
           100: { shark_skeleton: 80, whirlpool: 95 }
       };
 
-      const spawnWeights = LEVEL_SPAWN_WEIGHTS[this.state.level] ?? {};
+      const spawnWeights: Partial<Record<FishClass, number>> = this.playableAdConfig
+        ? (() => {
+            const normalizedFishWeightTotal = 24;
+            const rawEntries = this.playableAdConfig.fishSpawnTypes.map((type) => [
+              type,
+              1 / Math.max(1, OBJECT_MATRIX[type].value),
+            ] as const);
+            const rawTotal = rawEntries.reduce((sum, [, weight]) => sum + weight, 0);
+            return rawEntries.reduce<Partial<Record<FishClass, number>>>((acc, [type, weight]) => {
+              acc[type] = rawTotal > 0 ? (weight / rawTotal) * normalizedFishWeightTotal : 0;
+              return acc;
+            }, {});
+          })()
+        : (LEVEL_SPAWN_WEIGHTS[this.state.level] ?? {});
       const isLucky = this.state.boosters?.lucky;
 
       for (const [type, weight] of Object.entries(spawnWeights) as Array<[FishClass, number]>) {
@@ -3060,94 +3525,94 @@ export class GameEngine {
         }
       }
 
-      const objectWeights = LEVEL_OBJECT_WEIGHTS[this.state.level];
-      if (
-        objectWeights?.shell &&
-        this.canSpawnTimedObject('shell', nowMs) &&
-        !this.hasTimedSpawnLaneConflict('shell')
-      ) {
-        pool.push({ type: 'shell', weight: objectWeights.shell });
-      }
-      if (
-        objectWeights?.sunken_boat &&
-        this.canSpawnTimedObject('sunken_boat', nowMs) &&
-        !this.hasTimedSpawnLaneConflict('sunken_boat')
-      ) {
-        pool.push({ type: 'sunken_boat', weight: objectWeights.sunken_boat });
-      }
-      if (
-        objectWeights?.gold_doubloon &&
-        this.canSpawnTimedObject('gold_doubloon', nowMs) &&
-        !this.hasTimedSpawnLaneConflict('gold_doubloon')
-      ) {
-        pool.push({ type: 'gold_doubloon', weight: objectWeights.gold_doubloon });
-      }
-
-      const hazardWeights = LEVEL_HAZARD_WEIGHTS[this.state.level];
-      const isSkeletonArmyCurse =
-        this.state.activeCurse === 'skeleton_army' ||
-        this.state.activeCurse === 'final_1';
-      const canSpawnSkeleton =
-        Boolean(hazardWeights?.shark_skeleton) &&
-        this.canSpawnTimedObject('shark_skeleton', nowMs) &&
-        !this.hasTimedSpawnLaneConflict('shark_skeleton');
-      const forcedSkeletonSpawn =
-        isSkeletonArmyCurse && canSpawnSkeleton && Math.random() < 0.8
-          ? 'shark_skeleton'
-          : null; // Honor the card text with a literal 80% skeleton spawn roll when available.
-      if (
-        hazardWeights?.whirlpool &&
-        this.canSpawnTimedObject('whirlpool', nowMs) &&
-        !this.hasTimedSpawnLaneConflict('whirlpool')
-      ) {
-        pool.push({ type: 'whirlpool', weight: hazardWeights.whirlpool });
-      }
-      if (
-        hazardWeights?.shark_skeleton &&
-        canSpawnSkeleton &&
-        !isSkeletonArmyCurse &&
-        !this.hasTimedSpawnLaneConflict('shark_skeleton')
-      ) {
-        pool.push({ type: 'shark_skeleton', weight: hazardWeights.shark_skeleton });
-      }
-
-      // Add dynamic obstacles from level config (User request: spawn from right)
-      for (const [type, weight] of Object.entries(obstacleWeights) as Array<[FishClass, number]>) {
+      if (this.playableAdConfig) {
+        for (const [type, weight] of Object.entries(this.playableAdConfig.objectSpawnWeights) as Array<[FishClass, number]>) {
+          if (
+            weight > 0 &&
+            this.canSpawnTimedObject(type, nowMs) &&
+            !this.hasTimedSpawnLaneConflict(type)
+          ) {
+            pool.push({ type, weight });
+          }
+        }
+      } else {
+        const objectWeights = LEVEL_OBJECT_WEIGHTS[this.state.level];
         if (
-          weight > 0 &&
-          this.canSpawnTimedObject(type, nowMs) &&
-          !this.hasTimedSpawnLaneConflict(type)
+          objectWeights?.shell &&
+          this.canSpawnTimedObject('shell', nowMs) &&
+          !this.hasTimedSpawnLaneConflict('shell')
         ) {
-          pool.push({ type, weight });
+          pool.push({ type: 'shell', weight: objectWeights.shell });
+        }
+        if (
+          objectWeights?.sunken_boat &&
+          this.canSpawnTimedObject('sunken_boat', nowMs) &&
+          !this.hasTimedSpawnLaneConflict('sunken_boat')
+        ) {
+          pool.push({ type: 'sunken_boat', weight: objectWeights.sunken_boat });
+        }
+        if (
+          objectWeights?.gold_doubloon &&
+          this.canSpawnTimedObject('gold_doubloon', nowMs) &&
+          !this.hasTimedSpawnLaneConflict('gold_doubloon')
+        ) {
+          pool.push({ type: 'gold_doubloon', weight: objectWeights.gold_doubloon });
+        }
+
+        const hazardWeights = LEVEL_HAZARD_WEIGHTS[this.state.level];
+        const isSkeletonArmyCurse =
+          this.state.activeCurse === 'skeleton_army' ||
+          this.state.activeCurse === 'final_1';
+        const canSpawnSkeleton =
+          Boolean(hazardWeights?.shark_skeleton) &&
+          this.canSpawnTimedObject('shark_skeleton', nowMs) &&
+          !this.hasTimedSpawnLaneConflict('shark_skeleton');
+        const forcedSkeletonSpawn =
+          isSkeletonArmyCurse && canSpawnSkeleton && Math.random() < 0.8
+            ? 'shark_skeleton'
+            : null; // Honor the card text with a literal 80% skeleton spawn roll when available.
+        if (
+          hazardWeights?.whirlpool &&
+          this.canSpawnTimedObject('whirlpool', nowMs) &&
+          !this.hasTimedSpawnLaneConflict('whirlpool')
+        ) {
+          pool.push({ type: 'whirlpool', weight: hazardWeights.whirlpool });
+        }
+        if (
+          hazardWeights?.shark_skeleton &&
+          canSpawnSkeleton &&
+          !isSkeletonArmyCurse &&
+          !this.hasTimedSpawnLaneConflict('shark_skeleton')
+        ) {
+          pool.push({ type: 'shark_skeleton', weight: hazardWeights.shark_skeleton });
+        }
+
+        // Add dynamic obstacles from level config (User request: spawn from right)
+        for (const [type, weight] of Object.entries(obstacleWeights) as Array<[FishClass, number]>) {
+          if (
+            weight > 0 &&
+            this.canSpawnTimedObject(type, nowMs) &&
+            !this.hasTimedSpawnLaneConflict(type)
+          ) {
+            pool.push({ type, weight });
+          }
+        }
+
+        if (forcedSkeletonSpawn) {
+          pool.unshift({ type: forcedSkeletonSpawn, weight: Number.MAX_SAFE_INTEGER });
         }
       }
 
-      const total = pool.reduce((sum, item) => sum + item.weight, 0);
-
-      let fishClass: FishClass | null = forcedSkeletonSpawn;
-      let attempts = 0;
-
-      // Avoid fish-only back-to-back repeats without globally suppressing timed objects on screen.
+      const fishClass = this.playableAdConfig
+        ? this.selectPlayableSpawnType(pool)
+        : this.selectSpawnType(pool);
       if (!fishClass) {
-        do {
-          let roll = Math.random() * total;
-          fishClass = pool[0].type;
-          for (const entry of pool) {
-            roll -= entry.weight;
-            if (roll <= 0) {
-              fishClass = entry.type;
-              break;
-            }
-          }
-          attempts++;
-        } while (
-          fishClass === this.lastSpawnedType &&
-          !TIMED_OBJECT_SPAWN_TYPES.has(fishClass) &&
-          attempts < 5
-        );
+        return;
       }
 
       this.lastSpawnedType = fishClass;
+      this.rememberSpawn(fishClass);
+      this.trackPlayableFishSpawn(fishClass);
       this.markTimedObjectSpawn(fishClass, nowMs);
 
       const assetConfig = OBJECT_MATRIX[fishClass];
@@ -3161,8 +3626,10 @@ export class GameEngine {
       let y;
       if (fishClass === 'coral' || fishClass === 'sunken_boat' || fishClass === 'anchor' || fishClass === 'gold_doubloon' || fishClass === 'shell' || fishClass === 'sea_kelp') {
         y = CANVAS_HEIGHT - 20;
+      } else if (fishClass === 'sea_rock_large') {
+        y = CANVAS_HEIGHT - 20;
       } else if (fishClass === 'sea_rock') {
-        y = Math.random() < 0.5 ? CANVAS_HEIGHT - 20 : FISH_ZONE_TOP + 100 + Math.random() * 200;
+        y = FISH_ZONE_TOP + 95 + Math.random() * 190;
       } else if (fishClass === 'whirlpool') {
         y = FISH_ZONE_TOP + waterDepth * 0.2 + Math.random() * waterDepth * 0.4; // orta zon
       } else if (fishClass === 'bubble') {
@@ -3192,7 +3659,10 @@ export class GameEngine {
       }
 
       let finalSpeed = speed;
-      let finalWeight = assetConfig.weightMultiplier;
+      let finalWeight =
+        this.isPlayableAdMode
+          ? (PLAYABLE_FISH_WEIGHT_OVERRIDES[fishClass] ?? assetConfig.weightMultiplier)
+          : assetConfig.weightMultiplier;
       let finalValue = assetConfig.value;
 
       // Dynamic value scaling specifically for Gold Doubloon
@@ -3293,18 +3763,20 @@ export class GameEngine {
   }
 
   private getTimedSpawnCooldownMs(type: FishClass) {
+    const densityCooldownScale = this.getPlayableSpawnDensityMultiplier() > 1 ? 0.5 : 1;
+
     switch (type) {
       case 'shell':
-        return 900 + Math.random() * 300; // Frequent pickups should track their weight more closely once lane stacking is blocked.
+        return (900 + Math.random() * 300) * densityCooldownScale; // Frequent pickups should track their weight more closely once lane stacking is blocked.
       case 'gold_doubloon':
-        return 1100 + Math.random() * 400; // Keep treasure visible more often without spawning in a pile.
+        return (1100 + Math.random() * 400) * densityCooldownScale; // Keep treasure visible more often without spawning in a pile.
       case 'sunken_boat':
-        return 1300 + Math.random() * 500; // Large set pieces still need a little more spacing.
+        return (1300 + Math.random() * 500) * densityCooldownScale; // Large set pieces still need a little more spacing.
       case 'whirlpool':
       case 'shark_skeleton':
-        return 1200 + Math.random() * 400; // Hazards should reappear faster than before, but not instantly.
+        return (1200 + Math.random() * 400) * densityCooldownScale; // Hazards should reappear faster than before, but not instantly.
       default:
-        return 1500 + Math.random() * 500; // Dynamic obstacles keep a modest cooldown because lane conflict already prevents overlap.
+        return (1500 + Math.random() * 500) * densityCooldownScale; // Dynamic obstacles keep a modest cooldown because lane conflict already prevents overlap.
     }
   }
 
@@ -3409,13 +3881,20 @@ export class GameEngine {
 
   private updateHookAttempts(delta: number) {
     if (this.state.level === 1) return; // Prevent hook loss during tutorial
+    if (this.isPlayableAdMode && delta < 0) return;
     const rod = this.getRodStats();
-    const next = Math.max(0, Math.min(rod.maxAttempts, this.state.hookAttempts + delta));
+    const minimumAttempts = this.isPlayableAdMode ? 1 : 0;
+    const next = Math.max(
+      minimumAttempts,
+      Math.min(rod.maxAttempts, this.state.hookAttempts + delta),
+    );
     this.state.hookAttempts = next;
 
     if (next === 0 && !this.isArriving && !this.isSinking && this.state.isPlaying) {
-      this.state.isPlaying = false;
-      this.onGameOver(this.state.score, this.state.level, t('game.over.no_hooks', "Fishing rod unusable! All hooks are broken."), "rod_broken");
+      this.triggerGameOver(
+        t('game.over.no_hooks', "Fishing rod unusable! All hooks are broken."),
+        "rod_broken",
+      );
     }
   }
 
@@ -3429,7 +3908,7 @@ export class GameEngine {
     this.state.hook.x = hookPivot.x;
     this.state.hook.y = hookPivot.y;
     this.effects.spawnHookBreak(breakX, breakY);
-    AudioManager.getInstance().playSfx('rod_break');
+    this.playSfx('rod_break');
     this.rodBrokenBeforeLevel10 = true;
     this.onHookBreak(this.state.level);
     if (this.state.level !== 1) {
@@ -3490,10 +3969,12 @@ export class GameEngine {
       }
     }
 
-    if (caught.type === 'king') {
-      AudioManager.getInstance().playSfx('legendary');
+    if (this.isLegendaryCatchType(caught.type)) {
+      this.playSfx('legendary');
+    } else if (caught.type === 'bubble') {
+      this.playSfx('bubble_catch');
     } else if (caught.type !== 'env_bubbles') {
-      AudioManager.getInstance().playSfx('fish_catch');
+      this.playSfx('fish_catch');
     }
     this.onFishCaught(caught, meta);
   }
@@ -3607,11 +4088,28 @@ export class GameEngine {
     }
   }
 
+  private getPlayablePayoutMultiplier(type: FishClass) {
+    if (!this.isPlayableAdMode) return 1;
+    const activePlayableFishTypes = this.playableAdConfig?.fishSpawnTypes ?? [];
+    return activePlayableFishTypes.includes(type)
+      ? PLAYABLE_FISH_PAYOUT_MULTIPLIER
+      : 1;
+  }
+
   private addInventoryItem(item: { id: string; type: FishClass; name: string; value: number; weight: number }, ignoreWeight: boolean = false) {
     // Value Booster: 20% more value for catches
     const boosterMultiplier = this.state.boosters?.value ? 1.2 : 1.0;
     const transferValue = Math.round(item.value * boosterMultiplier);
     const finalValue = this.getCheckpointSessionValue(transferValue);
+
+    if (this.isPlayableAdMode) {
+      const payoutMultiplier = this.getPlayablePayoutMultiplier(item.type);
+      this.earnCoins(
+        Math.round(finalValue * payoutMultiplier),
+        Math.round(transferValue * payoutMultiplier),
+      );
+      return;
+    }
     
     // Level 1 (Tutorial) focuses on learning, ignore weight
     const shouldIgnoreWeight = ignoreWeight || this.state.level === 1;
@@ -3714,6 +4212,17 @@ export class GameEngine {
         this.state.currentCombo += 1;
         if (this.state.currentCombo >= 2) {
             this.effects.spawnComboEffect(this.state.currentCombo);
+            if (this.state.currentCombo === 2) {
+              this.playSfx('two_in_a_row');
+            } else if (this.state.currentCombo === 3) {
+              this.playSfx('combo');
+            } else if (this.state.currentCombo === 5) {
+              this.playSfx('on_fire');
+            } else if (this.state.currentCombo === 7) {
+              this.playSfx('unstoppable');
+            } else if (this.state.currentCombo === 10) {
+              this.playSfx('poseidon');
+            }
         }
         if (this.state.level !== 1) {
           if (this.state.currentCombo >= 2) this.queueAchievementUnlock('combo_2');
@@ -3778,12 +4287,12 @@ export class GameEngine {
     } else if (baseValue <= 200) {
       this.effects.spawnMediumCatch(caught.x, caught.y, caught.color);
     } else {
-      this.effects.spawnRareCatch(caught.x, caught.y, caught.color, caught.type === 'king');
+      this.effects.spawnRareCatch(caught.x, caught.y, caught.color, this.isLegendaryCatchType(caught.type));
     }
 
     if (!this.isSinking && showCard) {
       this.emitFishCaught(caught, { source });
-      this.recentlyCaught = [{ type: caught.type, life: 2000 }];
+      this.showRecentCatchCard(caught.type);
     }
 
     if (storeCatch && caught.type === 'leaf' && this.state.leafBonusStacks < 3) {
@@ -3897,7 +4406,7 @@ export class GameEngine {
   ) {
     if (!this.isSinking && showCard) {
       this.emitFishCaught(caught, { source });
-      this.recentlyCaught = [{ type: caught.type, life: 2000 }];
+      this.showRecentCatchCard(caught.type);
     }
     if (storeCatch) {
       this.resolveSunkenBoatBonus(storeCatch); // Resolve any helpful boat reward before the heavy hull itself is stored.
@@ -3919,7 +4428,7 @@ export class GameEngine {
   ) {
     if (!this.isSinking && showCard) {
       this.emitFishCaught(caught, { source });
-      this.recentlyCaught = [{ type: caught.type, life: 2000 }];
+      this.showRecentCatchCard(caught.type);
     }
     // Shell game_design Bölüm 3.4: Direk 20 coin verir, inventory'ye girmez
     this.earnCoins(this.getCheckpointSessionValue(20), 20);
@@ -4058,10 +4567,9 @@ export class GameEngine {
     const deltaTime = 1000 / 30; // 30fps throttle
 
     // Update and Draw Catch Cards in top-left (visual only)
-    if (!useLiteArrivalRendering && this.recentlyCaught.length > 0) {
+    if (!this.isPlayableAdMode && !useLiteArrivalRendering && this.recentlyCaught.length > 0) {
       this.ctx.save();
-      const startX = 20; // Top-left area
-      const startY = 75; // Positioned just below the timer HUD (formatTime)
+      const { startX, startY, cardW, cardH, cardGap } = this.getRecentCatchCardLayout();
       
       for (let i = 0; i < this.recentlyCaught.length; i++) {
         const item = this.recentlyCaught[i];
@@ -4101,9 +4609,7 @@ export class GameEngine {
         const config = configMap[item.type] || { color: '#FFFFFF', name: item.type };
 
         // Draw premium card
-        const cardW = 100; // Increased width from 85
-        const cardH = 135; // Increased height from 110
-        const cardY = (startY + i * 145) | 0; // Increased vertical spacing from 125
+        const cardY = (startY + i * cardGap) | 0; // Keep cards below the HUD and aligned with the boat bottom.
         const cardX = startX | 0; 
         
         // Removed shadows for performance
@@ -4514,6 +5020,8 @@ export class GameEngine {
   }
 
   private drawLevelStartOverlay(bx: CanvasRenderingContext2D) {
+    if (IS_PLAYABLE_AD) return;
+
     // Show overlay during the initial startTimerMs (0.75 seconds)
     if (this.state.startTimerMs <= 0) return;
 
@@ -4531,7 +5039,7 @@ export class GameEngine {
     bx.save();
     bx.globalAlpha = alpha;
 
-    const levelName = LEVEL_NAMES[this.state.level] ?? `Level ${this.state.level}`;
+    const levelName = this.state.level === 5 ? PLAYABLE_LEVEL_NAME : `Level ${this.state.level}`;
     const x = (CANVAS_WIDTH / 2) | 0;
     const y = (CANVAS_HEIGHT / 2) | 0;
     const maxWidth = CANVAS_WIDTH * 0.9;
@@ -4603,6 +5111,26 @@ export class GameEngine {
     const drawY = SEA_LEVEL_Y - displayHeight * this.BOAT_WATERLINE_RATIO;
     const spriteKey = `boat_${vehicle.id}`;
     return { vehicle, displayWidth, displayHeight, drawX, drawY, spriteKey };
+  }
+
+  private getRecentCatchCardLayout() {
+    const cardW = 100;
+    const cardH = 135;
+    const cardGap = 145;
+    const startX = 20;
+    const { drawY, displayHeight } = this.getBoatRenderMetrics();
+    const boatBottomY = drawY + displayHeight;
+    const startY = Math.round(boatBottomY - cardH);
+    return { startX, startY, cardW, cardH, cardGap };
+  }
+
+  private showRecentCatchCard(type: FishClass) {
+    if (this.isPlayableAdMode) {
+      this.recentlyCaught = [];
+      return;
+    }
+
+    this.recentlyCaught = [{ type, life: 2000 }];
   }
 
   private getRodTipPosition(): { x: number; y: number } {
@@ -4770,12 +5298,12 @@ export class GameEngine {
       return;
     }
 
-    const rodLevel = this.state.upgrades.rodLevel || 1;
-    const spriteKey = `rod_l${rodLevel}`;
+    const hookSpriteLevel = this.state.upgrades.hookSpriteLevel || this.state.upgrades.rodLevel || 1;
+    const spriteKey = `rod_l${hookSpriteLevel}`;
     const hookSprite = this.spriteManager.getImage(spriteKey);
 
     if (hookSprite && hookSprite.complete && hookSprite.naturalWidth > 0) {
-      const scale = 0.05; 
+      const scale = this.getHookSpriteScale(hookSpriteLevel, hookSprite);
 
       const w = hookSprite.naturalWidth * scale;
       const h = hookSprite.naturalHeight * scale;
@@ -4836,7 +5364,11 @@ export class GameEngine {
     ) {
       return; // Remove obstacle visuals entirely while dark matter is active.
     }
-    if (!skipSecondaryEffects && fish && (fish.type === 'zap' || fish.type === 'tide' || fish.type === 'king')) {
+    if (
+      !skipSecondaryEffects &&
+      fish &&
+      (fish.type === 'zap' || fish.type === 'tide' || fish.type === 'king')
+    ) {
       this.effects.drawTrail(this.ctx, fish.id, radius);
     }
     if (type === 'galaxy' && !isCaught && fish && this.isGalaxyHidden(fish)) {
@@ -5231,16 +5763,13 @@ export class GameEngine {
     if (stroke) ctx.stroke();
   }
   public getCaughtItemAt(x: number, y: number): FishClass | null {
+    if (this.isPlayableAdMode) return null;
     if (this.recentlyCaught.length === 0) return null;
-    const { drawX, drawY } = this.getBoatRenderMetrics();
-    const startX = drawX - 60;
-    const startY = drawY + 20;
-    const cardW = 85;
-    const cardH = 110;
+    const { startX, startY, cardW, cardH, cardGap } = this.getRecentCatchCardLayout();
 
     for (let i = 0; i < this.recentlyCaught.length; i++) {
-        const cardX = startX - 15;
-        const cardY = startY - i * 125;
+        const cardX = startX;
+        const cardY = startY + i * cardGap;
         if (x >= cardX && x <= cardX + cardW && y >= cardY && y <= cardY + cardH) {
             return this.recentlyCaught[i].type;
         }

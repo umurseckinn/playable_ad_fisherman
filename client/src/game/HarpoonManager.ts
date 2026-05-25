@@ -1,6 +1,5 @@
-import { GameState, Entity, OBJECT_MATRIX } from "./types";
+import { GameState, Entity, OBJECT_MATRIX } from "../playable-ad/playableTypes";
 import { CANVAS_WIDTH, CANVAS_HEIGHT, SEA_LEVEL_Y } from "./GameEngine";
-import { AudioManager } from "@/managers/AudioManager";
 
 export class HarpoonManager {
     private state: GameState;
@@ -8,6 +7,7 @@ export class HarpoonManager {
     private onCatch: (fish: Entity) => void;
     private onActionComplete?: () => void;
     private onRetractComplete?: (caughtEntities: Entity[]) => void;
+    private playHarpoonSfx?: () => void;
 
     // Harpoon specific stats - Optimized for "Premium" feel
     private readonly HARPOON_SPEED = 45; // Extremely fast firing
@@ -23,13 +23,15 @@ export class HarpoonManager {
         onBoosterUsed: (type: 'harpoon') => void, 
         onCatch: (fish: Entity) => void,
         onActionComplete?: () => void,
-        onRetractComplete?: (caughtEntities: Entity[]) => void
+        onRetractComplete?: (caughtEntities: Entity[]) => void,
+        playHarpoonSfx?: () => void,
     ) {
         this.state = state;
         this.onBoosterUsed = onBoosterUsed;
         this.onCatch = onCatch;
         this.onActionComplete = onActionComplete;
         this.onRetractComplete = onRetractComplete;
+        this.playHarpoonSfx = playHarpoonSfx;
 
         this.harpoonImage = new Image();
         this.harpoonImage.src = "/assets/boosters/in_game_harpoon.png?v=" + Date.now();
@@ -82,7 +84,7 @@ export class HarpoonManager {
         if (this.state.hook.state !== 'aiming') return;
 
         this.state.hook.state = 'harpoon';
-        AudioManager.getInstance().playSfx('harpoon');
+        this.playHarpoonSfx?.();
         this.onBoosterUsed('harpoon');
     }
 

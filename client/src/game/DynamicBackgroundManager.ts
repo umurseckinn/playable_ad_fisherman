@@ -1,4 +1,5 @@
 import { CANVAS_WIDTH, CANVAS_HEIGHT, SEA_LEVEL_Y, CATCHABLE_WATER_BOTTOM_Y } from "./GameEngine";
+import { PLAYABLE_BACKGROUND_THEME } from "../playable-ad/playableGameData";
 
 export interface BackgroundTheme {
     skyTop: string;
@@ -13,96 +14,7 @@ export interface BackgroundTheme {
 }
 
 export const BACKGROUND_THEMES: BackgroundTheme[] = [
-    { // 1. Dawnbreak Cove (1-10): Tropical morning.
-        skyTop: "#4DD0E1", skyBottom: "#FFF176",
-        seaTop: "#0288D1", seaBottom: "#01579B",
-        rayColor: "rgba(255, 255, 200, 0.15)",
-        bubbleColor: "rgba(255, 255, 255, 0.4)",
-        causticOpacity: 0.15,
-        showGodRays: true,
-        particleType: 'bubble'
-    },
-    { // 2. Twilight Reef (11-20): Warm sunset orange.
-        skyTop: "#FF7043", skyBottom: "#FDD835",
-        seaTop: "#1976D2", seaBottom: "#0D47A1",
-        rayColor: "rgba(255, 200, 100, 0.2)",
-        bubbleColor: "rgba(255, 255, 255, 0.4)",
-        causticOpacity: 0.2,
-        showGodRays: true,
-        particleType: 'bubble'
-    },
-    { // 3. The Whispering Atolls (21-30): Ethereal purple coral.
-        skyTop: "#7B1FA2", skyBottom: "#E1BEE7",
-        seaTop: "#4A148C", seaBottom: "#212121",
-        rayColor: "rgba(255, 100, 255, 0.15)",
-        bubbleColor: "rgba(255, 200, 255, 0.5)",
-        causticOpacity: 0.25,
-        showGodRays: true,
-        particleType: 'dust'
-    },
-    { // 4. The Abyssal Blue (31-40): Deep navy and midnight.
-        skyTop: "#0D1B2A", skyBottom: "#1B263B",
-        seaTop: "#0A0A0A", seaBottom: "#000000",
-        rayColor: "rgba(255, 255, 255, 0)",
-        bubbleColor: "rgba(100, 100, 150, 0.2)",
-        causticOpacity: 0.05,
-        showGodRays: false,
-        particleType: 'bubble'
-    },
-    { // 5. Tempest Strait (41-50): Stormy grey and dark blue.
-        skyTop: "#37474F", skyBottom: "#263238",
-        seaTop: "#1A237E", seaBottom: "#000051",
-        rayColor: "rgba(200, 200, 255, 0.1)",
-        bubbleColor: "rgba(180, 180, 220, 0.3)",
-        causticOpacity: 0.1,
-        showGodRays: false,
-        particleType: 'tempest'
-    },
-    { // 6. Aurora Depths (51-60): Mystical green teal.
-        skyTop: "#004D40", skyBottom: "#80CBC4",
-        seaTop: "#006064", seaBottom: "#000000",
-        rayColor: "rgba(0, 255, 200, 0.2)",
-        bubbleColor: "rgba(200, 255, 255, 0.6)",
-        causticOpacity: 0.3,
-        showGodRays: true,
-        particleType: 'dust'
-    },
-    { // 7. Crimson Moon (61-70): Dark red night.
-        skyTop: "#212121", skyBottom: "#D32F2F",
-        seaTop: "#421010", seaBottom: "#000000",
-        rayColor: "rgba(255, 0, 0, 0.1)",
-        bubbleColor: "rgba(255, 150, 150, 0.3)",
-        causticOpacity: 0.15,
-        showGodRays: false,
-        particleType: 'tempest'
-    },
-    { // 8. Chaos Vortex (71-80): Intense purple void.
-        skyTop: "#1A237E", skyBottom: "#9C27B0",
-        seaTop: "#311B92", seaBottom: "#000000",
-        rayColor: "rgba(150, 0, 255, 0.2)",
-        bubbleColor: "rgba(200, 100, 255, 0.4)",
-        causticOpacity: 0.3,
-        showGodRays: false,
-        particleType: 'tempest'
-    },
-    { // 9. Golden Sanctum (81-90): Royal golden depths.
-        skyTop: "#1A237E", skyBottom: "#283593",
-        seaTop: "#FFD600", seaBottom: "#FF6F00",
-        rayColor: "rgba(255, 215, 0, 0.3)",
-        bubbleColor: "rgba(255, 255, 200, 0.8)",
-        causticOpacity: 0.4,
-        showGodRays: true,
-        particleType: 'bubble'
-    },
-    { // 10. Legend's End (91-100): Cosmic celestial horizon.
-        skyTop: "#000000", skyBottom: "#1A237E",
-        seaTop: "#0D1B2A", seaBottom: "#000000",
-        rayColor: "rgba(255, 255, 255, 0.1)",
-        bubbleColor: "rgba(255, 255, 255, 0.8)",
-        causticOpacity: 0.2,
-        showGodRays: true,
-        particleType: 'dust'
-    }
+    PLAYABLE_BACKGROUND_THEME
 ];
 
 export class DynamicBackgroundManager {
@@ -183,27 +95,7 @@ export class DynamicBackgroundManager {
     }
 
     private getInterpolatedTheme(): BackgroundTheme {
-        const progress = (this.level - 1) / 100;
-        const totalThemes = BACKGROUND_THEMES.length;
-        const scaledProgress = progress * (totalThemes - 1);
-        const index1 = Math.floor(scaledProgress);
-        const index2 = Math.min(index1 + 1, totalThemes - 1);
-        const t = scaledProgress - index1;
-
-        const theme1 = BACKGROUND_THEMES[index1];
-        const theme2 = BACKGROUND_THEMES[index2];
-
-        return {
-            skyTop: this.interpolateColor(theme1.skyTop, theme2.skyTop, t),
-            skyBottom: this.interpolateColor(theme1.skyBottom, theme2.skyBottom, t),
-            seaTop: this.interpolateColor(theme1.seaTop, theme2.seaTop, t),
-            seaBottom: this.interpolateColor(theme1.seaBottom, theme2.seaBottom, t),
-            rayColor: this.interpolateColor(theme1.rayColor, theme2.rayColor, t),
-            bubbleColor: this.interpolateColor(theme1.bubbleColor, theme2.bubbleColor, t),
-            causticOpacity: theme1.causticOpacity + (theme2.causticOpacity - theme1.causticOpacity) * t,
-            showGodRays: t < 0.5 ? theme1.showGodRays : theme2.showGodRays,
-            particleType: t < 0.5 ? theme1.particleType : theme2.particleType
-        };
+        return BACKGROUND_THEMES[0];
     }
 
     private interpolateColor(color1: string, color2: string, t: number): string {

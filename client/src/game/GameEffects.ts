@@ -1,6 +1,14 @@
-import { t, getFontFamily } from "@/lib/i18n";
-import { vibrateShort, vibrateTiny } from "@/lib/haptics";
-import { AudioManager } from "@/managers/AudioManager";
+import { t, getFontFamily } from "../playable-ad/playableI18n";
+
+const LEGENDARY_TEXT = "EFSANEVİ!";
+
+function vibrateShort() {
+    return undefined;
+}
+
+function vibrateTiny() {
+    return undefined;
+}
 
 /**
  * GameEffects.ts — All animation and feedback systems
@@ -67,6 +75,7 @@ export interface Tween {
 
 // ─── Main class ───────────────────────────────────────────────────────────────
 export class GameEffects {
+    private readonly liteMode: boolean;
     /** Lava hit */
     spawnLavaHit(x: number, y: number): void {
         this.shakeScreen(6, 4);
@@ -136,6 +145,14 @@ export class GameEffects {
     private comboScale = 0;
     private comboOpacity = 0;
     private comboLevel = 0; // State to handle special effects like gradients
+    private upgradeText = '';
+    private upgradeTextColor = '#FDE68A';
+    private upgradeTextX = 0;
+    private upgradeTextY = 0;
+    private upgradeTextBaseY = 0;
+    private upgradeMs = 0;
+    private upgradeOpacity = 0;
+    private upgradeScale = 0;
 
     // Bubbles feedback (Float up)
     private bubbleFeedbacks: Array<{
@@ -158,9 +175,10 @@ export class GameEffects {
     // Motion trail (Zap, Tide, King gibi hızlı balıklar için)
     private trailHistory: Map<number, Array<{ x: number; y: number; color: string }>> = new Map();
 
-    constructor(canvasW = 450, canvasH = 800) {
+    constructor(canvasW = 450, canvasH = 800, options?: { liteMode?: boolean }) {
         this.canvasW = canvasW;
         this.canvasH = canvasH;
+        this.liteMode = options?.liteMode === true;
     }
 
     applySlowMotionEffect(ctx: CanvasRenderingContext2D, intensity: number): void {
@@ -263,27 +281,27 @@ export class GameEffects {
 
     /** Küçük balık yakalandı efekti */
     spawnSmallCatch(x: number, y: number, color: string): void {
-        this.spawnStars(x, y, 4, color, 6, 3, 400);
+        this.spawnStars(x, y, this.liteMode ? 2 : 4, color, 6, 3, 400);
     }
 
     /** Orta balık yakalandı efekti */
     spawnMediumCatch(x: number, y: number, color: string): void {
         this.shakeScreen(4, 5);
-        this.flashOverlay(color, 0.30, 150);
-        this.spawnStars(x, y, 8, color, 7, 4, 500);
-        this.spawnCircles(x, y, 3, color, 12, 3, 500);
+        this.flashOverlay(color, this.liteMode ? 0.18 : 0.30, 150);
+        this.spawnStars(x, y, this.liteMode ? 5 : 8, color, 7, 4, 500);
+        this.spawnCircles(x, y, this.liteMode ? 2 : 3, color, 12, 3, 500);
     }
 
     /** Büyük/nadir balık yakalandı efekti */
     spawnRareCatch(x: number, y: number, color: string, isKing = false): void {
-        this.hitStop(isKing ? 120 : 80);
+        this.hitStop(this.liteMode ? (isKing ? 90 : 55) : (isKing ? 120 : 80));
         this.shakeScreen(isKing ? 9 : 7, isKing ? 6 : 5);
-        this.flashOverlay(color, 0.40, 200);
+        this.flashOverlay(color, this.liteMode ? 0.22 : 0.40, 200);
         this.zoomPulse();
-        this.spawnStars(x, y, 12, color, 9, 5, 600);
-        this.spawnCircles(x, y, 6, color, 14, 4, 600);
+        this.spawnStars(x, y, this.liteMode ? 7 : 12, color, 9, 5, 600);
+        this.spawnCircles(x, y, this.liteMode ? 3 : 6, color, 14, 4, 600);
         // Büyük beyaz parlama
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < (this.liteMode ? 2 : 4); i++) {
             const angle = (Math.PI * 2 * i) / 4;
             this.addParticle({
                 x, y, vx: Math.cos(angle) * 1.5, vy: Math.sin(angle) * 1.5,
@@ -322,30 +340,25 @@ export class GameEffects {
             text = '2 IN A ROW!';
             color = '#FFFFFF';
             shadow = '#FFFFFF';
-            AudioManager.getInstance().playSfx('two_in_a_row');
         } else if (combo === 3) {
             text = 'COMBO x3!';
             color = '#90EE90'; // Light Green
             shadow = '#90EE90';
-            AudioManager.getInstance().playSfx('combo');
         } else if (combo === 5) {
             text = 'ON FIRE x5!';
             color = '#FFDB58'; // Mustard Yellow
             shadow = '#FFDB58';
-            AudioManager.getInstance().playSfx('on_fire');
         } else if (combo === 7) {
             text = 'UNSTOPPABLE x7!';
             color = '#40E0D0'; // Turquoise
             shadow = '#40E0D0';
             intensity = 1;
-            AudioManager.getInstance().playSfx('unstoppable');
         } else if (combo >= 10) {
             text = `POSEIDON! x${combo}`;
             color = '#ADD8E6'; // Light Blue (start of gradient)
             shadow = '#FFD700'; // Gold glow
             intensity = 2;
             this.shakeScreen(10, 8);
-            AudioManager.getInstance().playSfx('poseidon');
         }
 
         if (text) {
@@ -358,11 +371,24 @@ export class GameEffects {
             this.comboScale = 0;
             this.comboLevel = combo;
 
-            if (combo >= 5) this.flashOverlay('#FFD700', 0.15, 80);
+            if (combo >= 5) this.flashOverlay('#FFD700', this.liteMode ? 0.08 : 0.15, 80);
             
-            const pCount = 5 + (intensity * 10);
+            const pCount = this.liteMode ? 3 + (intensity * 5) : 5 + (intensity * 10);
             this.spawnStars(this.canvasW / 2, this.canvasH * 0.35, pCount, color, 10, 4, 600);
         }
+    }
+
+    spawnUpgradeText(text: string, x: number, y: number, color = '#FDE68A'): void {
+        this.upgradeText = text;
+        this.upgradeTextColor = color;
+        this.upgradeTextX = x;
+        this.upgradeTextBaseY = y;
+        this.upgradeTextY = y;
+        this.upgradeMs = 900;
+        this.upgradeOpacity = 1;
+        this.upgradeScale = 0;
+        this.spawnStars(x, y, 8, color, 9, 4.5, 700);
+        this.flashOverlay(color, 0.14, 120);
     }
 
     /** 
@@ -382,8 +408,6 @@ export class GameEffects {
         // Bubble particles
         this.spawnCircles(x, y, 8, '#00FFFF', 12, 4, 1000);
         vibrateTiny();
-        
-        AudioManager.getInstance().playSfx('bubble_catch');
     }
 
     /** Kelp çarpması */
@@ -616,6 +640,14 @@ export class GameEffects {
             this.comboScale = Easing.easeOutBack(t) * 1.2;
             this.comboOpacity = Math.min(1, this.comboMs / 200);
         }
+        if (this.upgradeMs > 0) {
+            this.upgradeMs -= deltaTime;
+            const entered = Math.min(1, (900 - Math.max(0, this.upgradeMs)) / 220);
+            const floatProgress = 1 - Math.max(0, this.upgradeMs) / 900;
+            this.upgradeScale = Easing.easeOutBack(entered) * 1.05;
+            this.upgradeOpacity = Math.min(1, this.upgradeMs / 220);
+            this.upgradeTextY = this.upgradeTextBaseY - floatProgress * 26;
+        }
 
         // Bubbles floating feedback
         for (let i = 0; i < this.bubbleFeedbacks.length; i++) {
@@ -740,7 +772,7 @@ export class GameEffects {
             // Black thick outline
             ctx.strokeStyle = '#000000';
             ctx.lineWidth = 4;
-            const legText = 'LEGENDARY!';
+            const legText = LEGENDARY_TEXT;
             ctx.strokeText(legText, 0, 0);
             ctx.fillText(legText, 0, 0);
             ctx.restore();
@@ -793,6 +825,22 @@ export class GameEffects {
             ctx.lineWidth = 4;
             ctx.strokeText(this.comboText, 0, 0);
             ctx.fillText(this.comboText, 0, 0);
+            ctx.restore();
+        }
+        if (this.upgradeMs > 0 && this.upgradeOpacity > 0) {
+            ctx.save();
+            ctx.globalAlpha = this.upgradeOpacity;
+            ctx.translate(this.upgradeTextX, this.upgradeTextY);
+            ctx.scale(this.upgradeScale, this.upgradeScale);
+            ctx.textAlign = 'center';
+            ctx.font = `bold 18px ${getFontFamily()}`;
+            ctx.fillStyle = this.upgradeTextColor;
+            ctx.shadowColor = this.upgradeTextColor;
+            ctx.shadowBlur = 14;
+            ctx.strokeStyle = '#04111D';
+            ctx.lineWidth = 4;
+            ctx.strokeText(this.upgradeText, 0, 0);
+            ctx.fillText(this.upgradeText, 0, 0);
             ctx.restore();
         }
 
@@ -867,6 +915,7 @@ export class GameEffects {
         this.boatBobOffset = 0;
         this.legendaryMs = 0;
         this.hookBreakMs = 0;
+        this.upgradeMs = 0;
         this.waterBlips = [];
         this.trailHistory.clear();
     }
